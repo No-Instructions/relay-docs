@@ -19,7 +19,7 @@ The Shared Folder needs [attachment storage](/how-relay-works/attachment-storage
 3. Have your collaborator open the Base in their copy of the Shared Folder.
 4. Change a note property in the table and check that the new value appears in your collaborator’s table. The underlying note can stay closed.
 
-Relay enables Bases syncing by default in 0.8.12. To check the setting, [open Relay settings](/guides/open-relay-settings/), select the folder under **My vault** (**Shared folders in my vault** on mobile), and find **Bases** under **Sync settings for this device**. A lock beside **Bases** means the folder needs storage.
+Relay has enabled Bases syncing by default since 0.8.12. To check the setting, [open Relay settings](/guides/open-relay-settings/), select the folder under **My vault** (**Shared folders in my vault** on mobile), and find **Bases** under **Sync settings for this device**. A lock beside **Bases** means the folder needs storage.
 
 <figure>
   <img src="/assets/bases-guide-20260917/storage-settings.png" alt="Relay sync settings with Markdown and Canvas enabled and Bases locked" width="622" height="398" loading="lazy">
