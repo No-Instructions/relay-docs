@@ -36,7 +36,7 @@ If you prefer convenience, Relay Cloud can host your Relay Server and provide it
 
 ## Settings without storage
 
-When a Shared Folder's Relay Server has no storage, the folder's file-type settings that need storage are locked. To see them, open Relay settings, select the folder under **My vault**, and scroll to **Sync settings for this device**. A **Buy storage** button appears below the locked settings. Notes and Canvases keep syncing, because they don't count toward storage.
+When a Shared Folder's Relay Server has no storage, the folder's file-type settings that need storage are locked. To see them, open Relay settings, select the folder under **My vault** (**Shared folders in my vault** on mobile), and scroll to **Sync settings for this device**. A **Buy storage** button appears below the locked settings. Notes and Canvases keep syncing, because they don't count toward storage.
 
 <figure style="max-width:420px">
   <img src="/assets/bases-guide-20260917/storage-settings.png" alt="Relay sync settings with Markdown and Canvas turned on and Bases locked" width="622" height="398" loading="lazy">

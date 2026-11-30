@@ -8,6 +8,8 @@ Relay automatically combines collaborators’ edits to a shared note. A local co
 
 When another editor, an agent, or a script changes a file on disk, Relay sees the changed text rather than the individual editing steps. Relay usually merges those changes automatically, but when it cannot reconcile them, you need to choose what to keep.
 
+If the banner says **Name conflict**, follow [Resolve a name conflict](/3dfb637865e1be1/) to rename one of the items.
+
 These conflicts were more common with the old sync engine in Relay 0.7.x and earlier. They are much less common with the [new sync engine released in 0.8.12](https://relay.md/updates/relay-0-8-12), which automatically picks up and merges changes on disk.
 
 <span id="preserve-your-local-edits"></span>

@@ -55,10 +55,7 @@ The folder’s stack icon identifies a Shared Folder; it does not change color w
 
 Relay sends updates from your device to a Relay Server, which passes them to your collaborators. Their updates reach you through the same server. The satellite icons show whether Relay is connected to that server.
 
-- Colored: Connected.
-- Gray: Disconnected, or syncing is paused for the note.
-
-The icon in the note header controls that note. To toggle syncing on or off for the note, click its satellite icon.
+In a shared note where you can edit, click the satellite to enter draft mode. The icon changes to an unplugged cable. You can keep writing, and Relay holds your edits on this device. Click the cable to leave draft mode and share your edits when connected. A cloud with a slash means the note is disconnected. Readers see a book with a lock in the note header.
 
 <figure style="max-width:305px">
   <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Note header controls with the purple satellite beside the stack." viewBox="0 0 305 130" style="display:block;width:100%;height:auto">

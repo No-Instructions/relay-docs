@@ -22,7 +22,7 @@ If you already share a folder with your collaborator:
 1. [Update Relay](/guides/update-relay/) on both devices if needed. Canvas collaboration requires Relay 0.8.12 or later.
 2. Create a new Canvas in that Shared Folder, or drag an existing `.canvas` file into it using Obsidian’s file explorer.
 
-Everyone syncing that folder receives the Canvas automatically. Open it together and start editing; you don't need a separate invitation for the Canvas.
+Everyone syncing that folder receives the Canvas automatically. Open it together. Anyone with edit access can change the Canvas.
 
 ## Full walkthrough: create and share a Canvas
 
@@ -36,7 +36,7 @@ Each person needs Obsidian with Relay installed and access to the same Shared Fo
 
 Create a Canvas inside the Shared Folder, or move an existing Canvas into it.
 
-Ask your collaborator to open the Canvas from their copy of the Shared Folder. Look for your avatars on the right of the Canvas to see who is there.
+Ask your collaborator to open the Canvas from their copy of the Shared Folder. Look for your avatars on the right of the Canvas to see who is there. With Relay 0.8.13 or later on both devices, you can also see each other’s cursors move across the board.
 
 To add a text card, double-click an empty area of the Canvas and type. To connect two cards, hover over a card's edge and drag its connector circle to the other card. For more Canvas controls, see [Obsidian’s Canvas guide](https://obsidian.md/help/plugins/canvas).
 

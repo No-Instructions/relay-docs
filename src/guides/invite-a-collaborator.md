@@ -49,7 +49,7 @@ In Relay settings, under `Join a Relay Server`, they paste the key into the `Ent
 
 ### 3. Add the Shared Folder to the vault
 
-After joining, your collaborator opens the Relay Server from their `Relay Servers` list. Next to the Shared Folder, click **Add to vault** (the download-arrow icon). Check the folder name and location, then click **Confirm**. Wait for the folder to sync before checking that edits appear on both devices.
+After joining, your collaborator opens the Relay Server from their `Relay Servers` list. Next to the Shared Folder, click **Add to vault** (the download-arrow icon). Check the folder name and location, then click **Confirm**. Wait for the folder to sync. If your collaborator only needs to read along, give them [Reader access to a private Shared Folder](/guides/private-shared-folders/#can-i-set-per-folder-view-and-edit-roles).
 
 <figure>
   <img src="/assets/invite-a-collaborator/invite-a-collaborator-05-added-folder-cued.png" alt="">

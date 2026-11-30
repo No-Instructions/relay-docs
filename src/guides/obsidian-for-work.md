@@ -39,7 +39,7 @@ That's what Relay does. Using CRDT technology (Yjs), it lets everyone work on lo
 
 Yes, it's real-time, and our users frequently report being surprised at how fast it is. If you and your collaborators are online and editing at the same time, you can watch one another's cursors move with each keystroke.
 
-Each user works with a local file (the Obsidian way), which means you don't need to receive anything from a remote location in order to work. Relay streams your updates in the background. The result is you never have to wait for a connection to make edits, and you have live presence with your collaborators as long as you're both online.
+Each person works with a local file. You can read it offline, and if you have edit access, you can write offline too. Relay streams your updates in the background. When you and your collaborators are online, you can see who else is in the note.
 
 ### What about offline?
 

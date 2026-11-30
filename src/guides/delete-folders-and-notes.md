@@ -23,7 +23,7 @@ Before ending collaboration on a Shared Folder, coordinate with your collaborato
 For either action that removes the whole Shared Folder, start here. To delete notes or subfolders inside it, [go to that section](#delete-notes-or-subfolders-inside-the-shared-folder).
 
 1. Open Obsidian’s [command palette](https://obsidian.md/help/plugins/command-palette) and run **Relay: Open settings**.
-2. Under **My vault**, select the gear icon beside the Shared Folder.
+2. Under **My vault** (**Shared folders in my vault** on mobile), select the gear icon beside the Shared Folder.
 3. Double-check the folder name before choosing a deletion action below.
 
 <figure>

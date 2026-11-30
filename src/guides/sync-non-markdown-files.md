@@ -8,7 +8,7 @@ Markdown notes (`.md`) and Canvases (`.canvas`) sync in every Shared Folder, wit
 
 ## What these files need to sync
 
-For a Base, image, audio file, video, PDF, or other file to sync, all three of these must be true:
+For a Base, image, audio file, video, PDF, or other file to sync, check the folder, storage, and file type:
 
 1. The file is inside the Shared Folder. A link from a shared note doesn't share a file stored elsewhere in your vault. For Obsidian settings that keep attachments in the folder, see [Save attachments next to your notes](/guides/set-attachment-location/).
 2. The folder's Relay Server has storage. For your options, see [Storage for shared files](/how-relay-works/attachment-storage/).
@@ -20,7 +20,7 @@ Relay keeps these settings separately for each Shared Folder on each device. Tur
 
 ## Find a folder's sync settings
 
-In [Relay settings](/guides/open-relay-settings/), select the Shared Folder under **My vault**, then scroll to **Sync settings for this device**.
+In [Relay settings](/guides/open-relay-settings/), select the Shared Folder under **My vault** (**Shared folders in my vault** on mobile), then scroll to **Sync settings for this device**.
 
 <figure>
   <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Obsidian Settings with Relay selected under Community plugins. The Website Shared Folder's page shows its name, Users with access, and the Sync settings for this device heading, which is outlined, above the Markdown, Canvas, Bases, and Images settings." viewBox="0 60 1400 1640" style="display:block;width:100%;height:auto">
@@ -36,7 +36,7 @@ In [Relay settings](/guides/open-relay-settings/), select the Shared Folder unde
 To sync files with extensions outside the listed categories, such as `.html`, `.txt`, `.csv`, or `.json`:
 
 1. [Open Relay settings](/guides/open-relay-settings/).
-2. Under **My vault**, select the Shared Folder that contains the files.
+2. Under **My vault** (**Shared folders in my vault** on mobile), select the Shared Folder that contains the files.
 3. Under **Sync settings for this device**, turn on **Other files**, the last setting in the list. Its description reads *Sync unsupported file types*.
 4. Repeat these steps on each of your other devices that needs the files.
 
@@ -81,6 +81,12 @@ Each row is a setting under **Sync settings for this device**.
 Markdown notes and Canvases are [real-time multiplayer](/how-relay-works/real-time-multiplayer-vs-repurposed-file-sync/). You and your collaborators can work in the same note at once and see each other's edits as you type.
 
 Bases, images, audio, video, PDFs, and other files aren't multiplayer. Each syncs as a whole file: when someone saves a new version, Relay uploads it and other devices download it.
+
+## Large attachments
+
+Relay downloads large attachments in chunks. On desktop, it streams uploads larger than 20 MB directly from the file. On mobile, Obsidian loads the whole attachment into memory, so Relay holds uploads above the device’s limit.
+
+If an attachment shows **Too large**, tap the label, or run **Relay: Upload settings** from the command palette. Set **Upload limit (MB)** high enough for the file and tap **Save**. The limit applies to every Shared Folder in this vault on this device. If your phone runs low on memory, upload the file from desktop instead.
 
 ## Related guides
 

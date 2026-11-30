@@ -8,7 +8,7 @@ Your AI coding agent, such as Claude Code, can work on your team's shared notes 
 
 ## What you need
 
-Your files need to be in a Shared Folder.
+Your files need to be in a Shared Folder where you have permission to edit. If an agent changes a closed note on disk while you have Reader access, Relay restores the shared text. Check Obsidian’s File Recovery or your version history for the replaced text.
 
 Agents also work with Relay versions before 0.8.12, but edits saved outside Obsidian were more likely to need resolving by hand.
 
@@ -41,6 +41,18 @@ Give your agent the path to the note and describe the change you want. The agent
   </div>
   <figcaption>The path of one saved edit: your agent saves the file on disk, and Relay carries the edit to your teammates’ copies of the note.</figcaption>
 </figure>
+
+## Use Relay from the Obsidian CLI
+
+With Relay 0.8.13 or later and the Obsidian CLI enabled on desktop (Obsidian 1.12.2 or later), you or your agent can run `obsidian relay:status` to check sync or `obsidian relay:conflicts` to list notes with conflicts.
+
+To share a local folder, download a Shared Folder, or resolve a note conflict, look up the arguments for the action you need:
+
+```sh
+obsidian help relay:vault:share
+obsidian help relay:vault:clone
+obsidian help relay:conflict:resolve
+```
 
 ## What to expect
 

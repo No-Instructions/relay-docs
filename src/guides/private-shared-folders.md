@@ -4,7 +4,7 @@ description: How to share a Relay Shared Folder with only selected users.
 layout: doc.njk
 ---
 
-A Shared Folder lets you share a folder and everything inside it with people on a Relay Server. A Shared Folder with private access is shared only with selected Relay Server users.
+A [Shared Folder](/guides/share-a-folder/) is like a workspace within a Relay Server. It lets you share a folder from your vault and everything inside it with people on that Relay Server. A Shared Folder with private access is shared only with selected Relay Server users.
 
 The `Private` toggle appears only on Relay Servers whose subscription includes private access for Shared Folders. If you upgraded Relay but do not see the toggle, make sure you are sharing from the Relay Server that has the subscription. Plans apply to Relay Servers, not to your user account.
 
@@ -51,10 +51,10 @@ When `Private` is on, only selected Relay Server users can access this Shared Fo
 
 Click `Add Users`, then select the users who should be able to access the Shared Folder.
 
-Relay adds you automatically as the Shared Folder owner. Select the other Relay Server users who should have access.
+Relay adds you as the Shared Folder owner. Select each person who needs access. Choose **Reader** beside their name for read-only access, or **Member** to let them edit.
 
 <figure>
-  <img src="/assets/private-shared-folders/private-shared-folder-04-add-users.png" alt="">
+  <img src="/assets/private-shared-folders/private-shared-folder-04-add-users-0.8.13.png" alt="">
   <figcaption>Select the Relay Server users who should have access to the folder.</figcaption>
 </figure>
 
@@ -89,9 +89,9 @@ Private access is selected from the users already on that Relay Server. Add the 
 
 ### Can I set per-folder view and edit roles?
 
-Not yet. Private access currently controls whether a Relay Server user has access to the Shared Folder. A selected user can read and write files in that Shared Folder; a user who is not selected has no access. Relay does not currently support read-only access for Shared Folders.
+Yes. The Shared Folder owner or Relay Server owner can open a private Shared Folder in Relay settings and choose **Reader** or **Member** beside a person’s name under **Users with access**. If the person hasn’t been added to the folder, click **Add User** first.
 
-Use the Relay Server `Users` section for server-level user management. For private access to a Shared Folder, use the `Private` toggle and selected-user list.
+Readers see changes as they happen. Their shared notes are read-only. If a Reader has unpublished note edits from when they could edit the folder, they can open the note, click **Review edits**, and choose **Save a copy**.
 
 ## Related guides
 

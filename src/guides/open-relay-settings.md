@@ -34,6 +34,12 @@ Relay settings is where you sign in, join or create a Relay Server, share folder
 
 If Relay isn't listed under **Community plugins**, or **Relay: Open settings** isn't in the command palette, Relay isn't installed or enabled. Install and enable Relay from Obsidian's **Community plugins** first.
 
+Under **Shared folders in my vault**, folders are grouped by Relay Server. Tap **Add remote folder**, then tap the download arrow beside a folder to add it to this device. The folder row shows the download progress.
+
+## Service announcements
+
+When Relay posts a maintenance or outage notice, you can read it in the Obsidian sidebar or in Relay settings.
+
 ## Related guides
 
 - [Share a folder](/guides/share-a-folder/)
