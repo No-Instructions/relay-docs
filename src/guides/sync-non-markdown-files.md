@@ -8,7 +8,7 @@ Markdown notes (`.md`) and Canvases (`.canvas`) sync in every Shared Folder, wit
 
 ## What these files need to sync
 
-For a Base, image, audio file, video, PDF, or other file to sync, check the folder, storage, and file type:
+For a Base, image, audio file, video, PDF, or other file to sync, all three of these must be true:
 
 1. The file is inside the Shared Folder. A link from a shared note doesn't share a file stored elsewhere in your vault. For Obsidian settings that keep attachments in the folder, see [Save attachments next to your notes](/guides/set-attachment-location/).
 2. The folder's Relay Server has storage. For your options, see [Storage for shared files](/how-relay-works/attachment-storage/).
