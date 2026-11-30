@@ -1,0 +1,221 @@
+{
+  "groups": [
+    {
+      "group": "Getting started",
+      "pages": [
+        {
+          "title": "Overview",
+          "slug": "introduction",
+          "path": "0.8.12/introduction"
+        },
+        {
+          "title": "Obsidian for work",
+          "slug": "obsidian-for-work",
+          "path": "0.8.12/guides/obsidian-for-work"
+        }
+      ],
+      "path": "0.8.12/getting-started"
+    },
+    {
+      "group": "How Relay works",
+      "pages": [
+        {
+          "title": "Real-time multiplayer",
+          "slug": "real-time-multiplayer-vs-repurposed-file-sync",
+          "path": "0.8.12/how-relay-works/real-time-multiplayer-vs-repurposed-file-sync"
+        },
+        {
+          "title": "Device connections",
+          "slug": "device-connections",
+          "path": "0.8.12/how-relay-works/device-connections"
+        },
+        {
+          "title": "What Relay can see",
+          "slug": "what-relay-can-see",
+          "path": "0.8.12/how-relay-works/what-relay-can-see"
+        },
+        {
+          "title": "Storage for shared files",
+          "slug": "attachment-storage",
+          "path": "0.8.12/how-relay-works/attachment-storage"
+        },
+        {
+          "title": "Canvas collaboration",
+          "slug": "canvas-collaboration",
+          "path": "0.8.12/how-relay-works/canvas-collaboration"
+        }
+      ],
+      "path": "0.8.12/how-relay-works"
+    },
+    {
+      "group": "Guides",
+      "pages": [
+        {
+          "title": "Set up Relay",
+          "children": [
+            {
+              "title": "Install Relay for Obsidian",
+              "slug": "install-relay-for-obsidian",
+              "path": "0.8.12/guides/install-relay-for-obsidian"
+            },
+            {
+              "title": "Open Relay settings",
+              "slug": "open-relay-settings",
+              "path": "0.8.12/guides/open-relay-settings"
+            },
+            {
+              "title": "Choose hosting",
+              "slug": "choose-how-to-host-relay",
+              "path": "0.8.12/guides/choose-how-to-host-relay"
+            },
+            {
+              "title": "Create a Relay Server",
+              "slug": "create-a-relay-server",
+              "path": "0.8.12/guides/create-a-relay-server"
+            },
+            {
+              "title": "Share a folder",
+              "slug": "share-a-folder",
+              "path": "0.8.12/guides/share-a-folder"
+            },
+            {
+              "title": "Invite collaborators",
+              "slug": "invite-a-collaborator",
+              "path": "0.8.12/guides/invite-a-collaborator"
+            }
+          ],
+          "path": "0.8.12/guides/set-up-relay",
+          "outcome": "When you've finished setting up Relay, you and the people you work with share a folder in your Obsidian vaults and edit its notes together in real time.",
+          "paths": [
+            {
+              "title": "You have a Share Key",
+              "description": "Install Relay, join the server you were invited to, and add its Shared Folder to your vault.",
+              "href": "/0.8.12/guides/invite-a-collaborator/#your-collaborator-joins"
+            },
+            {
+              "title": "You're starting your own",
+              "description": "Find your server, share a folder, and invite collaborators with the guides below.",
+              "href": "#guides"
+            }
+          ]
+        },
+        {
+          "title": "Collaborate",
+          "children": [
+            {
+              "title": "Collaborate on a Canvas",
+              "slug": "collaborate-on-an-obsidian-canvas",
+              "path": "0.8.12/guides/collaborate-on-an-obsidian-canvas"
+            },
+            {
+              "title": "Collaborate with Bases",
+              "slug": "collaborate-with-bases",
+              "path": "0.8.12/guides/collaborate-with-bases"
+            },
+            {
+              "title": "Sync non-Markdown files",
+              "slug": "sync-non-markdown-files",
+              "path": "0.8.12/guides/sync-non-markdown-files"
+            },
+            {
+              "title": "Set attachment location",
+              "slug": "set-attachment-location",
+              "path": "0.8.12/guides/set-attachment-location"
+            },
+            {
+              "title": "Work with agents",
+              "slug": "collaborate-with-an-agent",
+              "path": "0.8.12/guides/collaborate-with-an-agent"
+            }
+          ],
+          "path": "0.8.12/guides/collaborate"
+        },
+        {
+          "title": "Manage access",
+          "children": [
+            {
+              "title": "Create a private folder",
+              "slug": "private-shared-folders",
+              "path": "0.8.12/guides/private-shared-folders"
+            },
+            {
+              "title": "Remove a user",
+              "slug": "remove-a-user",
+              "path": "0.8.12/guides/remove-a-user"
+            },
+            {
+              "title": "Rotate a share key",
+              "slug": "rotate-a-share-key",
+              "path": "0.8.12/guides/rotate-a-share-key"
+            }
+          ],
+          "path": "0.8.12/guides/manage-access"
+        },
+        {
+          "title": "Maintain your setup",
+          "children": [
+            {
+              "title": "Back up your vault",
+              "slug": "backing-up-your-obsidian-vault",
+              "path": "0.8.12/guides/backing-up-your-obsidian-vault"
+            },
+            {
+              "title": "Use other sync services",
+              "slug": "using-relay-with-other-sync-services",
+              "path": "0.8.12/guides/using-relay-with-other-sync-services"
+            },
+            {
+              "title": "Update Relay",
+              "slug": "update-relay",
+              "path": "0.8.12/guides/update-relay"
+            },
+            {
+              "title": "Install Relay beta",
+              "slug": "install-relay-beta",
+              "path": "0.8.12/guides/install-relay-beta"
+            },
+            {
+              "title": "Delete folders and notes",
+              "slug": "delete-folders-and-notes",
+              "path": "0.8.12/guides/delete-folders-and-notes"
+            }
+          ],
+          "path": "0.8.12/guides/maintain-your-setup"
+        },
+        {
+          "title": "Upgrade your plan",
+          "slug": "upgrade-to-a-paid-plan",
+          "path": "0.8.12/guides/upgrade-to-a-paid-plan"
+        }
+      ],
+      "path": "0.8.12/guides"
+    },
+    {
+      "group": "Troubleshooting",
+      "pages": [
+        {
+          "title": "Resolve local conflicts",
+          "slug": "resolve-local-conflicts",
+          "path": "0.8.12/guides/resolve-local-conflicts"
+        },
+        {
+          "title": "Conflict backlog",
+          "slug": "resolve-a-backlog-of-local-conflicts",
+          "path": "0.8.12/guides/resolve-a-backlog-of-local-conflicts"
+        }
+      ],
+      "path": "0.8.12/troubleshooting"
+    },
+    {
+      "group": "Reference",
+      "pages": [
+        {
+          "title": "Icons",
+          "slug": "icons",
+          "path": "0.8.12/user-interface/icons"
+        }
+      ],
+      "path": "0.8.12/reference"
+    }
+  ]
+}

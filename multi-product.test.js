@@ -13,7 +13,7 @@ test('normal builds omit draft and hidden products; preview flags are independen
  assert.deepEqual(getProducts(fixture,{previewSoon:false,previewDrafts:true}).map(p=>p.slug),['relay','relay-comments']);
 });
 test('Obsidian navigation preserves the live structure byte for byte as data',()=>{
- assert.deepEqual(getNavigation().groups.filter(g=>g.productId==='relay').map(({productId,...g})=>g),require('./docs-nav.json').groups);
+ assert.deepEqual(getNavigation().groups.filter(g=>g.productId==='relay'&&!g.version).map(({productId,...g})=>g),require('./docs-nav.json').groups);
  assert.equal(productForUrl('/'),null); assert.equal(productForUrl(false),null);
  assert.equal(productForUrl('/guides/collaborate-with-an-agent/').slug,'relay');
 });
@@ -50,4 +50,21 @@ test('real version template renders static text once and a real destination drop
 test('product-specific OG slugs avoid troubleshooting collisions without renaming live assets',()=>{
  const result=execFileSync(process.execPath,['-e',"const {productOgSlug}=require('./products');console.log(productOgSlug('troubleshooting','/troubleshooting/'));console.log(productOgSlug('cli-commands','/comments/cli-commands/'));"],{env:{...process.env,DOCS_PREVIEW_DRAFTS:'1'}}).toString().trim();
  assert.equal(result,'troubleshooting\nrelay-comments-cli-commands');
+});
+
+test('Obsidian 0.8.12 archive resolves to its own version, nav and OG slugs without swallowing Comments',()=>{
+ const {products,productForUrl,versionForUrl,versionPageUrl,productOgSlug,getNavigation}=require('./products');
+ const relay=products.find(p=>p.slug==='relay');
+ assert.equal(productForUrl('/0.8.12/guides/share-a-folder/').slug,'relay');
+ assert.equal(productForUrl('/comments/0.5.2/suggest-edits/').slug,'relay-comments');
+ assert.equal(versionForUrl(relay,'/guides/share-a-folder/').label,'0.8.13');
+ assert.equal(versionForUrl(relay,'/0.8.12/guides/share-a-folder/').label,'0.8.12');
+ const [current,archive]=relay.versions;
+ assert.equal(versionPageUrl(relay,archive,'/guides/share-a-folder/'),'/0.8.12/guides/share-a-folder/');
+ assert.equal(versionPageUrl(relay,current,'/0.8.12/guides/share-a-folder/'),'/guides/share-a-folder/');
+ assert.equal(versionPageUrl(relay,archive,'/3dfb637865e1be1/'),'/0.8.12/introduction/');
+ assert.equal(productOgSlug('share-a-folder','/guides/share-a-folder/'),'share-a-folder');
+ assert.equal(productOgSlug('share-a-folder','/0.8.12/guides/share-a-folder/'),'relay-0.8.12-share-a-folder');
+ const archived=getNavigation().groups.filter(g=>g.productId==='relay'&&g.version==='0.8.12');
+ assert(archived.length>0&&archived.every(g=>g.path.startsWith('0.8.12/')));
 });

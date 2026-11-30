@@ -7,7 +7,14 @@
     "versions": [
       {
         "label": "0.8.13",
-        "url": "/introduction/"
+        "url": "/introduction/",
+        "urlPrefix": "/"
+      },
+      {
+        "label": "0.8.12",
+        "url": "/0.8.12/introduction/",
+        "urlPrefix": "/0.8.12/",
+        "navFile": "docs-0.8.12-nav.json"
       }
     ],
     "releaseNotesUrl": "https://relay.md/releases",

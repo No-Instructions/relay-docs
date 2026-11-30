@@ -33,7 +33,11 @@ function versionPageUrl(product, targetVersion, pageUrl) {
 }
 function productOgSlug(slug, url) {
   const product = productForUrl(url);
-  if (!product || product.urlPrefix === '/') return slug;
+  if (!product) return slug;
+  if (product.urlPrefix === '/') {
+    const version = versionForUrl(product, url);
+    return version === product.versions[0] ? slug : `${product.slug}-${version.label}-${slug}`;
+  }
   return url === versionForUrl(product, url)?.url ? product.slug : product.slug + '-' + slug;
 }
 function getNavigation() {
