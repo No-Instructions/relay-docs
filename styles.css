@@ -1629,3 +1629,12 @@ html.screenshot-zoom-open {
   overflow: hidden;
   scrollbar-gutter: stable;
 }
+
+/* Small UI details (icons page): a light frame so a cropped piece of the app reads as a screenshot.
+   The caption stays aligned with the framed image's left edge. */
+.doc-content figure.ui-detail > img,
+.doc-content figure.ui-detail > svg {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+}
