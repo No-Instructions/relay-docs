@@ -62,7 +62,7 @@ Your teammates can keep editing while the agent works, and the saved changes app
 
 ### Obsidian is closed
 
-The agent can edit local files while Obsidian is closed, but those changes aren't shared until you reopen it. Relay normally reconciles them automatically; rare [local conflicts](/guides/resolve-local-conflicts/) can occur when the same lines were changed in different ways.
+The agent can edit local files while Obsidian is closed, but those changes aren't shared until you reopen Obsidian with Relay running. Relay normally reconciles them automatically; rare [local conflicts](/guides/resolve-local-conflicts/) can occur when the same lines were changed in different ways.
 
 For details, see [how devices exchange saved changes](/how-relay-works/device-connections/) and [how Relay brings edits together](/how-relay-works/real-time-multiplayer-vs-repurposed-file-sync/#how-relay-solves-this).
 
