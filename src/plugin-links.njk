@@ -1,0 +1,12 @@
+---
+pagination:
+  data: pluginLinks
+  size: 1
+  alias: link
+permalink: "/{{ link.id }}/index.html"
+eleventyExcludeFromCollections: true
+---
+{#- The Relay plugin links to short fixed ids (src/documentationLinks.ts in the plugin). Each id in
+    src/_data/pluginLinks.json gets a redirect page here that forwards to the readable docs page,
+    keeping the ?version= query and any #fragment. Add new plugin links to pluginLinks.json. -#}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{{ link.title }}</title><meta name="description" content="This page is at {{ link.title }}."><meta property="og:title" content="{{ link.title }}"><meta property="og:description" content="This page is at {{ link.title }}."><meta property="og:url" content="{{ site.url }}{{ link.to }}"><meta name="twitter:card" content="summary"><meta name="robots" content="noindex"><link rel="canonical" href="{{ site.url }}{{ link.to }}"><meta http-equiv="refresh" content="0; url={{ link.to }}"><script>location.replace("{{ link.to }}"+location.search+location.hash);</script></head><body><p>This page is at <a href="{{ link.to }}">{{ link.title }}</a>.</p></body></html>

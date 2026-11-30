@@ -1,7 +1,6 @@
 ---
 title: Resolve a name conflict
 description: Rename a file or folder when two names differ only in capitalization.
-permalink: /3dfb637865e1be1/index.html
 layout: doc.njk
 ---
 

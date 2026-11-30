@@ -62,7 +62,7 @@ test('Obsidian 0.8.12 archive resolves to its own version, nav and OG slugs with
  const [current,archive]=relay.versions;
  assert.equal(versionPageUrl(relay,archive,'/guides/share-a-folder/'),'/0.8.12/guides/share-a-folder/');
  assert.equal(versionPageUrl(relay,current,'/0.8.12/guides/share-a-folder/'),'/guides/share-a-folder/');
- assert.equal(versionPageUrl(relay,archive,'/3dfb637865e1be1/'),'/0.8.12/introduction/');
+ assert.equal(versionPageUrl(relay,archive,'/guides/resolve-a-name-conflict/'),'/0.8.12/introduction/');
  assert.equal(productOgSlug('share-a-folder','/guides/share-a-folder/'),'share-a-folder');
  assert.equal(productOgSlug('share-a-folder','/0.8.12/guides/share-a-folder/'),'relay-0.8.12-share-a-folder');
  const archived=getNavigation().groups.filter(g=>g.productId==='relay'&&g.version==='0.8.12');

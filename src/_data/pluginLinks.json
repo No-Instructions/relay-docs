@@ -1,0 +1,8 @@
+[
+  {
+    "id": "3dfb637865e1be1",
+    "to": "/guides/resolve-a-name-conflict/",
+    "title": "Resolve a name conflict",
+    "from": "Relay 0.8.13 name-conflict dialog (src/components/CaseConflictExplanation.svelte, src/documentationLinks.ts). The plugin appends ?version=<release tag>."
+  }
+]
