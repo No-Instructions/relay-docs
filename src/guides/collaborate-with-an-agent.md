@@ -8,7 +8,7 @@ Your AI coding agent, such as Claude Code, can work on your team's shared notes 
 
 ## What you need
 
-Your files need to be in a Shared Folder where you have permission to edit. If an agent changes a closed note on disk while you have Reader access, Relay restores the shared text. Check Obsidian’s File Recovery or your version history for the replaced text.
+Your files need to be in a Shared Folder where you have permission to edit. If an agent changes a closed note on disk while you have [Reader access](/guides/private-shared-folders/#can-i-set-per-folder-view-and-edit-roles), Relay restores the shared text. Check Obsidian’s File Recovery or your version history for the replaced text.
 
 Agents also work with Relay versions before 0.8.12, but edits saved outside Obsidian were more likely to need resolving by hand.
 
