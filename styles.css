@@ -1583,3 +1583,49 @@ html:not([data-theme="dark"]) .clip-surface > :is(iframe, video) {
 .clip-surface > iframe[data-clip-layout="phone"] {
   aspect-ratio: var(--clip-phone-ratio);
 }
+
+/* Click-to-enlarge for docs screenshots (src/assets/js/screenshot-zoom.js). */
+.doc-content figure > img.screenshot-zoomable {
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.screenshot-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: rgba(0, 0, 0, 0.82);
+  cursor: zoom-out;
+  outline: none;
+  overscroll-behavior: contain;
+}
+.screenshot-zoom img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+/* Phones: the image is wider than the screen and pans; tap to close. */
+.screenshot-zoom--pan {
+  display: block;
+  background: #111;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.screenshot-zoom--pan img {
+  display: block;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  margin: auto;
+}
+html.screenshot-zoom-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
