@@ -6,7 +6,7 @@ const Toc = require('eleventy-plugin-nesting-toc/toc');
 
 const { decorateExternalLinks } = require('./external-links');
 const { makeScrollRegionsAccessible } = require('./scroll-regions');
-const { productForUrl, versionForUrl, versionPageUrl, productOgSlug, previewBuild, privateAssetDirectories } = require('./products');
+const { productForUrl, versionForUrl, versionPageUrl, canonicalPageUrl, productOgSlug, previewBuild, privateAssetDirectories } = require('./products');
 
 const firstPartyNavHosts = new Set([
   'relay.md', 'docs.relay.md', 'console.relay.md', 'system3.md', 'observatory.md',
@@ -21,6 +21,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('productForUrl', productForUrl);
   eleventyConfig.addFilter('versionForUrl', versionForUrl);
   eleventyConfig.addFilter('versionPageUrl', versionPageUrl);
+  eleventyConfig.addFilter('canonicalPageUrl', canonicalPageUrl);
   eleventyConfig.addFilter('productOgSlug', productOgSlug);
   eleventyConfig.addGlobalData('docsPreview', previewBuild);
   eleventyConfig.addWatchTarget('./docs-products.json');

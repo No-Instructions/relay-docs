@@ -68,3 +68,11 @@ test('Obsidian 0.8.12 archive resolves to its own version, nav and OG slugs with
  const archived=getNavigation().groups.filter(g=>g.productId==='relay'&&g.version==='0.8.12');
  assert(archived.length>0&&archived.every(g=>g.path.startsWith('0.8.12/')));
 });
+test('archived pages name their current equivalent as canonical, or themselves when none exists',()=>{
+ const { canonicalPageUrl } = require('./products');
+ assert.equal(canonicalPageUrl('/0.8.12/guides/private-shared-folders/'),'/guides/private-shared-folders/');
+ assert.equal(canonicalPageUrl('/guides/private-shared-folders/'),'/guides/private-shared-folders/');
+ assert.equal(canonicalPageUrl('/comments/0.5.2/suggest-edits/'),'/comments/suggest-edits/');
+ assert.equal(canonicalPageUrl('/comments/suggest-edits/'),'/comments/suggest-edits/');
+ assert.equal(canonicalPageUrl('/0.8.12/not-a-current-page/'),'/0.8.12/not-a-current-page/');
+});

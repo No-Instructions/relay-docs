@@ -31,6 +31,18 @@ function versionPageUrl(product, targetVersion, pageUrl) {
   const pages = groups.flatMap(group => [group, ...group.pages.flatMap(item => [item, ...(item.children || [])])]);
   return pages.some(page => '/' + page.path + '/' === target) ? target : targetVersion.url;
 }
+// Search engines should send people to the current docs. An archived page that still exists in the
+// current version names that current page as canonical; an archived page with no current equivalent
+// names itself. Current pages name themselves. (Same approach as Python, Django and Read the Docs.)
+function canonicalPageUrl(url) {
+  const product = productForUrl(url);
+  if (!product || !product.versions || product.versions.length < 2) return url;
+  const current = product.versions[0];
+  const version = versionForUrl(product, url);
+  if (!version || version === current || !version.urlPrefix || !current.urlPrefix) return url;
+  const equivalent = current.urlPrefix + url.slice(version.urlPrefix.length);
+  return versionPageUrl(product, current, url) === equivalent ? equivalent : url;
+}
 function productOgSlug(slug, url) {
   const product = productForUrl(url);
   if (!product) return slug;
@@ -51,4 +63,4 @@ function getNavigation() {
   }
   return { groups };
 }
-module.exports = { draftProducts, getProducts, products, productForUrl, getNavigation, versionForUrl, versionPageUrl, productOgSlug, previewDrafts, previewBuild, privateAssetDirectories };
+module.exports = { draftProducts, getProducts, products, productForUrl, getNavigation, versionForUrl, versionPageUrl, canonicalPageUrl, productOgSlug, previewDrafts, previewBuild, privateAssetDirectories };

@@ -20,7 +20,7 @@
     <title>{{ pageTitle }}</title>
     <meta name="description" content="{{ pageDescription }}" />
 
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+    <link rel="canonical" href="{{ site.url }}{{ page.url | canonicalPageUrl }}" />
     <meta property="og:site_name" content="{{ site.title }}" />
     <meta property="og:title" content="{{ pageTitle }}" />
     <meta property="og:description" content="{{ pageDescription }}" />
