@@ -44,7 +44,7 @@ Give your agent the path to the note and describe the change you want. The agent
 
 ## Use Relay from the Obsidian CLI
 
-With Relay 0.8.13 or later and the Obsidian CLI enabled on desktop (Obsidian 1.12.2 or later), you or your agent can run `obsidian relay:status` to check sync or `obsidian relay:conflicts` to list notes with conflicts.
+With Relay 0.8.13 or later and the [Obsidian CLI](https://obsidian.md/help/cli) enabled on desktop (Obsidian 1.12.2 or later), you or your agent can run `obsidian relay:status` to check sync or `obsidian relay:conflicts` to list notes with conflicts.
 
 To share a local folder, download a Shared Folder, or resolve a note conflict, look up the arguments for the action you need:
 
