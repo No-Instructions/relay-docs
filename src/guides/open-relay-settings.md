@@ -38,7 +38,7 @@ Under **Shared folders in my vault**, folders are grouped by Relay Server. Tap *
 
 ## Service announcements
 
-When Relay posts a maintenance or outage notice, you can read it in the Obsidian sidebar or in Relay settings.
+When Relay posts a maintenance or outage notice, you can read it in the Obsidian sidebar, in Relay settings, or at [relay.md/status](https://relay.md/status).
 
 ## Related guides
 
