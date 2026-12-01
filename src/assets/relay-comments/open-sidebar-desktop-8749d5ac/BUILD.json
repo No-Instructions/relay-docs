@@ -1,0 +1,15 @@
+{
+  "exampleId": "open-sidebar-desktop",
+  "gitCommit": "8b49187c3545e4b3c39e0e2dee296bfd4af030e0",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "8749d5ac",
+  "indexSha256": "8749d5ac7bbf15e27010fc26a98f823d0fe54f36e62f8b356121f3f05c5c734b",
+  "buildTime": "2026-11-30T21:33:14.490Z"
+}

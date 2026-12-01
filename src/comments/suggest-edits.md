@@ -9,7 +9,7 @@ responsiveClips: true
 Suggest text to add, replace, or remove. A reviewer can accept or reject each change in the note.
 
 <figure class="comments-guide-animation comments-native-column" id="create-suggestion-review-demo">
-  {{ responsiveClip("/assets/relay-comments/create-suggestion-desktop-5870ce51/index.html", "/assets/relay-comments/create-suggestion-phone-4cf95adf/index.html", "720 / 450", "360 / 800", "Create a suggested replacement in Obsidian") }}
+  {{ responsiveClip("/assets/relay-comments/create-suggestion-desktop-b68904c6/index.html", "/assets/relay-comments/create-suggestion-phone-5b09d0ea/index.html", "720 / 450", "360 / 800", "Create a suggested replacement in Obsidian") }}
 </figure>
 
 <span id="before-you-start"></span>
@@ -42,7 +42,7 @@ To open the command palette, press Cmd+P on macOS or Ctrl+P on Windows or Linux.
 Hover over the suggestion in your note, then select **Accept** or **Reject**.
 
 <figure class="comments-guide-animation comments-native-column" id="accept-suggestion-demo">
-  {{ responsiveClip("/assets/relay-comments/suggested-edits-desktop-f0a5fccb/index.html", "/assets/relay-comments/suggested-edits-phone-70d0c2fd/index.html", "752 / 470", "360 / 800", "Preview a suggested edit and accept it in the note") }}
+  {{ responsiveClip("/assets/relay-comments/suggested-edits-desktop-48394311/index.html", "/assets/relay-comments/suggested-edits-phone-cc75f53f/index.html", "752 / 470", "360 / 800", "Preview a suggested edit and accept it in the note") }}
 </figure>
 
 If the suggestion has a discussion attached, its hover preview shows **Reply** and **Resolve** instead. Accept or reject it from the sidebar.

@@ -1,0 +1,15 @@
+{
+  "exampleId": "same-line-editing-desktop",
+  "gitCommit": "952802f583d6ef6fd9dc986516da2e131996311c",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "96903062",
+  "indexSha256": "96903062ce13f701eef436912d419ad5632af9bd661e3a6b5f779f2cedd5d41b",
+  "buildTime": "2026-11-30T21:17:27.929Z"
+}

@@ -1,0 +1,15 @@
+{
+  "exampleId": "canvas-pin-loop",
+  "gitCommit": "8b49187c3545e4b3c39e0e2dee296bfd4af030e0",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "e2c91764",
+  "indexSha256": "e2c9176420516a065f7b4452d10170247fc1f8c05bb3f0cd319804564aee12d6",
+  "buildTime": "2026-11-30T21:30:16.785Z"
+}

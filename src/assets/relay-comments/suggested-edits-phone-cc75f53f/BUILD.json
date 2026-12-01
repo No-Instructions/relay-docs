@@ -1,0 +1,15 @@
+{
+  "exampleId": "suggested-edits-phone",
+  "gitCommit": "8b49187c3545e4b3c39e0e2dee296bfd4af030e0",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "cc75f53f",
+  "indexSha256": "cc75f53fadef9f850401933df854814eddcd524f03dd40a73bdd9e3fb201d944",
+  "buildTime": "2026-11-30T21:27:33.014Z"
+}

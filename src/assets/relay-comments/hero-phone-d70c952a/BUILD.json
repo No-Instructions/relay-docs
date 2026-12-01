@@ -1,0 +1,15 @@
+{
+  "exampleId": "comments-hero-phone",
+  "gitCommit": "952802f583d6ef6fd9dc986516da2e131996311c",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "d70c952a",
+  "indexSha256": "d70c952a386ecdba355fa57f6a877e01a578fb7dfcaffaeda981ae63a4450feb",
+  "buildTime": "2026-11-30T21:19:16.019Z"
+}

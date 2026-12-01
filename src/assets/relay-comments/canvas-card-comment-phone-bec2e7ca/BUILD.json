@@ -1,0 +1,15 @@
+{
+  "exampleId": "canvas-card-comment-phone",
+  "gitCommit": "8b49187c3545e4b3c39e0e2dee296bfd4af030e0",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "bec2e7ca",
+  "indexSha256": "bec2e7ca27a4a9c4a683ba96ad9d574a298ba8ca8c6cc26d8122fb607d95cc5b",
+  "buildTime": "2026-11-30T21:29:57.814Z"
+}

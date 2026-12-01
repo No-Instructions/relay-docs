@@ -1,0 +1,15 @@
+{
+  "exampleId": "reply-to-thread-phone",
+  "gitCommit": "d0a040b7786e90ead1a184d0f6ad7fb7857aba0d",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "976e9814",
+  "indexSha256": "976e9814723d61c156ca79090ddfcfebd4a30720a0158652022e2dc8821e8a8b",
+  "buildTime": "2026-11-30T21:43:08.603Z"
+}

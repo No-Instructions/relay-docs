@@ -1,0 +1,15 @@
+{
+  "exampleId": "callout-comment-desktop",
+  "gitCommit": "8b49187c3545e4b3c39e0e2dee296bfd4af030e0",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "6e3a4480",
+  "indexSha256": "6e3a44805345858919d88dca06881165b1624fcf7cf55941d6ca3beb400501f8",
+  "buildTime": "2026-11-30T21:25:02.286Z"
+}

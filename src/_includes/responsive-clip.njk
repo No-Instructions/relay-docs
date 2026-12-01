@@ -2,10 +2,10 @@
 <iframe data-clip-desktop="{{ desktop }}" data-clip-phone="{{ phone }}" style="--clip-desktop-ratio: {{ desktopRatio }}; --clip-phone-ratio: {{ phoneRatio }}" title="{{ title }}"{% if linked %} tabindex="-1"{% endif %}></iframe>
 {% endmacro %}
 
-{% macro commentsHero(linked = false) %}
-{{ responsiveClip("/assets/relay-comments/hero-desktop-e810e6d2/index.html", "/assets/relay-comments/hero-phone-a0ad4d8b/index.html", "752 / 470", "360 / 800", "Adding a comment, replying, and resolving the thread in Obsidian", linked) }}
+{% macro commentsHero(linked = false, desktop = "/assets/relay-comments/hero-desktop-518cefce/index.html", phone = "/assets/relay-comments/hero-phone-d70c952a/index.html") %}
+{{ responsiveClip(desktop, phone, "752 / 470", "360 / 800", "Adding a comment, replying, and resolving the thread in Obsidian", linked) }}
 {% endmacro %}
 
-{% macro sameLineEditing(linked = true, phone = "/assets/same-line-editing/framed-phone-fcb15bd7/index.html") %}
-{{ responsiveClip("/assets/same-line-editing/framed-desktop-9ee0c130/index.html", phone, "600 / 316", "360 / 800", "Two people editing the same line in an Obsidian note", linked) }}
+{% macro sameLineEditing(linked = true, phone = "/assets/same-line-editing/framed-phone-20cd4367/index.html", desktop = "/assets/same-line-editing/framed-desktop-96903062/index.html") %}
+{{ responsiveClip(desktop, phone, "600 / 316", "360 / 800", "Two people editing the same line in an Obsidian note", linked) }}
 {% endmacro %}

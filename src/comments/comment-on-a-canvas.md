@@ -10,7 +10,7 @@ Use Relay Comments to discuss a Canvas node, a position in the layout, or select
 
 {% from "responsive-clip.njk" import responsiveClip %}
 <figure class="comments-guide-animation comments-native-column" id="canvas-card-comment-demo">
-  {{ responsiveClip("/assets/relay-comments/canvas-card-comment-desktop-baf6a41d/index.html", "/assets/relay-comments/canvas-card-comment-phone-d36b083e/index.html", "752 / 470", "360 / 800", "Comment on a Canvas card, then place a pin in empty space") }}
+  {{ responsiveClip("/assets/relay-comments/canvas-card-comment-desktop-40bc6b80/index.html", "/assets/relay-comments/canvas-card-comment-phone-bec2e7ca/index.html", "752 / 470", "360 / 800", "Comment on a Canvas card, then place a pin in empty space") }}
 </figure>
 
 ## Before you start
@@ -37,7 +37,7 @@ Open the context menu on the node or the selected passage and choose **Add comme
 The **Relay Comments: Add comment to canvas (click to place)** command also starts pin placement.
 
 <figure class="comments-guide-animation comments-native-column" id="canvas-pin-demo">
-  <iframe data-comments-animation loading="eager" style="--desktop-scene-height: 492; --phone-scene-height: 520" src="/assets/relay-comments/canvas-pin-loop-a6564637/index.html" title="Place a comment pin on a Canvas"></iframe>
+  <iframe data-comments-animation loading="eager" style="--desktop-scene-height: 492; --phone-scene-height: 520" src="/assets/relay-comments/canvas-pin-loop-e2c91764/index.html" title="Place a comment pin on a Canvas"></iframe>
 </figure>
 
 ### Use the comment shortcut

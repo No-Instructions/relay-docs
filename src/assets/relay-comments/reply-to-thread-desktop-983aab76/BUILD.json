@@ -1,0 +1,15 @@
+{
+  "exampleId": "reply-to-thread-desktop",
+  "gitCommit": "952802f583d6ef6fd9dc986516da2e131996311c",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "983aab76",
+  "indexSha256": "983aab76651d21a4d579a6ea283bc9b45f5f76e392d15325e13e4a0962ef743f",
+  "buildTime": "2026-11-30T21:20:44.883Z"
+}

@@ -45,7 +45,7 @@ Choose text from one Markdown line of the callout, whether the callout is open f
 3. In the sidebar, enter your comment in **Write a comment…** and select **Comment**.
 
 <figure class="comments-guide-animation comments-native-column" id="callout-comment-demo">
-  {{ responsiveClip("/assets/relay-comments/callout-comment-desktop-913c27c0/index.html", "/assets/relay-comments/callout-comment-phone-02e71226/index.html", "720 / 340", "360 / 800", "Comment on a phrase inside a rendered callout using the keyboard shortcut") }}
+  {{ responsiveClip("/assets/relay-comments/callout-comment-desktop-6e3a4480/index.html", "/assets/relay-comments/callout-comment-phone-5bc0a5a2/index.html", "720 / 340", "360 / 800", "Comment on a phrase inside a rendered callout using the keyboard shortcut") }}
 </figure>
 
 If Relay Comments can’t match your selection to the callout’s Markdown, it shows “Can't comment on text inside a rendered block. Open the block for editing and select the text there.” This can happen when the selection:
@@ -65,7 +65,7 @@ For an Obsidian `==highlight==`, select the whole highlighted passage. A partial
 The sidebar lists the note’s comments, suggestions, and highlights. To open it, select **Open Relay Comments** in the ribbon, or run **Open review sidebar** from the [command palette](https://obsidian.md/help/plugins/command-palette). To close it, run **Close review sidebar**. To open the command palette on macOS, press Cmd+P. On Windows or Linux, press Ctrl+P. On mobile, pull down from the top of the app if [Quick Action](https://obsidian.md/help/mobile#Quick%20Action) uses its default setting.
 
 <figure class="comments-guide-animation comments-native-column" id="open-sidebar-demo">
-  {{ responsiveClip("/assets/relay-comments/open-sidebar-desktop-34cd96f9/index.html", "/assets/relay-comments/open-sidebar-phone-fdf8fe28/index.html", "752 / 470", "360 / 800", "Open the Relay Comments sidebar from the ribbon") }}
+  {{ responsiveClip("/assets/relay-comments/open-sidebar-desktop-8749d5ac/index.html", "/assets/relay-comments/open-sidebar-phone-30f93a35/index.html", "752 / 470", "360 / 800", "Open the Relay Comments sidebar from the ribbon") }}
 </figure>
 
 With the sidebar open, click a highlighted passage in Live Preview to select its comment thread in the sidebar. For comments inside rendered tables and callouts, hover over the highlighted text to preview the thread, or select it to open the thread in the sidebar.
@@ -73,7 +73,7 @@ With the sidebar open, click a highlighted passage in Live Preview to select its
 A comment written directly in Markdown can stand on its own. If it follows a word, the sidebar shows that word above the message, like **2007** in the first card below. If there’s no preceding word on the line, the sidebar shows **Comment** instead, as it does for Arlo’s “Link Kay’s original talk.”
 
 <figure class="comments-guide-animation comments-native-column" id="standalone-sidebar-demo">
-  <iframe data-comments-animation style="--phone-scene-height: 360" src="/assets/relay-comments/standalone-sidebar/index.html?v=t14-5f3f280a" title="Read standalone comments with and without an anchor word in the sidebar"></iframe>
+  <iframe data-comments-animation style="--phone-scene-height: 360" src="/assets/relay-comments/standalone-sidebar-bb8ebc30/index.html" title="Read standalone comments with and without an anchor word in the sidebar"></iframe>
 </figure>
 
 ## Reply to a thread

@@ -1,0 +1,15 @@
+{
+  "exampleId": "suggested-edits-desktop",
+  "gitCommit": "8b49187c3545e4b3c39e0e2dee296bfd4af030e0",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "48394311",
+  "indexSha256": "483943110af1b271b3ae767783fe2138782379b39111cda36f7cfe95af0006da",
+  "buildTime": "2026-11-30T21:26:26.455Z"
+}

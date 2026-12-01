@@ -1,0 +1,15 @@
+{
+  "exampleId": "create-suggestion-phone",
+  "gitCommit": "8b49187c3545e4b3c39e0e2dee296bfd4af030e0",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "5b09d0ea",
+  "indexSha256": "5b09d0ea390a6c96109a43402ab9be0fc052b1961fd3a397b42e46a5a897c2ed",
+  "buildTime": "2026-11-30T21:31:39.833Z"
+}

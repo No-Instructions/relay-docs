@@ -1,0 +1,15 @@
+{
+  "exampleId": "open-sidebar-phone",
+  "gitCommit": "8b49187c3545e4b3c39e0e2dee296bfd4af030e0",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "0.8.13",
+    "relayComments": "0.6.0",
+    "obsidianMobile": "1.12.7"
+  },
+  "indexHash": "30f93a35",
+  "indexSha256": "30f93a35338bd908c5cf0cef048d77f1fe2677a99e38b0c4a982251b45af31d9",
+  "buildTime": "2026-11-30T21:33:30.008Z"
+}
