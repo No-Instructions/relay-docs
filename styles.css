@@ -589,6 +589,14 @@ body.no-toc .layout {
   text-decoration: underline;
 }
 
+[data-theme="dark"] .doc-content :is(p, li) a:not(:where(
+  .section-card, .product-card, [role="button"],
+  .section-card *, .product-card *, .guide-step-title *,
+  h2 *, h3 *, h4 *, h5 *, h6 *, nav *
+)) {
+  text-decoration: underline;
+}
+
 /* Code */
 .doc-content code {
   font-family: var(--font-mono);
