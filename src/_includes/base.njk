@@ -15,7 +15,8 @@
     {% if currentProduct and currentProduct.versions.length %}<meta name="relay-docs-edition" content="{{ (currentProduct | versionForUrl(page.url)).label }}" />{% endif %}
     {% if docsPreview %}<meta name="robots" content="noindex, nofollow" />{% endif %}
 
-    {% set pageTitle = (title + " — " + site.title) if (title and title != site.title) else site.title %}
+    {% set titleForMetadata = documentTitle or title %}
+    {% set pageTitle = (titleForMetadata + " — " + site.title) if (titleForMetadata and titleForMetadata != site.title) else site.title %}
     {% set pageDescription = description or site.description %}
     <title>{{ pageTitle }}</title>
     <meta name="description" content="{{ pageDescription }}" />

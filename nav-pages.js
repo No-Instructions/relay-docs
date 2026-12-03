@@ -12,9 +12,11 @@ function allPages(nav) { return nav.groups.flatMap(group => leaves(group.pages))
 // pages are alternatives rather than a series (cards: true in the nav).
 function sections(nav) {
   return nav.groups.flatMap(group => [
-    ...(group.headingOnly ? [] : [{ kind: 'hub', title: group.group, path: group.path, pages: group.pages }]),
+    ...(group.headingOnly ? [] : [{ kind: 'hub', title: group.group, path: group.path, pages: group.pages,
+      pageTitle: group.pageTitle, description: group.description }]),
     ...group.pages.filter(item => item.children && !item.headingOnly).map(item => ({
       kind: 'guide', title: item.title, path: item.path, pages: item.children,
+      pageTitle: item.pageTitle, description: item.description,
       outcome: item.outcome, paths: item.paths, video: item.video, ordered: Boolean(item.ordered), cards: Boolean(item.cards)
     }))
   ]);

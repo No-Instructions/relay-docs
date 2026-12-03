@@ -8,7 +8,8 @@ pagination:
 permalink: "/{{ section.path }}/"
 eleventyComputed:
   title: "{{ section.title }}"
-  description: "{{ section.outcome or ('Browse ' + (section.title | lower) + ' documentation for Relay.') }}"
+  documentTitle: "{{ section.pageTitle or section.title }}"
+  description: "{{ section.description or section.outcome or ('Browse ' + (section.title | lower) + ' documentation for Relay.') }}"
   ogSlug: "{{ section.path.split('/') | last }}"
 ---
 {% from "section-card.njk" import sectionCard %}

@@ -140,6 +140,8 @@
       {
         "group": "Getting started",
         "path": "mcp/getting-started",
+        "pageTitle": "Getting started with Relay MCP",
+        "description": "Relay MCP connects your assistants to the notes in your Relay Servers.",
         "pages": [
           {
             "title": "Relay MCP",
@@ -150,6 +152,8 @@
       {
         "group": "How Relay works",
         "path": "mcp/how-relay-works",
+        "pageTitle": "How Relay MCP works",
+        "description": "Your notes stay in your Relay Server and on the devices you sync. Relay MCP lets assistants open the notes you share.",
         "pages": [
           {
             "title": "Where your notes live",
@@ -160,6 +164,8 @@
       {
         "group": "Guides",
         "path": "mcp/guides",
+        "pageTitle": "Relay MCP guides",
+        "description": "Connect Claude or Claude Code to Relay and choose which notes your assistant can access.",
         "pages": [
           {
             "title": "Connect an assistant",
@@ -174,6 +180,8 @@
               }
             ],
             "path": "mcp/guides/connect-an-assistant",
+            "pageTitle": "Connect an assistant to Relay MCP",
+            "description": "Connect Claude or Claude Code to Relay and authorize access to your notes.",
             "open": true,
             "cards": true
           },
@@ -194,6 +202,8 @@
               }
             ],
             "path": "mcp/guides/manage-access",
+            "pageTitle": "Manage access with Relay MCP",
+            "description": "In Relay Console, review connected apps, limit access to Shared Folders, or disconnect an assistant.",
             "open": true,
             "cards": true
           }
@@ -202,6 +212,8 @@
       {
         "group": "Troubleshooting",
         "path": "mcp/troubleshooting",
+        "pageTitle": "Relay MCP troubleshooting",
+        "description": "Reconnect Claude to Relay or check why your assistant cannot open a shared note.",
         "pages": [
           {
             "title": "Claude says Relay didn’t respond",
@@ -216,6 +228,8 @@
       {
         "group": "Reference",
         "path": "mcp/reference",
+        "pageTitle": "Relay MCP reference",
+        "description": "The Relay MCP server URL, sign-in method, and supported note operations.",
         "pages": [
           {
             "title": "MCP server settings",
