@@ -8,13 +8,14 @@ function leaves(items) {
 }
 function allPages(nav) { return nav.groups.flatMap(group => leaves(group.pages)); }
 // Top-level groups render as hubs; subgroups render as guides, numbered
-// when their pages are steps to follow in order.
+// when their pages are steps to follow in order, or as plain cards when the
+// pages are alternatives rather than a series (cards: true in the nav).
 function sections(nav) {
   return nav.groups.flatMap(group => [
-    { kind: 'hub', title: group.group, path: group.path, pages: group.pages },
-    ...group.pages.filter(item => item.children).map(item => ({
+    ...(group.headingOnly ? [] : [{ kind: 'hub', title: group.group, path: group.path, pages: group.pages }]),
+    ...group.pages.filter(item => item.children && !item.headingOnly).map(item => ({
       kind: 'guide', title: item.title, path: item.path, pages: item.children,
-      outcome: item.outcome, paths: item.paths, video: item.video, ordered: Boolean(item.ordered)
+      outcome: item.outcome, paths: item.paths, video: item.video, ordered: Boolean(item.ordered), cards: Boolean(item.cards)
     }))
   ]);
 }

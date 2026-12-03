@@ -12,7 +12,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {% if currentProduct %}<meta name="relay-docs-edition" content="{{ (currentProduct | versionForUrl(page.url)).label }}" />{% endif %}
+    {% if currentProduct and currentProduct.versions.length %}<meta name="relay-docs-edition" content="{{ (currentProduct | versionForUrl(page.url)).label }}" />{% endif %}
     {% if docsPreview %}<meta name="robots" content="noindex, nofollow" />{% endif %}
 
     {% set pageTitle = (title + " — " + site.title) if (title and title != site.title) else site.title %}
@@ -77,6 +77,47 @@
     <script defer data-domain="docs.relay.md" src="https://plausible.io/js/script.js"></script>
     {% if responsiveClips %}<script defer src="/assets/js/responsive-clips.js"></script>{% endif %}
     {% if commentsAnimation %}<script src="/assets/js/comments-animation-size.js"></script>{% endif %}
+    {% if docsPreview and page.url in baselineReviewRoutes %}
+    <script data-baseline-review-bridge="/assets/js/review-page-bridge.js">
+      (function () {
+        var loader = document.currentScript;
+        var query = new URLSearchParams(location.search);
+        if (window.parent === window || query.get('baseline_review') !== '1') return;
+        document.documentElement.setAttribute('data-baseline-review', '');
+        {% include "baseline-review-hints.njk" %}
+        window.addEventListener('baseline-review-theme', function (event) {
+          var theme = event.detail && event.detail.theme;
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+        });
+        // The review iframe suppresses referrers. Select the bridge from the actual parent's init.
+        function loadReviewBridge(event) {
+          if (!event.isTrusted || event.source !== parent || event.data?.type !== 'baseline-review:init') return;
+          var isolated = event.origin === 'http://127.0.0.1:8878';
+          var clipReview = isolated || event.origin === 'http://127.0.0.1:8750';
+          var conversations = event.origin === 'http://127.0.0.1:8880' &&
+            query.get('baseline_review_conversations') === 'playground';
+          if (!clipReview && !conversations) return;
+          window.removeEventListener('message', loadReviewBridge);
+          var bridge = document.createElement('script');
+          bridge.src = clipReview ? '/assets/js/review-page-bridge-v3.js' : loader.dataset.baselineReviewBridge;
+          if (isolated) {
+            var helper = document.createElement('script');
+            helper.src = '/assets/js/review-clip-notes-v3.js';
+            helper.integrity = 'sha256-z9pt/wZB8pIF2cZaW8w0uH4X729kpZMBEP9v++KRUDI=';
+            helper.onload = function () {
+              if (window.ReviewClipNotes) document.head.append(bridge);
+            };
+            document.head.append(helper);
+          } else {
+            document.head.append(bridge);
+          }
+        }
+        window.addEventListener('message', loadReviewBridge);
+      })();
+    </script>
+    {% endif %}
   </head>
   <body class="{% block bodyClass %}{% endblock %}">
     <a href="#main" class="skip-link">Skip to content</a>

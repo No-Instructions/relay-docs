@@ -133,17 +133,20 @@ test('the CLI guards the complete pipeline, preserves order and returns the chil
   fs.copyFileSync(path.join(__dirname, 'prepare-build.js'), path.join(root, 'prepare-build.js'));
   const expected = [
     'node_modules/@11ty/eleventy/cmd.cjs',
+    'tooling/check-approved-clips.js',
     'generate-llms-full.js',
     'generate-og-images.js',
     'validate-site.js',
+    'tooling/baseline-page-digests.js --prebuild',
+    'tooling/baseline-page-digests.js --postbuild',
   ];
-  for (const step of expected) {
+  for (const step of [...expected.slice(0, 5), 'tooling/baseline-page-digests.js']) {
     const script = path.join(root, step);
     fs.mkdirSync(path.dirname(script), { recursive: true });
     fs.writeFileSync(script, `
       const fs = require('node:fs');
       if (!fs.existsSync('.docs-build.lock')) process.exit(91);
-      fs.appendFileSync('pipeline.log', ${JSON.stringify(step + '\n')});
+      fs.appendFileSync('pipeline.log', [${JSON.stringify(step)}, ...process.argv.slice(2)].join(' ') + '\\n');
       if (${JSON.stringify(step)} === ${JSON.stringify(expected[0])}) {
         fs.writeFileSync('_site/index.html', process.env.BUILD_FIXTURE_BODY);
       }
@@ -168,7 +171,7 @@ test('the CLI guards the complete pipeline, preserves order and returns the chil
   assert.equal(defaultBuild.status, 0, defaultBuild.stderr);
   assert.equal(content(output), 'default build');
   assert.deepEqual(fs.readFileSync(path.join(root, 'pipeline.log'), 'utf8').trim().split('\n'),
-    [...expected, ...expected.slice(0, 3), ...expected.slice(0, 3)]);
+    [...expected, ...expected.slice(0, 4), ...expected.slice(0, 4), ...expected.slice(5)]);
 });
 
 test('storage failure staging new state leaves the current output and prior rollback untouched', t => {

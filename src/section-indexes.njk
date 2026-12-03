@@ -42,6 +42,13 @@ eleventyComputed:
 {%- endfor %}
 </ul>
 {%- endif %}
+{%- if section.cards %}
+<ul id="guides" class="section-cards" role="list">
+{%- for item in section.pages %}
+  {{ card(item) }}
+{%- endfor %}
+</ul>
+{%- else %}
 {%- set listTag = 'ol' if section.ordered else 'ul' %}
 <{{ listTag }} id="guides" class="guide-steps{% if not section.ordered %} guide-steps-unordered{% endif %}" role="list">
 {%- for item in section.pages %}
@@ -54,6 +61,7 @@ eleventyComputed:
   </li>
 {%- endfor %}
 </{{ listTag }}>
+{%- endif %}
 
 {%- else -%}
 

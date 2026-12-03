@@ -6,11 +6,12 @@ const { execFileSync } = require('node:child_process');
 test('normal builds omit draft and hidden products; preview flags are independent', () => {
  const catalog=require('./docs-products.json');
  const publicProducts=getProducts(catalog,{previewSoon:false,previewDrafts:false});
- assert.deepEqual(publicProducts.map(p=>p.slug),['relay','relay-comments']);
- const fixture=catalog.map(p=>p.slug==='relay-comments'?{...p,draft:true}:p);
+ assert.deepEqual(publicProducts.map(p=>p.slug),['relay','relay-comments','relay-mcp']);
+ assert.equal(productForUrl('/console/connected-apps/').slug,'relay-mcp');
+ const fixture=catalog.map(p=>['relay-comments','relay-mcp'].includes(p.slug)?{...p,draft:true}:p);
  assert.deepEqual(getProducts(fixture,{previewSoon:false,previewDrafts:false}).map(p=>p.slug),['relay']);
- assert.deepEqual(getProducts(fixture,{previewSoon:true,previewDrafts:false}).map(p=>p.slug),['relay','relay-cli','relay-mcp']);
- assert.deepEqual(getProducts(fixture,{previewSoon:false,previewDrafts:true}).map(p=>p.slug),['relay','relay-comments']);
+ assert.deepEqual(getProducts(fixture,{previewSoon:true,previewDrafts:false}).map(p=>p.slug),['relay','relay-cli']);
+ assert.deepEqual(getProducts(fixture,{previewSoon:false,previewDrafts:true}).map(p=>p.slug),['relay','relay-comments','relay-mcp']);
 });
 test('Obsidian navigation preserves the live structure byte for byte as data',()=>{
  assert.deepEqual(getNavigation().groups.filter(g=>g.productId==='relay'&&!g.version).map(({productId,...g})=>g),require('./docs-nav.json').groups);

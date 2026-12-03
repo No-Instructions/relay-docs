@@ -1,0 +1,193 @@
+{
+  "/": [
+    {
+      "selector": ".home-editing-demo .home-demo-window iframe",
+      "scene": "docs-home-same-line-framed"
+    },
+    {
+      "selector": ".comments-thread-hero.home-demo-action .home-demo-window iframe",
+      "scene": "hero-claude-norelay"
+    }
+  ],
+  "/introduction/": [
+    {
+      "selector": ".home-editing-demo iframe",
+      "scene": "docs-home-same-line-framed"
+    }
+  ],
+  "/comments/": [
+    {
+      "selector": ".comments-hero.comments-thread-hero iframe",
+      "scene": "hero-claude-norelay"
+    }
+  ],
+  "/comments/0.5.2/": [
+    {
+      "selector": ".comments-hero.comments-thread-hero iframe",
+      "scene": "hero-claude-norelay"
+    }
+  ],
+  "/comments/suggest-edits/": [
+    {
+      "selector": "#create-suggestion-review-demo iframe",
+      "scene": "docs-create-suggestion",
+      "desktopReviewCandidate": {
+        "buildSha256": "5870ce51648224c30e5a87fd88d79c70e63bf2a52db5ec8754e893d6842931f0",
+        "bundleSha256": "6e69c835180557c209b2c2397ded6799133b1684302eca21ffc41ae4abe92318",
+        "scriptSha256": "f1adea9fd732798ac16fc117a254f59c52c6854ae71cdf4f2d2e6180725b3449",
+        "phone": {
+          "buildSha256": "4cf95adf331a3843566d89144d26f2f28b1d1d8788ae767b895e82982ac9ca98",
+          "bundleSha256": "1ee2c8aec335dfbb311b4248a7af624cdfc6f81347f8ae6a48badd701a8225d8"
+        }
+      }
+    },
+    {
+      "selector": "#accept-suggestion-demo iframe",
+      "scene": "readme-suggested-edits"
+    }
+  ],
+  "/comments/comment-on-a-note/": [
+    {
+      "selector": "#add-comment-demo iframe",
+      "scene": "hero-claude-norelay"
+    },
+    {
+      "selector": "#open-sidebar-demo iframe",
+      "scene": "readme-sidebar-open"
+    },
+    {
+      "selector": "#callout-comment-demo iframe",
+      "scene": "docs-callout-comment",
+      "draftDesktop": {
+        "kind": "retained-final",
+        "buildSha256": "913c27c0105f10368a190040b76281fa77f9d092f39dca3890e8c9549803b11e",
+        "reason": "Retain the exact Docs Final while the new desktop export is scoped to marketing.",
+        "route": "/comments/comment-on-a-note/"
+      }
+    },
+    {
+      "selector": "#standalone-sidebar-demo iframe",
+      "reason": "Shows standalone comments with and without anchor words. The approved sidebar clip only opens it.",
+      "files": {
+        "/assets/relay-comments/standalone-sidebar/index.html?v=t14-fd35e81c": "4d7329d2987c8a9bc7ae7ef051a45e6960a250df07735bde4585640a9df21a0e"
+      },
+      "dependencies": {
+        "/assets/js/comments-animation-size.js": "f80a17de4c0a3dc14d1c99465b5c09ef732f25c14e1ad221964922b60647303c"
+      }
+    }
+  ],
+  "/comments/comment-on-a-canvas/": [
+    {
+      "selector": "#canvas-card-comment-demo iframe",
+      "scene": "readme-canvas-comments"
+    },
+    {
+      "selector": "#canvas-pin-demo iframe",
+      "reason": "Shows placing a freestanding comment from Add comment in the command palette. The approved Canvas clip demonstrates card comment and contextual pin actions.",
+      "files": {
+        "/assets/relay-comments/canvas-pin-loop-a6564637/index.html": "fa99b6b819f243bbca9f66a6f5c3980776c42460609ed86589962f376fbac781"
+      },
+      "dependencies": {
+        "/assets/js/comments-animation-size.js": "f80a17de4c0a3dc14d1c99465b5c09ef732f25c14e1ad221964922b60647303c"
+      }
+    }
+  ],
+  "/comments/set-your-comment-identity/": [
+    {
+      "selector": "#comment-identity-demo iframe",
+      "scene": "comments-identity-close-up"
+    }
+  ],
+  "/comments/use-with-collaborators/": [
+    {
+      "selector": "#reply-to-thread-demo iframe",
+      "scene": "readme-comment-thread",
+      "draftDesktop": {
+        "kind": "linked-review-candidate",
+        "buildSha256": "daee980604f99c60c5ba12f7f2fd9cd79a55c4da43d1d325bf6caa72b6080e03",
+        "sourceScene": "docs-use-with-collaborators",
+        "targetNoteId": "33216014a044329d",
+        "reason": "Preview the staggered typing and selection fix specifically requested on the team guide.",
+        "route": "/comments/use-with-collaborators/"
+      }
+    }
+  ],
+  "/guides/collaborate-on-an-obsidian-canvas/": [
+    {
+      "selector": "#canvas-live-presence-demo iframe",
+      "reason": "Shows two collaborators editing the same Canvas. The approved Canvas clip demonstrates comments.",
+      "files": {
+        "/assets/canvas-live-presence/index.html?v=5444086-c6324368": "bf73ea7b59196f22e4f83ca8b0a6cf9192a1665963370ae8b162bb297da89e27"
+      },
+      "dependencies": {
+        "/assets/js/comments-animation-size.js": "f80a17de4c0a3dc14d1c99465b5c09ef732f25c14e1ad221964922b60647303c"
+      }
+    },
+    {
+      "selector": ".doc-content video.docs-video",
+      "reason": "Native recording of shared Canvas editing at twice speed. No approved equivalent.",
+      "files": {
+        "/assets/canvas-collaboration-loop-20260914/canvas-collaboration-loop-poster.webp": "45f1d3156f5aa0088b1dd37bc09157c4bdc05c014e354439b6774647f06bf8d8",
+        "/assets/canvas-collaboration-loop-20260914/canvas-collaboration-loop.webm": "349643b5d58fe030ea183157d0c95ea69b521af97df18af8657dcbe89b145880",
+        "/assets/canvas-collaboration-loop-20260914/canvas-collaboration-loop.mp4": "4a38f5ea55bf9b611b3d8366816f26ed0473bf29ed1db6a72f075fabd5c882da"
+      },
+      "dependencies": {
+        "/assets/js/video-loop.js": "4e68aba9616fc74734c702fd35d98eb4eaa29127bc24fdfd7a23d3a97f026e3b"
+      }
+    }
+  ],
+  "/guides/remove-a-user/": [
+    {
+      "selector": ".doc-content video.docs-video",
+      "reason": "Native recording of removing a collaborator from a Relay server. No approved equivalent.",
+      "files": {
+        "/assets/remove-a-user/remove-user-charlie-poster.png": "f72e774b6885158186d61d1c24ecd5458eda6a9b50c4b417dcbcadb759e8c00f",
+        "/assets/remove-a-user/remove-user-1-5x.webm": "4307cea98aa6726534331f929f25d9352f45fa3d2094de4671d8b07540ad4a70",
+        "/assets/remove-a-user/remove-user-1-5x.mp4": "b20a61c77f0cad2cb1eb6dbf8261cae99b6c354f0c37c25887eb82df9cb4126c"
+      },
+      "dependencies": {
+        "/assets/js/removal-video-once.js?v=d55c88b2e4b3": "d55c88b2e4b3a390d352e6529b251f1ce5706beef995e563c6b80e7b8ee5e236"
+      }
+    }
+  ],
+  "/reference/command-palette/": [
+    {
+      "selector": "#create-suggestion-review-demo iframe",
+      "scene": "docs-create-suggestion",
+      "desktopReviewCandidate": {
+        "buildSha256": "5870ce51648224c30e5a87fd88d79c70e63bf2a52db5ec8754e893d6842931f0",
+        "bundleSha256": "6e69c835180557c209b2c2397ded6799133b1684302eca21ffc41ae4abe92318",
+        "scriptSha256": "f1adea9fd732798ac16fc117a254f59c52c6854ae71cdf4f2d2e6180725b3449",
+        "phone": {
+          "buildSha256": "4cf95adf331a3843566d89144d26f2f28b1d1d8788ae767b895e82982ac9ca98",
+          "bundleSha256": "1ee2c8aec335dfbb311b4248a7af624cdfc6f81347f8ae6a48badd701a8225d8"
+        }
+      }
+    }
+  ],
+  "/mcp/": [
+    {
+      "selector": "#mcp-hero iframe",
+      "reason": "Approved production placement for this Relay MCP demonstration.",
+      "files": {
+        "/assets/relay-mcp/hero-ghost-text-fixed-5b58ba1f/index.html": "5b58ba1fb8bb596cbb00d68eeaf5a55fd07386109234426b06ce284646cf1957"
+      }
+    },
+    {
+      "selector": "#see-what-it-can-reach-demo iframe",
+      "reason": "Approved production placement for this Relay MCP demonstration.",
+      "files": {
+        "/assets/relay-mcp/list-notes-sidebar-only-7f0cf057/index.html": "7f0cf057c29a72091c6ad16e5c23049b997ec2aaac08f15405533cdff62b7bc2"
+      }
+    }
+  ],
+  "/mcp/connect-claude/": [
+    {
+      "selector": "#claude-setup-demo iframe",
+      "reason": "Approved production placement for this Relay MCP demonstration.",
+      "files": {
+        "/assets/relay-mcp/claude-add-connector-no-made-up-005b719b/index.html": "005b719b0666a542c98769a52441c7cb871f26e4dcb2b8641f57c5d8f2b4c304"
+      }
+    }
+  ]
+}

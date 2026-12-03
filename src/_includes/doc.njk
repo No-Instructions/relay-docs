@@ -20,7 +20,7 @@
       <div class="product-heading-row">
         <h2 class="product-section-heading" id="product-{{ product.id }}">
           {% if product.status == 'shipped' %}
-          <a href="{{ edition.url }}">{{ product.name }}</a>
+          <a href="{{ edition.url or product.landingUrl }}">{{ product.name }}</a>
           {% else %}<span aria-disabled="true">{{ product.name }}</span>{% endif %}
         </h2>
         {% include "product-version.njk" %}
@@ -28,10 +28,10 @@
       {% if product.status == 'shipped' %}
       <div class="product-pages" id="pages-{{ product.id }}">
     {% for group in navigation.groups %}
-    {% if group.productId == product.id and (group.version or product.version) == edition.label %}
+    {% if group.productId == product.id and (not product.versions.length or (group.version or product.version) == edition.label) %}
     <div class="nav-group">
       {% if group.group != product.name %}
-      <h3 class="nav-group-label"><a href="/{{ group.path }}/"{% if page.url == "/" + group.path + "/" %} class="active" aria-current="page"{% endif %}>{{ group.group }}</a></h3>
+      <h3 class="nav-group-label">{% if group.headingOnly %}{{ group.group }}{% else %}<a href="/{{ group.path }}/"{% if page.url == "/" + group.path + "/" %} class="active" aria-current="page"{% endif %}>{{ group.group }}</a>{% endif %}</h3>
       {% endif %}
       <ul>
         {% if group.group == product.name %}
@@ -40,11 +40,11 @@
         {% for item in group.pages %}
         <li>
           {% if item.children %}
-          {% set subgroupOpen = page.url in item.urls %}
+          {% set subgroupOpen = item.open or (page.url in item.urls) %}
           {% set subgroupId = "nav-" + (item.path | replace("/", "-")) %}
           <div class="nav-subgroup">
             <div class="nav-subgroup-row">
-              <a href="/{{ item.path }}/"{% if page.url == "/" + item.path + "/" %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+              {% if item.headingOnly %}<span>{{ item.title }}</span>{% else %}<a href="/{{ item.path }}/"{% if page.url == "/" + item.path + "/" %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>{% endif %}
               <button type="button" class="nav-subgroup-toggle" aria-expanded="{{ 'true' if subgroupOpen else 'false' }}" aria-controls="{{ subgroupId }}" aria-label="{{ item.title }} pages"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" /></svg></button>
             </div>
             <ul id="{{ subgroupId }}"{% if not subgroupOpen %} data-closed{% endif %}>
@@ -65,7 +65,7 @@
     </div>
     {% endif %}
     {% endfor %}
-      <a class="product-release-notes" href="{{ product.releaseNotesUrl }}">Release notes<span class="sr-only"> for {{ product.name }}</span></a>
+      {% if product.releaseNotesUrl %}<a class="product-release-notes" href="{{ product.releaseNotesUrl }}">Release notes<span class="sr-only"> for {{ product.name }}</span></a>{% endif %}
       </div>
       {% endif %}
     </section>

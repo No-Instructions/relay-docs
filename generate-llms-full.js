@@ -77,9 +77,9 @@ function generateLlmsTxt() {
 
   const pageLines = [];
   for (const product of products.filter(p => p.status === 'shipped')) {
-    for (const version of product.versions) {
+    for (const version of product.versions.length ? product.versions : [{}]) {
       const productNav = { groups: nav.groups.filter(g => g.productId === product.slug && (g.version || product.version) === version.label) };
-      pageLines.push(`## ${product.name} ${version.label}`, '');
+      pageLines.push(`## ${product.name}${version.label ? ' ' + version.label : ''}`, '');
       pageLines.push(...sections(productNav).map(section => `- [${section.title}](${SITE_URL}/${section.path}/)`));
       for (const group of productNav.groups) for (const page of leaves(group.pages)) {
         const htmlFile = path.join(SITE_DIR, page.path, 'index.html');

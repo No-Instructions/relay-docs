@@ -16,11 +16,14 @@ function decorateExternalLinks(html,{previewOrigin}={}){
  $('.doc-content a[href]').each((_,node)=>{
   const a=$(node);
   if(a.closest('.toc-nav,.toc-disclosure').length||!externalWebLink(a.attr('href'),previewOrigin))return;
+  // Links to other people's pages open in a new tab, so the reader keeps their place in the docs.
+  const start=node.sourceCodeLocation&&node.sourceCodeLocation.startTag;
+  if(start&&a.attr('target')===undefined)insertions.push({offset:start.endOffset-1,text:' target="_blank" rel="noopener noreferrer"'});
   if(a.find('svg,img,.icon,.external-icon,[data-external-icon],[aria-hidden="true"]').length||a.attr('data-external-link')==='true'||/[↗]$/.test(a.text().trim()))return;
   const end=node.sourceCodeLocation&&node.sourceCodeLocation.endTag;
-  if(end)insertions.push(end.startOffset);
+  if(end)insertions.push({offset:end.startOffset,text:ICON});
  });
- for(const offset of insertions.sort((a,b)=>b-a))html=html.slice(0,offset)+ICON+html.slice(offset);
+ for(const {offset,text} of insertions.sort((a,b)=>b.offset-a.offset))html=html.slice(0,offset)+text+html.slice(offset);
  return html;
 }
 module.exports={externalWebLink,decorateExternalLinks};

@@ -6,4 +6,4 @@
           </select>
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        {% else %}<span class="product-version">{{ product.version or 'Soon' }}</span>{% endif %}
+        {% elif product.version or product.status == 'soon' %}<span class="product-version">{{ product.version or 'Soon' }}</span>{% endif %}

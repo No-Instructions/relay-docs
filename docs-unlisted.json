@@ -1,5 +1,10 @@
 [
   "guides/delete-a-shared-folder",
   "troubleshooting/stack-icon-gray",
-  "3dfb637865e1be1"
+  "3dfb637865e1be1",
+  "mcp/connected-apps",
+  "console/check-devices",
+  "mcp/connect-claude-code",
+  "mcp/connect-codex",
+  "mcp/connect-chatgpt"
 ]

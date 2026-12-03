@@ -1,0 +1,38 @@
+document.addEventListener('DOMContentLoaded', function () {
+  function mark(selector, id, clip) {
+    var element = document.querySelector('.doc-content ' + selector);
+    if (!element) return;
+    element.dataset.reviewId = id;
+    if (clip) element.setAttribute('data-review-clip', '');
+  }
+
+  document.querySelectorAll('button[id], select[id], [role="button"][id], .doc-content :is(h1,h2,h3,h4,h5,h6)[id]').forEach(function (element) {
+    element.dataset.reviewId = element.id;
+  });
+  document.querySelectorAll('.product-tab[data-product]').forEach(function (tab) {
+    tab.dataset.reviewId = 'product-tab-' + tab.dataset.product;
+  });
+  {% if page.url == '/' %}
+  document.querySelectorAll('.section-cards > li[data-product] > .section-card').forEach(function (card) {
+    card.dataset.reviewId = 'product-card-' + card.parentElement.dataset.product;
+  });
+
+  function markHeadingAbove(selector, id) {
+    var section = document.querySelector('.doc-content ' + selector);
+    var heading = section && section.previousElementSibling;
+    if (heading && heading.matches('h2')) heading.dataset.reviewId = id;
+  }
+
+  var taskList = 'ul:has(> li > a[href="/guides/share-a-folder/"])';
+  mark(taskList, 'home-tasks');
+  markHeadingAbove(taskList, 'home-tasks-heading');
+  markHeadingAbove('.home-editing-demo', 'home-edit-together-heading');
+  mark('.home-editing-demo .home-demo-window', 'home-edit-together-clip', true);
+  markHeadingAbove('.comments-thread-hero.home-demo-action', 'home-discuss-passage-heading');
+  mark('.comments-thread-hero.home-demo-action .home-demo-window', 'home-discuss-passage-clip', true);
+  {% elif page.url == '/comments/' %}
+  mark('.comments-hero.comments-thread-hero', 'comments-overview-thread-clip', true);
+  {% else %}
+  mark('h1', 'page-heading');
+  {% endif %}
+}, { once: true });

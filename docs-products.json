@@ -129,15 +129,110 @@
   },
   {
     "slug": "relay-mcp",
+    "assetsDirectory": "relay-mcp",
     "name": "Relay MCP",
-    "landingUrl": null,
-    "urlPrefix": null,
+    "landingUrl": "/mcp/",
+    "urlPrefix": "/mcp/",
     "versions": [],
-    "releaseNotesUrl": null,
-    "status": "soon",
-    "visible": false,
-    "nav": [],
-    "description": "Connect AI assistants to your Relay folders.",
-    "tabLabel": "MCP"
+    "status": "shipped",
+    "visible": true,
+    "nav": [
+      {
+        "group": "Getting started",
+        "path": "mcp/getting-started",
+        "pages": [
+          {
+            "title": "Relay MCP",
+            "path": "mcp"
+          }
+        ],
+        "headingOnly": true
+      },
+      {
+        "group": "How Relay works",
+        "path": "mcp/how-relay-works",
+        "pages": [
+          {
+            "title": "Where your notes live",
+            "path": "mcp/where-your-notes-live"
+          }
+        ],
+        "headingOnly": true
+      },
+      {
+        "group": "Guides",
+        "path": "mcp/guides",
+        "pages": [
+          {
+            "title": "Connect an assistant",
+            "children": [
+              {
+                "title": "Connect Claude",
+                "path": "mcp/connect-claude"
+              }
+            ],
+            "path": "mcp/guides/connect-an-assistant",
+            "open": true,
+            "cards": true,
+            "headingOnly": true
+          },
+          {
+            "title": "Manage access",
+            "children": [
+              {
+                "title": "Relay Console",
+                "path": "console"
+              },
+              {
+                "title": "Change an assistant’s access",
+                "path": "console/change-assistant-access"
+              },
+              {
+                "title": "Connected apps",
+                "path": "console/connected-apps"
+              }
+            ],
+            "path": "mcp/guides/manage-access",
+            "open": true,
+            "cards": true,
+            "headingOnly": true
+          }
+        ],
+        "headingOnly": true
+      },
+      {
+        "group": "Troubleshooting",
+        "path": "mcp/troubleshooting",
+        "pages": [
+          {
+            "title": "Claude says Relay didn’t respond",
+            "path": "mcp/claude-says-relay-didnt-respond"
+          },
+          {
+            "title": "My assistant can’t open a note",
+            "path": "mcp/assistant-cant-open-a-note"
+          }
+        ],
+        "headingOnly": true
+      },
+      {
+        "group": "Reference",
+        "path": "mcp/reference",
+        "pages": [
+          {
+            "title": "MCP server settings",
+            "path": "mcp/server-settings"
+          }
+        ],
+        "headingOnly": true
+      }
+    ],
+    "description": "Connect your AI assistants to the notes in your Relays.",
+    "additionalUrlPrefixes": [
+      "/console/"
+    ],
+    "additionalAssetDirectories": [
+      "relay-console"
+    ]
   }
 ]

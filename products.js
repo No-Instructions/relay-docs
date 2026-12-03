@@ -3,7 +3,7 @@ const draftProducts = catalog.filter(p => p.draft);
 const previewDrafts = process.env.DOCS_PREVIEW_DRAFTS === '1';
 const previewSoon = process.env.DOCS_PREVIEW_SOON === '1';
 const previewBuild = previewDrafts || previewSoon;
-const privateAssetDirectories = catalog.filter(p => p.draft && !previewDrafts).map(p => p.assetsDirectory).filter(Boolean);
+const privateAssetDirectories = catalog.filter(p => p.draft && !previewDrafts).flatMap(p => [p.assetsDirectory, ...(p.additionalAssetDirectories || [])]).filter(Boolean);
 function getProducts(source = catalog, flags = { previewSoon, previewDrafts }) {
   return source.filter(p => (p.visible || flags.previewSoon) && (!p.draft || flags.previewDrafts)).map(p => ({
     ...p, id: p.slug, homePath: p.landingUrl, version: p.versions[0]?.label,
@@ -13,8 +13,17 @@ function getProducts(source = catalog, flags = { previewSoon, previewDrafts }) {
 const products = getProducts();
 function productForUrl(url = '/') {
   if (typeof url !== 'string' || url === '/') return null;
-  return products.filter(p => p.urlPrefix && url.startsWith(p.urlPrefix))
-    .sort((a, b) => b.urlPrefix.length - a.urlPrefix.length)[0] || null;
+  let match = null;
+  let longest = 0;
+  for (const product of products) {
+    for (const prefix of [product.urlPrefix, ...(product.additionalUrlPrefixes || [])]) {
+      if (prefix && prefix.length > longest && url.startsWith(prefix)) {
+        match = product;
+        longest = prefix.length;
+      }
+    }
+  }
+  return match;
 }
 function versionForUrl(product, url) {
   return product.versions.filter(v => typeof url === 'string' &&
@@ -24,7 +33,7 @@ function versionForUrl(product, url) {
 }
 function versionPageUrl(product, targetVersion, pageUrl) {
   const current = versionForUrl(product, pageUrl);
-  if (!current.urlPrefix || !targetVersion.urlPrefix || !pageUrl?.startsWith(current.urlPrefix)) return targetVersion.url;
+  if (!current.urlPrefix || !targetVersion.urlPrefix || typeof pageUrl !== 'string' || !pageUrl.startsWith(current.urlPrefix)) return targetVersion.url;
   if (!product.nav) return targetVersion.url;
   const target = targetVersion.urlPrefix + pageUrl.slice(current.urlPrefix.length);
   const groups = targetVersion.navFile ? require('./' + targetVersion.navFile).groups : product.nav;
@@ -50,7 +59,7 @@ function productOgSlug(slug, url) {
     const version = versionForUrl(product, url);
     return version === product.versions[0] ? slug : `${product.slug}-${version.label}-${slug}`;
   }
-  return url === versionForUrl(product, url)?.url ? product.slug : product.slug + '-' + slug;
+  return url === (versionForUrl(product, url)?.url || product.landingUrl) ? product.slug : product.slug + '-' + slug;
 }
 function getNavigation() {
   const groups = [];

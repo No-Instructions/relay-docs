@@ -52,7 +52,7 @@ function legacyOutput(output) {
   return identity(stat);
 }
 
-function withBuildOutput(root, build) {
+function withBuildOutput(root, build, publish = () => {}) {
   const output = path.join(root, '_site');
   const retention = path.join(root, '_build-retention');
   const rollback = path.join(retention, 'previous');
@@ -219,6 +219,7 @@ function withBuildOutput(root, build) {
     }
 
     if (previousRetired) removeOwned(retired, state.previous);
+    publish();
   } finally {
     const stat = inspect(lock);
     if (!stat?.isFile() || stat.dev.toString() !== lockOwner.device || stat.ino.toString() !== lockOwner.inode) {
@@ -238,21 +239,40 @@ function runStep(args) {
   }
 }
 
-function runBuild() {
+// Runs inside withBuildOutput, so a step that fails here puts the previously served output back.
+function runBuild(advance) {
   const commands = [
     ['node_modules/@11ty/eleventy/cmd.cjs'],
+    ['tooling/check-approved-clips.js'],
     ['generate-llms-full.js'],
     ['generate-og-images.js'],
   ];
-  if (process.argv.includes('--validate')) {
+  if (process.argv.includes('--validate') || process.env.DOCS_PREVIEW_DRAFTS === '1') {
     commands.push(['validate-site.js']);
   }
+  // Last, decide on the finished output while it is still only staged: a registered marker that
+  // would move without being named stops the build here, and the previous output is restored.
+  commands.push(['tooling/baseline-page-digests.js', '--prebuild', ...advance]);
   for (const args of commands) runStep(args);
+}
+
+// The only arguments: --validate, and --advance-marker=<marker file name> for each release marker
+// whose review identity this build is allowed to move. See tooling/baseline-preview.md.
+function buildArguments(args) {
+  const advance = args.filter(arg => /^--advance-marker=./.test(arg));
+  const unknown = args.filter(arg => arg !== '--validate' && !advance.includes(arg));
+  if (unknown.length) {
+    throw new Error('Unrecognized argument ' + JSON.stringify(unknown[0]) + '. Use --validate or --advance-marker=<marker file name>');
+  }
+  return advance;
 }
 
 if (require.main === module) {
   try {
-    withBuildOutput(__dirname, runBuild);
+    const advance = buildArguments(process.argv.slice(2));
+    // A misspelled marker name stops here, before the build replaces the served output.
+    if (advance.length) runStep(['tooling/baseline-page-digests.js', '--check-arguments', ...advance]);
+    withBuildOutput(__dirname, () => runBuild(advance), () => runStep(['tooling/baseline-page-digests.js', '--postbuild', ...advance]));
   } catch (error) {
     console.error('Docs build failed: ' + error.message);
     process.exitCode = error.exitCode || 1;

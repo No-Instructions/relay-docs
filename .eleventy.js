@@ -6,7 +6,7 @@ const Toc = require('eleventy-plugin-nesting-toc/toc');
 
 const { decorateExternalLinks } = require('./external-links');
 const { makeScrollRegionsAccessible } = require('./scroll-regions');
-const { productForUrl, versionForUrl, versionPageUrl, canonicalPageUrl, productOgSlug, previewBuild, privateAssetDirectories } = require('./products');
+const { productForUrl, versionForUrl, versionPageUrl, canonicalPageUrl, productOgSlug, previewBuild, previewDrafts, privateAssetDirectories } = require('./products');
 
 const firstPartyNavHosts = new Set([
   'relay.md', 'docs.relay.md', 'console.relay.md', 'system3.md', 'observatory.md',
@@ -24,6 +24,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('canonicalPageUrl', canonicalPageUrl);
   eleventyConfig.addFilter('productOgSlug', productOgSlug);
   eleventyConfig.addGlobalData('docsPreview', previewBuild);
+  eleventyConfig.addGlobalData('docsPreviewDrafts', previewDrafts);
   eleventyConfig.addWatchTarget('./docs-products.json');
   eleventyConfig.addTransform('external-doc-links', function (html) {
     if (!this.page.outputPath || !this.page.outputPath.endsWith('.html')) return html;
@@ -34,7 +35,7 @@ module.exports = function (eleventyConfig) {
     return makeScrollRegionsAccessible(html);
   });
   eleventyConfig.addTransform('clip-surfaces', function (html) {
-    if (!this.page.outputPath?.endsWith('.html')) return html;
+    if (!this.page.outputPath || !this.page.outputPath.endsWith('.html')) return html;
     return require('./clip-surfaces').wrapClips(html);
   });
   eleventyConfig.addGlobalData('stylesVersion', () =>
@@ -42,7 +43,8 @@ module.exports = function (eleventyConfig) {
   );
   // Embedded demos are static assets. Copy their HTML without rendering it as a docs page.
   eleventyConfig.ignores.add('src/assets/**');
-  const passthroughIgnores = privateAssetDirectories;
+  const passthroughIgnores = [...privateAssetDirectories];
+  if (!previewBuild) passthroughIgnores.push('js/review-page-bridge.js', 'js/review-page-bridge-v3.js', 'js/review-clip-notes-v3.js');
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' }, {
     filter: relativePath => !passthroughIgnores.some(
       assetPath => relativePath === assetPath || relativePath.startsWith(assetPath + '/')

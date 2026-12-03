@@ -6,15 +6,17 @@ module.exports = function () {
   nav.trails = {};
   for (const group of nav.groups) {
     const groupCrumb = crumb(group.group, group.path);
-    nav.trails[groupCrumb.url] = [groupCrumb];
+    const groupTrail = group.headingOnly ? [] : [groupCrumb];
+    if (!group.headingOnly) nav.trails[groupCrumb.url] = groupTrail;
     for (const item of group.pages) {
       const itemCrumb = crumb(item.title, item.path);
-      nav.trails[itemCrumb.url] = [groupCrumb, itemCrumb];
+      const itemTrail = item.headingOnly ? groupTrail : [...groupTrail, itemCrumb];
+      if (!item.headingOnly) nav.trails[itemCrumb.url] = itemTrail;
       if (item.children) {
         item.urls = ['/' + item.path + '/', ...item.children.map(child => '/' + child.path + '/')];
         for (const child of item.children) {
           const childCrumb = crumb(child.title, child.path);
-          nav.trails[childCrumb.url] = [groupCrumb, itemCrumb, childCrumb];
+          nav.trails[childCrumb.url] = [...itemTrail, childCrumb];
         }
       }
     }

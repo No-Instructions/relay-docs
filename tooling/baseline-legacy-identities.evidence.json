@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "content_rule": "relay-docs-page-content-v2",
+  "records": [
+    {
+      "marker": "docs.txt",
+      "route": "/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "content_digest": "d5fc6d5dd8213f0edf49a17613efde95b9e12f24a4d10f360dfc2724b289ab2a",
+      "identity": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "differing_lines": []
+    },
+    {
+      "marker": "docs.txt",
+      "route": "/comments/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "content_digest": "d5fc6d5dd8213f0edf49a17613efde95b9e12f24a4d10f360dfc2724b289ab2a",
+      "identity": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "differing_lines": []
+    },
+    {
+      "marker": "docs.txt",
+      "route": "/",
+      "admitted_as": "fresh-build",
+      "served_previous_rule_digest": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "content_digest": "c1b460cb8718bb8669bb0cc4e225493c5fe67a2105e969d8b78cb1e61db3e46e",
+      "identity": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "differing_lines": [
+        ["served",123,"inside_loader","          var clipReview = event.origin === 'http://127.0.0.1:8878' ||"],
+        ["served",124,"inside_loader","            event.origin === 'http://127.0.0.1:8750';"],
+        ["fresh-build",123,"inside_loader","          var isolated = event.origin === 'http://127.0.0.1:8878';"],
+        ["fresh-build",124,"inside_loader","          var clipReview = isolated || event.origin === 'http://127.0.0.1:8750';"],
+        ["served",131,"inside_loader","          document.head.append(bridge);"],
+        ["fresh-build",131,"inside_loader","          if (isolated) {"],
+        ["fresh-build",132,"inside_loader","            var helper = document.createElement('script');"],
+        ["fresh-build",133,"inside_loader","            helper.src = '/assets/js/review-clip-notes-v3.js';"],
+        ["fresh-build",134,"inside_loader","            helper.integrity = 'sha256-z9pt/wZB8pIF2cZaW8w0uH4X729kpZMBEP9v++KRUDI=';"],
+        ["fresh-build",135,"inside_loader","            helper.onload = function () {"],
+        ["fresh-build",136,"inside_loader","              if (window.ReviewClipNotes) document.head.append(bridge);"],
+        ["fresh-build",137,"inside_loader","            };"],
+        ["fresh-build",138,"inside_loader","            document.head.append(helper);"],
+        ["fresh-build",139,"inside_loader","          } else {"],
+        ["fresh-build",140,"inside_loader","            document.head.append(bridge);"],
+        ["fresh-build",141,"inside_loader","          }"],
+        ["fresh-build",350,"whitespace_only",""],
+        ["fresh-build",406,"whitespace_only",""]
+      ]
+    },
+    {
+      "marker": "docs.txt",
+      "route": "/comments/",
+      "admitted_as": "fresh-build",
+      "served_previous_rule_digest": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "content_digest": "c1b460cb8718bb8669bb0cc4e225493c5fe67a2105e969d8b78cb1e61db3e46e",
+      "identity": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "differing_lines": [
+        ["fresh-build",335,"whitespace_only",""]
+      ]
+    },
+    {
+      "marker": "docs-use-with-collaborators.txt",
+      "route": "/comments/use-with-collaborators/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+      "content_digest": "d6c0bfab9050fa92612eeca5db49d125d4a7387b97fcce87154f61781006d2d8",
+      "identity": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+      "differing_lines": []
+    },
+    {
+      "marker": "docs-use-with-collaborators.txt",
+      "route": "/comments/use-with-collaborators/",
+      "admitted_as": "fresh-build",
+      "served_previous_rule_digest": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+      "content_digest": "753a76fbf122b196ecfe1c0c389ceb857b55fc13b021fceb20e972ffa0dc1320",
+      "identity": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+      "differing_lines": [
+        ["served",107,"inside_loader","          var clipReview = event.origin === 'http://127.0.0.1:8878' ||"],
+        ["served",108,"inside_loader","            event.origin === 'http://127.0.0.1:8750';"],
+        ["fresh-build",107,"inside_loader","          var isolated = event.origin === 'http://127.0.0.1:8878';"],
+        ["fresh-build",108,"inside_loader","          var clipReview = isolated || event.origin === 'http://127.0.0.1:8750';"],
+        ["served",115,"inside_loader","          document.head.append(bridge);"],
+        ["fresh-build",115,"inside_loader","          if (isolated) {"],
+        ["fresh-build",116,"inside_loader","            var helper = document.createElement('script');"],
+        ["fresh-build",117,"inside_loader","            helper.src = '/assets/js/review-clip-notes-v3.js';"],
+        ["fresh-build",118,"inside_loader","            helper.integrity = 'sha256-z9pt/wZB8pIF2cZaW8w0uH4X729kpZMBEP9v++KRUDI=';"],
+        ["fresh-build",119,"inside_loader","            helper.onload = function () {"],
+        ["fresh-build",120,"inside_loader","              if (window.ReviewClipNotes) document.head.append(bridge);"],
+        ["fresh-build",121,"inside_loader","            };"],
+        ["fresh-build",122,"inside_loader","            document.head.append(helper);"],
+        ["fresh-build",123,"inside_loader","          } else {"],
+        ["fresh-build",124,"inside_loader","            document.head.append(bridge);"],
+        ["fresh-build",125,"inside_loader","          }"],
+        ["fresh-build",335,"whitespace_only",""]
+      ]
+    },
+    {
+      "marker": "docs-use-relay-comments-with-agents.txt",
+      "route": "/comments/use-relay-comments-with-agents/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "23ee30cd1e838ba792ece0c9ea9a33715a5536d450a3bcbbf1a867a76d8ee7fd",
+      "content_digest": "c33886db21ca0cf668805064ebec24c7a7566c5238a86ac628f8d0c5e9d12e08",
+      "identity": "23ee30cd1e838ba792ece0c9ea9a33715a5536d450a3bcbbf1a867a76d8ee7fd",
+      "differing_lines": []
+    },
+    {
+      "marker": "docs-set-your-comment-identity.txt",
+      "route": "/comments/set-your-comment-identity/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+      "content_digest": "e64d0fc00b6f61a4cdcd1058c7a856ec99bbba2e4b6a461f073d0d437a7519e1",
+      "identity": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+      "differing_lines": []
+    },
+    {
+      "marker": "docs-set-your-comment-identity.txt",
+      "route": "/comments/set-your-comment-identity/",
+      "admitted_as": "fresh-build",
+      "served_previous_rule_digest": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+      "content_digest": "1b1854f6616809f8c235605b42678e7a4a0446544b9998f490f2bbc05a8c1ae9",
+      "identity": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+      "differing_lines": [
+        ["served",107,"inside_loader","          var clipReview = event.origin === 'http://127.0.0.1:8878' ||"],
+        ["served",108,"inside_loader","            event.origin === 'http://127.0.0.1:8750';"],
+        ["fresh-build",107,"inside_loader","          var isolated = event.origin === 'http://127.0.0.1:8878';"],
+        ["fresh-build",108,"inside_loader","          var clipReview = isolated || event.origin === 'http://127.0.0.1:8750';"],
+        ["served",115,"inside_loader","          document.head.append(bridge);"],
+        ["fresh-build",115,"inside_loader","          if (isolated) {"],
+        ["fresh-build",116,"inside_loader","            var helper = document.createElement('script');"],
+        ["fresh-build",117,"inside_loader","            helper.src = '/assets/js/review-clip-notes-v3.js';"],
+        ["fresh-build",118,"inside_loader","            helper.integrity = 'sha256-z9pt/wZB8pIF2cZaW8w0uH4X729kpZMBEP9v++KRUDI=';"],
+        ["fresh-build",119,"inside_loader","            helper.onload = function () {"],
+        ["fresh-build",120,"inside_loader","              if (window.ReviewClipNotes) document.head.append(bridge);"],
+        ["fresh-build",121,"inside_loader","            };"],
+        ["fresh-build",122,"inside_loader","            document.head.append(helper);"],
+        ["fresh-build",123,"inside_loader","          } else {"],
+        ["fresh-build",124,"inside_loader","            document.head.append(bridge);"],
+        ["fresh-build",125,"inside_loader","          }"],
+        ["fresh-build",335,"whitespace_only",""]
+      ]
+    },
+    {
+      "marker": "docs-comment-on-a-note.txt",
+      "route": "/comments/comment-on-a-note/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+      "content_digest": "f6bb3527b4696b020480082121ac755ad50b754e8e1beddf364fea5e2142d57c",
+      "identity": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+      "differing_lines": []
+    },
+    {
+      "marker": "docs-comment-on-a-note.txt",
+      "route": "/comments/comment-on-a-note/",
+      "admitted_as": "fresh-build",
+      "served_previous_rule_digest": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+      "content_digest": "dd4492b22b0e06bd79d4b08ec74ca6915b3203d7a22e65a5f02aab4f95f6ec67",
+      "identity": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+      "differing_lines": [
+        ["served",107,"inside_loader","          var clipReview = event.origin === 'http://127.0.0.1:8878' ||"],
+        ["served",108,"inside_loader","            event.origin === 'http://127.0.0.1:8750';"],
+        ["fresh-build",107,"inside_loader","          var isolated = event.origin === 'http://127.0.0.1:8878';"],
+        ["fresh-build",108,"inside_loader","          var clipReview = isolated || event.origin === 'http://127.0.0.1:8750';"],
+        ["served",115,"inside_loader","          document.head.append(bridge);"],
+        ["fresh-build",115,"inside_loader","          if (isolated) {"],
+        ["fresh-build",116,"inside_loader","            var helper = document.createElement('script');"],
+        ["fresh-build",117,"inside_loader","            helper.src = '/assets/js/review-clip-notes-v3.js';"],
+        ["fresh-build",118,"inside_loader","            helper.integrity = 'sha256-z9pt/wZB8pIF2cZaW8w0uH4X729kpZMBEP9v++KRUDI=';"],
+        ["fresh-build",119,"inside_loader","            helper.onload = function () {"],
+        ["fresh-build",120,"inside_loader","              if (window.ReviewClipNotes) document.head.append(bridge);"],
+        ["fresh-build",121,"inside_loader","            };"],
+        ["fresh-build",122,"inside_loader","            document.head.append(helper);"],
+        ["fresh-build",123,"inside_loader","          } else {"],
+        ["fresh-build",124,"inside_loader","            document.head.append(bridge);"],
+        ["fresh-build",125,"inside_loader","          }"],
+        ["fresh-build",335,"whitespace_only",""]
+      ]
+    },
+    {
+      "marker": "docs-comment-on-a-canvas.txt",
+      "route": "/comments/comment-on-a-canvas/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+      "content_digest": "ccd6792d3061a4e4914d9e8940545517fb26097b3e8c8a2aa9367b67c94e05d7",
+      "identity": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+      "differing_lines": []
+    },
+    {
+      "marker": "docs-comment-on-a-canvas.txt",
+      "route": "/comments/comment-on-a-canvas/",
+      "admitted_as": "fresh-build",
+      "served_previous_rule_digest": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+      "content_digest": "a5f729234c4b543cae4cfe9c5e84e0b5528f29e021a6da14262c7fb077e4f7bc",
+      "identity": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+      "differing_lines": [
+        ["served",107,"inside_loader","          var clipReview = event.origin === 'http://127.0.0.1:8878' ||"],
+        ["served",108,"inside_loader","            event.origin === 'http://127.0.0.1:8750';"],
+        ["fresh-build",107,"inside_loader","          var isolated = event.origin === 'http://127.0.0.1:8878';"],
+        ["fresh-build",108,"inside_loader","          var clipReview = isolated || event.origin === 'http://127.0.0.1:8750';"],
+        ["served",115,"inside_loader","          document.head.append(bridge);"],
+        ["fresh-build",115,"inside_loader","          if (isolated) {"],
+        ["fresh-build",116,"inside_loader","            var helper = document.createElement('script');"],
+        ["fresh-build",117,"inside_loader","            helper.src = '/assets/js/review-clip-notes-v3.js';"],
+        ["fresh-build",118,"inside_loader","            helper.integrity = 'sha256-z9pt/wZB8pIF2cZaW8w0uH4X729kpZMBEP9v++KRUDI=';"],
+        ["fresh-build",119,"inside_loader","            helper.onload = function () {"],
+        ["fresh-build",120,"inside_loader","              if (window.ReviewClipNotes) document.head.append(bridge);"],
+        ["fresh-build",121,"inside_loader","            };"],
+        ["fresh-build",122,"inside_loader","            document.head.append(helper);"],
+        ["fresh-build",123,"inside_loader","          } else {"],
+        ["fresh-build",124,"inside_loader","            document.head.append(bridge);"],
+        ["fresh-build",125,"inside_loader","          }"],
+        ["fresh-build",335,"whitespace_only",""]
+      ]
+    },
+    {
+      "marker": "docs-suggest-edits.txt",
+      "route": "/comments/suggest-edits/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "c0916b896593acc1583145388049b51b5aa0b25e5ff013a971238fa7d0f00b08",
+      "content_digest": "7d0d096770ad63c6d45d26aa77c90899b506586d7c258c0522277b22ce9d358c",
+      "identity": "c0916b896593acc1583145388049b51b5aa0b25e5ff013a971238fa7d0f00b08",
+      "differing_lines": []
+    },
+    {
+      "marker": "docs-mcp.txt",
+      "route": "/mcp/",
+      "admitted_as": "served",
+      "served_previous_rule_digest": "1fef831650c0ad91339a169be1dfb26be8eb74b050c79c2e6901f9162bcb3980",
+      "content_digest": "12fbd3057cc999eff6ee875baff2d37366aaed54a9c30011d6717b13aa476828",
+      "identity": "1fef831650c0ad91339a169be1dfb26be8eb74b050c79c2e6901f9162bcb3980",
+      "differing_lines": []
+    }
+  ]
+}

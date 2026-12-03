@@ -1,0 +1,412 @@
+{
+  "format": 1,
+  "content_rule": "relay-docs-page-content-v2",
+  "entries": [
+    {
+      "marker": "docs.txt",
+      "content_digest": "d5fc6d5dd8213f0edf49a17613efde95b9e12f24a4d10f360dfc2724b289ab2a",
+      "legacy_release_id": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "evidence": {
+        "admitted_as": "served",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+          "published_release_id": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+          "content_digest": "d5fc6d5dd8213f0edf49a17613efde95b9e12f24a4d10f360dfc2724b289ab2a",
+          "pages": {
+            "/": "7763fa5a2b77120ad807f659059764b0d74adfa6296bbada740dd7247d22e6b9",
+            "/comments/": "7db8da22e363096ac4b162d3e94695d9d05ed86fe4dcaf00220a4dca8d9fc61f"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "c1b460cb8718bb8669bb0cc4e225493c5fe67a2105e969d8b78cb1e61db3e46e",
+          "other_files_identical": true,
+          "pages": {
+            "/": {
+              "sha256": "901ecba404486de74f4f0209ccd807585d798a45588d4a511b912eff7d231c08",
+              "differing_lines": 18,
+              "inside_loader": 16,
+              "whitespace_only": 2,
+              "other": 0
+            },
+            "/comments/": {
+              "sha256": "79efcc4ae33025f92919e29a2bf01f4e5332dffa4d6495ebe9ae78a02d685915",
+              "differing_lines": 1,
+              "inside_loader": 0,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs.txt",
+      "content_digest": "c1b460cb8718bb8669bb0cc4e225493c5fe67a2105e969d8b78cb1e61db3e46e",
+      "legacy_release_id": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+      "evidence": {
+        "admitted_as": "fresh-build",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+          "published_release_id": "d9b83740085db8910a490b3710380ecc265bfcc62e041b4cf6bfe940f0035cbc",
+          "content_digest": "d5fc6d5dd8213f0edf49a17613efde95b9e12f24a4d10f360dfc2724b289ab2a",
+          "pages": {
+            "/": "7763fa5a2b77120ad807f659059764b0d74adfa6296bbada740dd7247d22e6b9",
+            "/comments/": "7db8da22e363096ac4b162d3e94695d9d05ed86fe4dcaf00220a4dca8d9fc61f"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "c1b460cb8718bb8669bb0cc4e225493c5fe67a2105e969d8b78cb1e61db3e46e",
+          "other_files_identical": true,
+          "pages": {
+            "/": {
+              "sha256": "901ecba404486de74f4f0209ccd807585d798a45588d4a511b912eff7d231c08",
+              "differing_lines": 18,
+              "inside_loader": 16,
+              "whitespace_only": 2,
+              "other": 0
+            },
+            "/comments/": {
+              "sha256": "79efcc4ae33025f92919e29a2bf01f4e5332dffa4d6495ebe9ae78a02d685915",
+              "differing_lines": 1,
+              "inside_loader": 0,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-use-with-collaborators.txt",
+      "content_digest": "d6c0bfab9050fa92612eeca5db49d125d4a7387b97fcce87154f61781006d2d8",
+      "legacy_release_id": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+      "evidence": {
+        "admitted_as": "served",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+          "published_release_id": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+          "content_digest": "d6c0bfab9050fa92612eeca5db49d125d4a7387b97fcce87154f61781006d2d8",
+          "pages": {
+            "/comments/use-with-collaborators/": "193c20cd5ad81018735ea32eb5b26682764ae32e9622f35cc4236d2bc09aa9a8"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "753a76fbf122b196ecfe1c0c389ceb857b55fc13b021fceb20e972ffa0dc1320",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/use-with-collaborators/": {
+              "sha256": "b976733e1d3274ad7a0e453702c7f38b7cb60051ef558e1992fa629f36af63e8",
+              "differing_lines": 17,
+              "inside_loader": 16,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-use-with-collaborators.txt",
+      "content_digest": "753a76fbf122b196ecfe1c0c389ceb857b55fc13b021fceb20e972ffa0dc1320",
+      "legacy_release_id": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+      "evidence": {
+        "admitted_as": "fresh-build",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+          "published_release_id": "4f8e53a27b88b8e2dad29fb7de4e446c8c2a79c89186a29a2a636f34f8feeed1",
+          "content_digest": "d6c0bfab9050fa92612eeca5db49d125d4a7387b97fcce87154f61781006d2d8",
+          "pages": {
+            "/comments/use-with-collaborators/": "193c20cd5ad81018735ea32eb5b26682764ae32e9622f35cc4236d2bc09aa9a8"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "753a76fbf122b196ecfe1c0c389ceb857b55fc13b021fceb20e972ffa0dc1320",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/use-with-collaborators/": {
+              "sha256": "b976733e1d3274ad7a0e453702c7f38b7cb60051ef558e1992fa629f36af63e8",
+              "differing_lines": 17,
+              "inside_loader": 16,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-use-relay-comments-with-agents.txt",
+      "content_digest": "c33886db21ca0cf668805064ebec24c7a7566c5238a86ac628f8d0c5e9d12e08",
+      "legacy_release_id": "23ee30cd1e838ba792ece0c9ea9a33715a5536d450a3bcbbf1a867a76d8ee7fd",
+      "evidence": {
+        "admitted_as": "served",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "23ee30cd1e838ba792ece0c9ea9a33715a5536d450a3bcbbf1a867a76d8ee7fd",
+          "published_release_id": "23ee30cd1e838ba792ece0c9ea9a33715a5536d450a3bcbbf1a867a76d8ee7fd",
+          "content_digest": "c33886db21ca0cf668805064ebec24c7a7566c5238a86ac628f8d0c5e9d12e08",
+          "pages": {
+            "/comments/use-relay-comments-with-agents/": "a30359b85b90a913bbb7d6b0e94f1362501e77228fc68711ebd7c2d382938f5e"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "c33886db21ca0cf668805064ebec24c7a7566c5238a86ac628f8d0c5e9d12e08",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/use-relay-comments-with-agents/": {
+              "sha256": "a30359b85b90a913bbb7d6b0e94f1362501e77228fc68711ebd7c2d382938f5e",
+              "differing_lines": 0,
+              "inside_loader": 0,
+              "whitespace_only": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-set-your-comment-identity.txt",
+      "content_digest": "e64d0fc00b6f61a4cdcd1058c7a856ec99bbba2e4b6a461f073d0d437a7519e1",
+      "legacy_release_id": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+      "evidence": {
+        "admitted_as": "served",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+          "published_release_id": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+          "content_digest": "e64d0fc00b6f61a4cdcd1058c7a856ec99bbba2e4b6a461f073d0d437a7519e1",
+          "pages": {
+            "/comments/set-your-comment-identity/": "e6b596eaaf7506c49f0e4ff964a3bc56700f5e1d86cf10c29d6ea2ae902f4f2b"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "1b1854f6616809f8c235605b42678e7a4a0446544b9998f490f2bbc05a8c1ae9",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/set-your-comment-identity/": {
+              "sha256": "74a5b87ac035a5ab3674f4fdff6eb6c59989f967a1981639b5b2190866357e9c",
+              "differing_lines": 17,
+              "inside_loader": 16,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-set-your-comment-identity.txt",
+      "content_digest": "1b1854f6616809f8c235605b42678e7a4a0446544b9998f490f2bbc05a8c1ae9",
+      "legacy_release_id": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+      "evidence": {
+        "admitted_as": "fresh-build",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+          "published_release_id": "2287c07201bc2e2bf675d9703362be3cd25dd60173e4415e0e3ccf2642e97f90",
+          "content_digest": "e64d0fc00b6f61a4cdcd1058c7a856ec99bbba2e4b6a461f073d0d437a7519e1",
+          "pages": {
+            "/comments/set-your-comment-identity/": "e6b596eaaf7506c49f0e4ff964a3bc56700f5e1d86cf10c29d6ea2ae902f4f2b"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "1b1854f6616809f8c235605b42678e7a4a0446544b9998f490f2bbc05a8c1ae9",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/set-your-comment-identity/": {
+              "sha256": "74a5b87ac035a5ab3674f4fdff6eb6c59989f967a1981639b5b2190866357e9c",
+              "differing_lines": 17,
+              "inside_loader": 16,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-comment-on-a-note.txt",
+      "content_digest": "f6bb3527b4696b020480082121ac755ad50b754e8e1beddf364fea5e2142d57c",
+      "legacy_release_id": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+      "evidence": {
+        "admitted_as": "served",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+          "published_release_id": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+          "content_digest": "f6bb3527b4696b020480082121ac755ad50b754e8e1beddf364fea5e2142d57c",
+          "pages": {
+            "/comments/comment-on-a-note/": "ba191afd8199071d84a876bde7d8af8562dffb707269bbe5e66077799569a861"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "dd4492b22b0e06bd79d4b08ec74ca6915b3203d7a22e65a5f02aab4f95f6ec67",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/comment-on-a-note/": {
+              "sha256": "1434e4c1d7344cb8239e20bc65ba9d64a2b173559406f2bbb2b996a32e7ea639",
+              "differing_lines": 17,
+              "inside_loader": 16,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-comment-on-a-note.txt",
+      "content_digest": "dd4492b22b0e06bd79d4b08ec74ca6915b3203d7a22e65a5f02aab4f95f6ec67",
+      "legacy_release_id": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+      "evidence": {
+        "admitted_as": "fresh-build",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+          "published_release_id": "91a0aecb617919b5facf49f60f45444ca9f4e0a080f57d889d733476c6f9686b",
+          "content_digest": "f6bb3527b4696b020480082121ac755ad50b754e8e1beddf364fea5e2142d57c",
+          "pages": {
+            "/comments/comment-on-a-note/": "ba191afd8199071d84a876bde7d8af8562dffb707269bbe5e66077799569a861"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "dd4492b22b0e06bd79d4b08ec74ca6915b3203d7a22e65a5f02aab4f95f6ec67",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/comment-on-a-note/": {
+              "sha256": "1434e4c1d7344cb8239e20bc65ba9d64a2b173559406f2bbb2b996a32e7ea639",
+              "differing_lines": 17,
+              "inside_loader": 16,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-comment-on-a-canvas.txt",
+      "content_digest": "ccd6792d3061a4e4914d9e8940545517fb26097b3e8c8a2aa9367b67c94e05d7",
+      "legacy_release_id": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+      "evidence": {
+        "admitted_as": "served",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+          "published_release_id": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+          "content_digest": "ccd6792d3061a4e4914d9e8940545517fb26097b3e8c8a2aa9367b67c94e05d7",
+          "pages": {
+            "/comments/comment-on-a-canvas/": "53926f8b77ae324de9cf1b0010a02aa4f75b8c98655594a3dbe6451aa34296fc"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "a5f729234c4b543cae4cfe9c5e84e0b5528f29e021a6da14262c7fb077e4f7bc",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/comment-on-a-canvas/": {
+              "sha256": "9ee2594f7e62bd64e9167c41b11450b492baad6b9963b0fe62c67a232d568516",
+              "differing_lines": 17,
+              "inside_loader": 16,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-comment-on-a-canvas.txt",
+      "content_digest": "a5f729234c4b543cae4cfe9c5e84e0b5528f29e021a6da14262c7fb077e4f7bc",
+      "legacy_release_id": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+      "evidence": {
+        "admitted_as": "fresh-build",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+          "published_release_id": "58e52a88ffda0d313d0bf037b68b4c127e19c4194ce43e84410de8a4f380d3e8",
+          "content_digest": "ccd6792d3061a4e4914d9e8940545517fb26097b3e8c8a2aa9367b67c94e05d7",
+          "pages": {
+            "/comments/comment-on-a-canvas/": "53926f8b77ae324de9cf1b0010a02aa4f75b8c98655594a3dbe6451aa34296fc"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "a5f729234c4b543cae4cfe9c5e84e0b5528f29e021a6da14262c7fb077e4f7bc",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/comment-on-a-canvas/": {
+              "sha256": "9ee2594f7e62bd64e9167c41b11450b492baad6b9963b0fe62c67a232d568516",
+              "differing_lines": 17,
+              "inside_loader": 16,
+              "whitespace_only": 1,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-suggest-edits.txt",
+      "content_digest": "7d0d096770ad63c6d45d26aa77c90899b506586d7c258c0522277b22ce9d358c",
+      "legacy_release_id": "c0916b896593acc1583145388049b51b5aa0b25e5ff013a971238fa7d0f00b08",
+      "evidence": {
+        "admitted_as": "served",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "c0916b896593acc1583145388049b51b5aa0b25e5ff013a971238fa7d0f00b08",
+          "published_release_id": "c0916b896593acc1583145388049b51b5aa0b25e5ff013a971238fa7d0f00b08",
+          "content_digest": "7d0d096770ad63c6d45d26aa77c90899b506586d7c258c0522277b22ce9d358c",
+          "pages": {
+            "/comments/suggest-edits/": "dc77cd7aff76ff4281ae41af7f7b1e33af91dcd5406b090a9ca8752dc557a5bc"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "7d0d096770ad63c6d45d26aa77c90899b506586d7c258c0522277b22ce9d358c",
+          "other_files_identical": true,
+          "pages": {
+            "/comments/suggest-edits/": {
+              "sha256": "dc77cd7aff76ff4281ae41af7f7b1e33af91dcd5406b090a9ca8752dc557a5bc",
+              "differing_lines": 0,
+              "inside_loader": 0,
+              "whitespace_only": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "marker": "docs-mcp.txt",
+      "content_digest": "12fbd3057cc999eff6ee875baff2d37366aaed54a9c30011d6717b13aa476828",
+      "legacy_release_id": "1fef831650c0ad91339a169be1dfb26be8eb74b050c79c2e6901f9162bcb3980",
+      "evidence": {
+        "admitted_as": "served",
+        "recorded_at": "2026-11-24",
+        "served": {
+          "previous_rule_digest": "1fef831650c0ad91339a169be1dfb26be8eb74b050c79c2e6901f9162bcb3980",
+          "published_release_id": "1fef831650c0ad91339a169be1dfb26be8eb74b050c79c2e6901f9162bcb3980",
+          "content_digest": "12fbd3057cc999eff6ee875baff2d37366aaed54a9c30011d6717b13aa476828",
+          "pages": {
+            "/mcp/": "15ef21592d8a528b11cd4b78548dc41cbc1846101df575f2a066caa9b03d36c2"
+          }
+        },
+        "fresh_build": {
+          "content_digest": "12fbd3057cc999eff6ee875baff2d37366aaed54a9c30011d6717b13aa476828",
+          "other_files_identical": true,
+          "pages": {
+            "/mcp/": {
+              "sha256": "15ef21592d8a528b11cd4b78548dc41cbc1846101df575f2a066caa9b03d36c2",
+              "differing_lines": 0,
+              "inside_loader": 0,
+              "whitespace_only": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

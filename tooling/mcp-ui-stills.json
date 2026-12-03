@@ -1,0 +1,351 @@
+{
+  "renderer": "animations/tools/render-layer-stills.mjs",
+  "kitCommit": "85067c60bd7d3a9cb122fd534137ac5c06748198",
+  "images": [
+    {
+      "name": "claude-plugins-add-menu",
+      "theme": "light",
+      "file": "claude-plugins-add-menu-light.png",
+      "sha256": "0afbe4ebdaf9ed2cd4b31312304cdf63f711292f4eea1d9b1a22612bf1427b7c",
+      "layer": "claude-web/2026-11-30",
+      "screen": "claude-menu",
+      "state": "Plugins page, Add menu open",
+      "transientState": null,
+      "width": 545,
+      "height": 590,
+      "pixelRatio": 2,
+      "targets": {
+        "add": {
+          "x": 446.08,
+          "y": 79,
+          "width": 66.92,
+          "height": 28,
+          "fraction": {
+            "x": 0.81849,
+            "y": 0.1339,
+            "width": 0.12279,
+            "height": 0.04746
+          }
+        },
+        "add-custom-connector": {
+          "x": 305,
+          "y": 148,
+          "width": 202,
+          "height": 28,
+          "fraction": {
+            "x": 0.55963,
+            "y": 0.25085,
+            "width": 0.37064,
+            "height": 0.04746
+          }
+        }
+      }
+    },
+    {
+      "name": "claude-plugins-add-menu",
+      "theme": "dark",
+      "file": "claude-plugins-add-menu-dark.png",
+      "sha256": "22168eadad24c147c480c658834c3f537a75a098c61750e670df0d84a92e0304",
+      "layer": "claude-web/2026-11-30",
+      "screen": "claude-menu",
+      "state": "Plugins page, Add menu open",
+      "transientState": null,
+      "width": 545,
+      "height": 590,
+      "pixelRatio": 2,
+      "targets": {
+        "add": {
+          "x": 446.08,
+          "y": 79,
+          "width": 66.92,
+          "height": 28,
+          "fraction": {
+            "x": 0.81849,
+            "y": 0.1339,
+            "width": 0.12279,
+            "height": 0.04746
+          }
+        },
+        "add-custom-connector": {
+          "x": 305,
+          "y": 148,
+          "width": 202,
+          "height": 28,
+          "fraction": {
+            "x": 0.55963,
+            "y": 0.25085,
+            "width": 0.37064,
+            "height": 0.04746
+          }
+        }
+      }
+    },
+    {
+      "name": "claude-add-custom-connector-filled",
+      "theme": "light",
+      "file": "claude-add-custom-connector-filled-light.png",
+      "sha256": "6984bbce28dcbc6017dde68ca3a3ee897a09f352b5a96371105aba3d2dfe081c",
+      "layer": "claude-web/2026-11-30",
+      "screen": "claude-dialog-filled",
+      "state": "Add custom connector dialog, Name Relay.md and MCP server URL https://mcp.relay.md/mcp filled in",
+      "transientState": null,
+      "width": 577,
+      "height": 462,
+      "pixelRatio": 2,
+      "targets": {
+        "name": {
+          "x": 44.5,
+          "y": 116.61,
+          "width": 488,
+          "height": 28,
+          "fraction": {
+            "x": 0.07712,
+            "y": 0.2524,
+            "width": 0.84575,
+            "height": 0.06061
+          }
+        },
+        "url": {
+          "x": 44.5,
+          "y": 186.2,
+          "width": 488,
+          "height": 28,
+          "fraction": {
+            "x": 0.07712,
+            "y": 0.40304,
+            "width": 0.84575,
+            "height": 0.06061
+          }
+        },
+        "continue": {
+          "x": 440.5,
+          "y": 389.39,
+          "width": 92,
+          "height": 28,
+          "fraction": {
+            "x": 0.76343,
+            "y": 0.84284,
+            "width": 0.15945,
+            "height": 0.06061
+          }
+        }
+      }
+    },
+    {
+      "name": "claude-add-custom-connector-filled",
+      "theme": "dark",
+      "file": "claude-add-custom-connector-filled-dark.png",
+      "sha256": "4278104d1b96896cf7030a09b383b638a8f7c3f32149359d2c5a8a4cf9b215f4",
+      "layer": "claude-web/2026-11-30",
+      "screen": "claude-dialog-filled",
+      "state": "Add custom connector dialog, Name Relay.md and MCP server URL https://mcp.relay.md/mcp filled in",
+      "transientState": null,
+      "width": 577,
+      "height": 462,
+      "pixelRatio": 2,
+      "targets": {
+        "name": {
+          "x": 44.5,
+          "y": 116.61,
+          "width": 488,
+          "height": 28,
+          "fraction": {
+            "x": 0.07712,
+            "y": 0.2524,
+            "width": 0.84575,
+            "height": 0.06061
+          }
+        },
+        "url": {
+          "x": 44.5,
+          "y": 186.2,
+          "width": 488,
+          "height": 28,
+          "fraction": {
+            "x": 0.07712,
+            "y": 0.40304,
+            "width": 0.84575,
+            "height": 0.06061
+          }
+        },
+        "continue": {
+          "x": 440.5,
+          "y": 389.39,
+          "width": 92,
+          "height": 28,
+          "fraction": {
+            "x": 0.76343,
+            "y": 0.84284,
+            "width": 0.15945,
+            "height": 0.06061
+          }
+        }
+      }
+    },
+    {
+      "name": "claude-sign-in-settings",
+      "theme": "light",
+      "file": "claude-sign-in-settings-light.png",
+      "sha256": "69153f30c42e612e96224123de4db1283b3f3ce5eae2593269dc72195df49f32",
+      "layer": "claude-web/2026-11-30",
+      "screen": "claude-settings",
+      "state": "Add custom connector dialog, sign-in settings, Sign in now and Use Claude's published identity selected",
+      "transientState": null,
+      "width": 577,
+      "height": 1050,
+      "pixelRatio": 2,
+      "targets": {
+        "add": {
+          "x": 476.5,
+          "y": 1005.09,
+          "width": 56,
+          "height": 28,
+          "fraction": {
+            "x": 0.82582,
+            "y": 0.95723,
+            "width": 0.09705,
+            "height": 0.02667
+          }
+        }
+      }
+    },
+    {
+      "name": "claude-sign-in-settings",
+      "theme": "dark",
+      "file": "claude-sign-in-settings-dark.png",
+      "sha256": "de9efe1b009816c22800c3deea0be0b4d085bbb8f7d5971a7da79cc09bed79df",
+      "layer": "claude-web/2026-11-30",
+      "screen": "claude-settings",
+      "state": "Add custom connector dialog, sign-in settings, Sign in now and Use Claude's published identity selected",
+      "transientState": null,
+      "width": 577,
+      "height": 1050,
+      "pixelRatio": 2,
+      "targets": {
+        "add": {
+          "x": 476.5,
+          "y": 1005.09,
+          "width": 56,
+          "height": 28,
+          "fraction": {
+            "x": 0.82582,
+            "y": 0.95723,
+            "width": 0.09705,
+            "height": 0.02667
+          }
+        }
+      }
+    },
+    {
+      "name": "relay-connect-claude-consent",
+      "theme": "light",
+      "file": "relay-connect-claude-consent-light.png",
+      "sha256": "4ff553d9656c7b19cbb473b2e6cb8db8c2b464da5921e77fa84f91090329d055",
+      "layer": "relay-console/2026-11-30",
+      "screen": "relay-consent-claude",
+      "state": "Connect Claude consent card, All my Relays selected",
+      "transientState": null,
+      "width": 704,
+      "height": 526,
+      "pixelRatio": 2,
+      "targets": {}
+    },
+    {
+      "name": "relay-connect-claude-consent",
+      "theme": "dark",
+      "file": "relay-connect-claude-consent-dark.png",
+      "sha256": "fa905ff391422cb5d39d6f2d00a55b0cbd67398211392c2fdf6d7a9cf0fec439",
+      "layer": "relay-console/2026-11-30",
+      "screen": "relay-consent-claude",
+      "state": "Connect Claude consent card, All my Relays selected",
+      "transientState": null,
+      "width": 704,
+      "height": 526,
+      "pixelRatio": 2,
+      "targets": {}
+    },
+    {
+      "name": "claude-connected-to-relay",
+      "theme": "light",
+      "file": "claude-connected-to-relay-light.png",
+      "sha256": "ff9d10f2e4ef5dd2993350ab3ff21cd0ba47571218ae28052e04c162da681a17",
+      "layer": "claude-web/2026-11-30",
+      "screen": "claude-yours-active",
+      "state": "Your plugins, Relay.md under Active, Connected to Relay.md message",
+      "transientState": null,
+      "width": 830,
+      "height": 560,
+      "pixelRatio": 2,
+      "targets": {}
+    },
+    {
+      "name": "claude-connected-to-relay",
+      "theme": "dark",
+      "file": "claude-connected-to-relay-dark.png",
+      "sha256": "16e50998e5ad6cbfa4253a117cbee0032eecb54e315855d84c06fa98c3d53ff5",
+      "layer": "claude-web/2026-11-30",
+      "screen": "claude-yours-active",
+      "state": "Your plugins, Relay.md under Active, Connected to Relay.md message",
+      "transientState": null,
+      "width": 830,
+      "height": 560,
+      "pixelRatio": 2,
+      "targets": {}
+    },
+    {
+      "name": "claude-code-mcp-servers-relay",
+      "theme": "light",
+      "file": "claude-code-mcp-servers-relay-light.png",
+      "sha256": "c32518f0ca4871b3e5b05805ebc7612e624cf7596694cece3a1d1cdcc81908b5",
+      "layer": "terminal/2026-12-02",
+      "screen": "claude-code-mcp-relay",
+      "state": "Claude Code /mcp, Manage MCP servers: claude.ai group with Relay.md connected, 4 tools, selected",
+      "width": 500,
+      "height": 255,
+      "pixelRatio": 2,
+      "targets": {
+        "relay-md-row": {
+          "x": 8,
+          "y": 136,
+          "width": 484,
+          "height": 21,
+          "fraction": {
+            "x": 0.016,
+            "y": 0.53333,
+            "width": 0.968,
+            "height": 0.08235
+          }
+        }
+      }
+    },
+    {
+      "name": "claude-code-mcp-servers-relay",
+      "theme": "dark",
+      "file": "claude-code-mcp-servers-relay-dark.png",
+      "sha256": "6b66b304928fed3fc431eafc15a9ae444b43290975b7c70269c75968852b3eef",
+      "layer": "terminal/2026-12-02",
+      "screen": "claude-code-mcp-relay",
+      "state": "Claude Code /mcp, Manage MCP servers: claude.ai group with Relay.md connected, 4 tools, selected",
+      "width": 500,
+      "height": 255,
+      "pixelRatio": 2,
+      "targets": {
+        "relay-md-row": {
+          "x": 8,
+          "y": 136,
+          "width": 484,
+          "height": 21,
+          "fraction": {
+            "x": 0.016,
+            "y": 0.53333,
+            "width": 0.968,
+            "height": 0.08235
+          }
+        }
+      }
+    }
+  ],
+  "additionalKitCommits": {
+    "claude-code-mcp-servers-relay": "25dae2358ae3273eb8766ac9abdf3073a530f31f"
+  }
+}

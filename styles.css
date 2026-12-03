@@ -1408,6 +1408,7 @@ html.multi-product { --docs-header-height: 106px; }
 .sidebar .nav-subgroup-row { position: relative; gap: 0; }
 .sidebar .nav-subgroup-toggle { position: absolute; right: 0; order: 0; width: 28px; height: 28px; }
 .sidebar .nav-subgroup-row > a { padding-right: 2rem; }
+.sidebar .nav-subgroup-row > span { padding: .45rem 2rem .45rem .5rem; font-size: .875rem; line-height: 1.4; }
 .sidebar .nav-item-soon { display: flex; align-items: center; gap: .5rem; padding: .45rem .5rem; color: var(--color-muted); font-size: .875rem; line-height: 1.4; }
 .product-release-notes { display: block; margin: .75rem 0 0 1rem; padding: .45rem .5rem; color: var(--color-muted); font-size: .8125rem; line-height: 1.4; text-decoration: none; }
 .product-release-notes:hover { color: var(--color-text); text-decoration: underline; }
@@ -1490,6 +1491,21 @@ html.multi-product { --docs-header-height: 106px; }
 [data-theme="light"] .doc-content .comments-screenshot--system { display: none; }
 [data-theme="dark"] .doc-content .comments-screenshot--dark,
 [data-theme="light"] .doc-content .comments-screenshot--light { display: block; }
+
+/* Stills of product UI rendered from the animation kit's layers (src/_includes/ui-still.njk): a light and a dark picture reuse the comments-screenshot
+   switching above; the numbered badges, rings and Copy buttons are HTML placed over the picture in percentages of its box, so they stay on their
+   targets at any width. */
+.doc-content .ui-still { margin: 1.25rem 0 1.5rem; }
+.doc-content .ui-still figcaption { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.45; font-style: normal; text-align: left; }
+.ui-still__frame { position: relative; }
+.ui-still__box { position: absolute; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; padding: 0; margin: 0; border: 0; border-radius: 8px; background: transparent; outline: 2px solid #7a6ae8; outline-offset: 2px; color: inherit; font: inherit; }
+.ui-still__copy { cursor: pointer; }
+.ui-still__copy:hover { background: rgba(122, 106, 232, 0.12); }
+.ui-still__tag { flex: none; margin-right: 6px; padding: 1px 9px; border-radius: 9999px; background: #7a6ae8; color: #fff; font: 600 12px/16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.ui-still__copy:hover .ui-still__tag { background: #8f81f0; }
+.ui-still__copy[data-copied] .ui-still__tag { background: #2c9a45; }
+.ui-still__badge { position: absolute; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #7a6ae8; color: #fff; font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 0 0 2px #fff; }
+[data-theme="dark"] .ui-still__badge { box-shadow: 0 0 0 2px #242424; }
 
 .comments-guide-animation figcaption { text-align: center; }
 .comments-guide-animation iframe,
