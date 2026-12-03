@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "docs/mcp-live-check-fixes": false
+    }
+  },
   "redirects": [
     {
       "source": "/relay-docs-introduction",
