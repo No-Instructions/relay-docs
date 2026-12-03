@@ -167,6 +167,10 @@
               {
                 "title": "Connect Claude",
                 "path": "mcp/connect-claude"
+              },
+              {
+                "title": "Connect Claude Code",
+                "path": "mcp/connect-claude-code"
               }
             ],
             "path": "mcp/guides/connect-an-assistant",

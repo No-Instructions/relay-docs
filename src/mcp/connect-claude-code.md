@@ -1,62 +1,40 @@
 ---
 title: Connect Claude Code
-description: Add the Relay MCP server in Claude Code and sign in to Relay from the terminal.
+description: Add the Relay MCP server in Claude Code and sign in to Relay, so Claude Code can work with the notes in your Relay Servers.
 layout: doc.njk
-draft: true
-permalink: false
 ---
 
-{% if docsPreviewDrafts %}
-<div id="mcp-draft-claude-code-direct" style="margin-block:1.5rem;padding:1rem;border:1px dashed rgba(9,9,11,.3);border-radius:7px">
+Connect Relay to Claude Code in a terminal to work with the notes in your Relay Servers from there. You add the Relay MCP server in Claude Code and sign in to Relay in your browser.
 
-**Draft, not for release.** Claude Code sign-in is blocked by a redirect error. These steps are pending end-to-end verification. This page is unlisted: it isn’t in the sidebar and no page links to it.
-
-</div>
-{% endif %}
-
-Connect Relay to Claude Code to work with the notes in your Relay Servers from the terminal. You add the Relay MCP server in Claude Code and sign in to Relay from there.
-
-If you added Relay in Claude on the web, Claude Code already has it. See [Connect Claude](/mcp/connect-claude/#in-claude-code).
+If you added Relay at claude.ai or in the Claude desktop app, and Claude Code is signed in with the same Claude account, Claude Code already has it. See [Connect Claude](/mcp/connect-claude/#in-claude-code).
 
 ## Add Relay in Claude Code
 
-1. In a terminal, add the Relay MCP server.
+1. In Claude Code on a Mac or Linux, paste this request:
 
-   ```sh
-   claude mcp add --transport http relay https://mcp.relay.md/mcp
+   ```text
+   Add the Relay MCP server and sign me in. Run `claude mcp add -s user --transport http relay https://mcp.relay.md/mcp`. Then run the sign-in in the background and give me the sign-in link it prints: on macOS `script -q /dev/null claude mcp login relay`, on Linux `script -qec "claude mcp login relay" /dev/null`.
    ```
 
-2. Open Claude Code and run `/mcp`. `/mcp` manages servers that are already added; Claude Code has no command inside a session that adds one.
-3. Select **relay**, then select **Authenticate**. Your browser opens.
-4. In your browser, sign in with your Relay account, or create a free one there.
-5. On the Relay consent screen, keep **All my Relays** selected. That includes Relay Servers you join later. Claude Code can read notes across your Relay Servers and edit notes you have permission to edit. To limit Claude Code to particular Relay Servers or Shared Folders, or to read-only access, choose **Selected Relays and Shared Folders** instead. You can also change access later in [Connected apps](/console/change-assistant-access/).
-6. Select **Allow access**, then go back to the terminal.
+2. Relay opens in your browser. Sign in if Relay asks, choose what Claude Code can access, then select **Allow access**.
 
-To sign in without opening a session, run `claude mcp login relay` in an interactive terminal.
+   - **All my Relays** gives it every Shared Folder in every Relay Server you belong to, including ones you join later.
+   - **Selected Relays and Shared Folders** gives it only the ones you pick, each as **Read only** or **Can edit**.
 
-## Choose where the server is added
+3. Back in Claude Code, exit with `/exit`, then run `claude --continue` in the same folder. Your conversation picks up where it stopped, with Relay available.
 
-`claude mcp add` adds the server for you in the current folder. To change that, add a scope to the command:
-
-| Scope | Who gets the server |
-| --- | --- |
-| `-s local` | You, in the current folder. This is what you get with no scope. |
-| `-s user` | You, in every folder. |
-| `-s project` | Everyone who works in the project, through a shared `.mcp.json` file. Each person signs in to Relay with their own account. |
+If no page opens in step 2, select the link Claude Code gives you. To change what Claude Code can access later, use [Connected apps](/console/change-assistant-access/).
 
 ## Check the connection
 
-Run `/mcp` and check that **relay** is connected. Then [read your first note](/mcp/#read-your-first-note).
+Ask Claude Code to name a Shared Folder it can see on Relay. To see the server itself, run `/mcp`: **relay** is listed under **User MCPs** with a check mark and 4 tools.
 
-{% if docsPreviewDrafts %}
-<div style="margin-block:1.5rem;padding:1rem;border:1px dashed rgba(9,9,11,.3);border-radius:7px">
+## Choose where Relay is available
 
-**Draft notes, preview only.**
+The request adds Relay with `-s user`, so it’s available to you in every folder. To change that, use a different scope in the command:
 
-- Sign-in can stop at auth.system3.md with “Redirect URIs must use HTTPS or an HTTP loopback IP address.” Verify the loopback redirect during the end-to-end check.
-- `claude mcp login relay` needs an interactive terminal. Run by an agent from a non-interactive shell it fails with “stdin isn’t a terminal.” Decide after the retest whether that belongs on the page.
-- To verify after the deploy: each step above in order; what the terminal shows after **Allow access**; where the server appears in `/mcp` (expected under **User MCPs**, not seen yet); the tool label in a session; whether “each person signs in with their own account” holds for `-s project`.
-- To add after the retest: a `/mcp` still with the server listed, and the sign-in screens if they differ from Connect Claude.
-
-</div>
-{% endif %}
+| Scope | Who gets the server |
+| --- | --- |
+| `-s user` | You, in every folder. |
+| `-s local` | You, only in the folder where you ran the command. |
+| `-s project` | Everyone who works in the project, through a shared `.mcp.json` file. |

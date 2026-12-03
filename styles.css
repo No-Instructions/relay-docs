@@ -615,6 +615,33 @@ body.no-toc .layout {
   font-size: 0.875rem;
 }
 
+/* A request written in plain words (```text) wraps like prose; commands and code keep their lines and scroll. */
+.doc-content pre code.language-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Copy button on every code block (assets/js/code-copy.js wraps each block in .code-block). */
+.code-block { position: relative; margin: 1.25rem 0; }
+.code-block > pre { margin: 0; padding-right: 4.75rem; }
+.code-block__copy {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  padding: .2rem .65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-bg, #fff);
+  color: var(--color-muted);
+  font: 600 .75rem/1.25rem inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.code-block__copy:hover { color: var(--color-text, inherit); border-color: currentColor; }
+.code-block__copy:focus-visible { outline: 2px solid var(--color-accent, #7a6ae8); outline-offset: 2px; }
+.code-block__copy[data-copied] { color: #2c9a45; border-color: #2c9a45; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* Images */
 .doc-content img {
   max-width: 100%;

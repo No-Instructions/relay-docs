@@ -16,6 +16,7 @@ Relay MCP works with Relay Servers hosted on [Relay Cloud](/guides/choose-how-to
 ## Connect your assistants
 
 - [Connect Claude](/mcp/connect-claude/)
+- [Connect Claude Code](/mcp/connect-claude-code/)
 - [Or another app that supports MCP](/mcp/server-settings/)
 
 <span id="start-with-a-shared-folder"></span>
