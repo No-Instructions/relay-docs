@@ -1,1 +1,40 @@
-<script>document.querySelectorAll('.ui-still__copy').forEach(function(button){button.addEventListener('click',async function(){var value=button.getAttribute('data-copy');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}else{var temp=document.createElement('textarea');temp.value=value;temp.setAttribute('readonly','');temp.style.position='fixed';temp.style.left='-9999px';document.body.appendChild(temp);temp.select();document.execCommand('copy');document.body.removeChild(temp)}var tag=button.querySelector('.ui-still__tag');tag.textContent='Copied';button.setAttribute('data-copied','');setTimeout(function(){tag.textContent='Copy';button.removeAttribute('data-copied')},1600)}catch(error){}})})</script>
+<span class="sr-only" role="status" id="ui-still-copy-status"></span>
+<script>
+  const copyStatus = document.getElementById('ui-still-copy-status');
+  document.querySelectorAll('.ui-still__copy').forEach(button => {
+    let timer;
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy;
+      copyStatus.textContent = '';
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = value;
+          textarea.readOnly = true;
+          textarea.style.cssText = 'position:fixed;left:-9999px';
+          document.body.append(textarea);
+          try {
+            textarea.select();
+            if (!document.execCommand('copy')) throw new Error('Copy failed');
+          } finally {
+            textarea.remove();
+            button.focus();
+          }
+        }
+        const state = button.querySelector('.ui-still__copy-state');
+        state.textContent = 'Copied';
+        button.setAttribute('data-copied', '');
+        copyStatus.textContent = 'Copied ' + value;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          state.textContent = 'Copy';
+          button.removeAttribute('data-copied');
+        }, 1600);
+      } catch {
+        copyStatus.textContent = 'Could not copy ' + value;
+      }
+    });
+  });
+</script>

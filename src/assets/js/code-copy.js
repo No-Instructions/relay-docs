@@ -16,12 +16,13 @@
     button.setAttribute('aria-label', 'Copy this code');
     var status = document.createElement('span');
     status.className = 'visually-hidden';
-    status.setAttribute('aria-live', 'polite');
+    status.setAttribute('role', 'status');
     wrap.appendChild(button);
     wrap.appendChild(status);
     var timer;
     button.addEventListener('click', function () {
       var code = pre.querySelector('code') || pre;
+      status.textContent = '';
       navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).then(function () {
         button.textContent = 'Copied';
         button.setAttribute('data-copied', '');
@@ -32,6 +33,8 @@
           button.removeAttribute('data-copied');
           status.textContent = '';
         }, 1600);
+      }).catch(function () {
+        status.textContent = 'Could not copy the code';
       });
     });
   });

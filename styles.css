@@ -624,22 +624,34 @@ body.no-toc .layout {
 /* Copy button on every code block (assets/js/code-copy.js wraps each block in .code-block). */
 .code-block { position: relative; margin: 1.25rem 0; }
 .code-block > pre { margin: 0; padding-right: 4.75rem; }
+/* The same label palette works over both light and dark surfaces. */
+.code-block__copy,
+.ui-still__tag,
+.ui-still__badge {
+  background: #6555cf;
+  color: #fff;
+}
+.code-block__copy:hover,
+.ui-still__copy:hover .ui-still__tag { background: #5949bd; }
+.code-block__copy[data-copied],
+.ui-still__copy[data-copied] .ui-still__tag { background: #237638; }
 .code-block__copy {
   position: absolute;
   top: .5rem;
   right: .5rem;
+  min-height: 24px;
   padding: .2rem .65rem;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: 9999px;
-  background: var(--color-bg, #fff);
-  color: var(--color-muted);
-  font: 600 .75rem/1.25rem inherit;
-  font-family: inherit;
+  font: 600 .75rem/1.25rem var(--font-sans, sans-serif);
   cursor: pointer;
 }
-.code-block__copy:hover { color: var(--color-text, inherit); border-color: currentColor; }
-.code-block__copy:focus-visible { outline: 2px solid var(--color-accent, #7a6ae8); outline-offset: 2px; }
-.code-block__copy[data-copied] { color: #2c9a45; border-color: #2c9a45; }
+.code-block__copy:focus-visible,
+.ui-still__copy:focus-visible {
+  outline: 2px solid #6555cf;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Images */
@@ -1519,19 +1531,29 @@ html.multi-product { --docs-header-height: 106px; }
 [data-theme="dark"] .doc-content .comments-screenshot--dark,
 [data-theme="light"] .doc-content .comments-screenshot--light { display: block; }
 
-/* Stills of product UI rendered from the animation kit's layers (src/_includes/ui-still.njk): a light and a dark picture reuse the comments-screenshot
-   switching above; the numbered badges, rings and Copy buttons are HTML placed over the picture in percentages of its box, so they stay on their
-   targets at any width. */
-.doc-content .ui-still { margin: 1.25rem 0 1.5rem; }
+/* Keep the marked overlay the size of the picture, including when the
+   Copy buttons move into a row underneath it. */
+.doc-content .ui-still { margin: 1.25rem 0 1.5rem; container-type: inline-size; }
 .doc-content .ui-still figcaption { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.45; font-style: normal; text-align: left; }
-.ui-still__frame { position: relative; }
+.ui-still__frame { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.ui-still__frame picture,
+.ui-still__marks { grid-area: 1 / 1; }
+.ui-still__marks { position: relative; pointer-events: none; }
+.ui-still__copies { position: absolute; inset: 0; pointer-events: none; }
+.ui-still__copies:empty { display: none; }
+.ui-still__copy-label { display: none; }
 .ui-still__box { position: absolute; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; padding: 0; margin: 0; border: 0; border-radius: 8px; background: transparent; outline: 2px solid #7a6ae8; outline-offset: 2px; color: inherit; font: inherit; }
+.ui-still__copy { min-height: 24px; pointer-events: auto; }
+@container (max-width: 510px) {
+  .ui-still__copies { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .ui-still__copy { position: static; width: auto !important; height: auto !important; outline: none; }
+  .ui-still__copy .ui-still__tag { margin: 0; padding-block: 4px; }
+  .ui-still__copy-label { display: inline; }
+}
 .ui-still__copy { cursor: pointer; }
 .ui-still__copy:hover { background: rgba(122, 106, 232, 0.12); }
-.ui-still__tag { flex: none; margin-right: 6px; padding: 1px 9px; border-radius: 9999px; background: #7a6ae8; color: #fff; font: 600 12px/16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-.ui-still__copy:hover .ui-still__tag { background: #8f81f0; }
-.ui-still__copy[data-copied] .ui-still__tag { background: #2c9a45; }
-.ui-still__badge { position: absolute; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #7a6ae8; color: #fff; font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 0 0 2px #fff; }
+.ui-still__tag { flex: none; margin-right: 6px; padding: 1px 9px; border-radius: 9999px; font: 600 12px/16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.ui-still__badge { position: absolute; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 0 0 2px #fff; }
 [data-theme="dark"] .ui-still__badge { box-shadow: 0 0 0 2px #242424; }
 
 .comments-guide-animation figcaption { text-align: center; }

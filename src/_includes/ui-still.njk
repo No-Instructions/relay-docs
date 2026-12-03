@@ -4,10 +4,19 @@
 {%- for variant in ["system", "light", "dark"] -%}
 <picture class="comments-screenshot comments-screenshot--{{ variant }}">{% if variant == "system" %}<source media="(prefers-color-scheme: dark)" srcset="{{ mcpUiStills.directory }}{{ picture.dark.file }}">{% endif %}<img src="{{ mcpUiStills.directory }}{{ (picture.dark.file if variant == 'dark' else picture.light.file) }}" alt="{{ still.alt }}" width="{{ picture.width }}" height="{{ picture.height }}" loading="lazy"></picture>
 {%- endfor -%}
+<div class="ui-still__marks">
 {%- for overlay in still.overlays -%}
 {%- set box = picture.targets[overlay.target].fraction -%}
-{%- set position = "left:" + (box.x * 100) + "%;top:" + (box.y * 100) + "%;width:" + (box.width * 100) + "%;height:" + (box.height * 100) + "%" -%}
-{%- if overlay.copy -%}<button type="button" class="ui-still__box ui-still__copy" data-copy="{{ overlay.copy }}" aria-label="{{ overlay.label }}" style="{{ position }}"><span class="ui-still__tag">Copy</span></button>{%- elif overlay.ring -%}<span class="ui-still__box" style="{{ position }}"></span>{%- endif -%}
+{%- if overlay.ring -%}<span class="ui-still__box" style="left:{{ box.x * 100 }}%;top:{{ box.y * 100 }}%;width:{{ box.width * 100 }}%;height:{{ box.height * 100 }}%"></span>{%- endif -%}
 {%- if overlay.badge -%}<span class="ui-still__badge" style="{% if overlay.corner %}left:calc({{ (box.x + box.width) * 100 }}% - 12px);top:calc({{ box.y * 100 }}% - 12px){% else %}left:max(2px,calc({{ box.x * 100 }}% - 20px));top:calc({{ (box.y + box.height / 2) * 100 }}% - 12px){% endif %}">{{ overlay.badge }}</span>{%- endif -%}
 {%- endfor -%}
+</div>
+<div class="ui-still__copies">
+{%- for overlay in still.overlays -%}
+{%- if overlay.copy -%}
+{%- set box = picture.targets[overlay.target].fraction -%}
+<button type="button" class="ui-still__box ui-still__copy" data-copy="{{ overlay.copy }}" aria-label="{{ overlay.label }}" style="left:{{ box.x * 100 }}%;top:{{ box.y * 100 }}%;width:{{ box.width * 100 }}%;height:{{ box.height * 100 }}%"><span class="ui-still__tag"><span class="ui-still__copy-state">Copy</span><span class="ui-still__copy-label"> {{ overlay.copyName }}</span></span></button>
+{%- endif -%}
+{%- endfor -%}
+</div>
 </div>{% if still.caption %}<figcaption>{{ still.caption | safe }}</figcaption>{% endif %}</figure>
