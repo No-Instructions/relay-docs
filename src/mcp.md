@@ -2,14 +2,15 @@
 title: Relay MCP
 description: Connect your AI assistants to the notes in your Relay Servers.
 layout: doc.njk
+responsiveClips: true
 ---
 
 Connect your AI assistants to Relay with MCP to share context across your devices, your apps, and the people you work with. You, your teammates and all of your assistants read and edit the same notes, whether you’re in Obsidian, Claude or another app that supports MCP.
 
 Relay MCP works with Relay Servers hosted on [Relay Cloud](/guides/choose-how-to-host-relay/#relay-cloud).
 
-<style>@media (max-width: 599px) { #mcp-hero { display: none; } }</style>
-<figure id="mcp-hero"><iframe title="Claude and Obsidian working on the same note" src="/assets/relay-mcp/hero-ghost-text-fixed-5b58ba1f/index.html" loading="lazy" style="display:block;width:100%;aspect-ratio:8/5;border:0"></iframe></figure>
+{% from "mcp-clip.njk" import clip %}
+{{ clip("mcp-hero", "Claude and Obsidian working on the same note", "/assets/relay-mcp/hero-ghost-text-fixed-5b58ba1f/index.html", "mcp-hero") }}
 
 <span id="connect-your-assistant"></span>
 
@@ -37,16 +38,7 @@ Use one of your own notes in place of the launch plan.
 
 If your assistant can’t open a note, [check the Shared Folder and path](/mcp/assistant-cant-open-a-note/).
 
-<style>
-.mcp-example-clip { container: mcp-example-clip / inline-size; margin-block: 1.5rem; }
-.mcp-example-clip iframe { display: block; width: 100%; max-width: 740px; margin-inline: auto; aspect-ratio: 740 / 820; border: 0; }
-@container mcp-example-clip (width < 550px) {
-  .mcp-example-clip iframe { max-width: 402px; aspect-ratio: 402 / 1060; }
-}
-</style>
-<figure class="mcp-example-clip" id="see-what-it-can-reach-demo">
-  <iframe title="Asking Claude what it can see on Relay" src="/assets/relay-mcp/list-notes-sidebar-only-7f0cf057/index.html" loading="lazy"></iframe>
-</figure>
+{{ clip("see-what-it-can-reach-demo", "Asking Claude what it can see on Relay", "/assets/relay-mcp/list-notes-sidebar-only-7f0cf057/index.html", "see-what-it-can-reach-demo") }}
 
 <span id="what-you-can-ask"></span>
 

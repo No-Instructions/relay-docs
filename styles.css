@@ -1703,3 +1703,49 @@ html.screenshot-zoom-open {
   border-radius: 8px;
   background: #fff;
 }
+
+/* Relay MCP demo slots and their reduced-motion posters. */
+.mcp-clip { container-type: inline-size; margin-block: 1.5rem; }
+.mcp-clip__surface {
+  position: relative;
+  aspect-ratio: 8 / 5;
+  width: 100%;
+  margin-inline: auto;
+}
+.mcp-clip__surface > iframe,
+.mcp-clip__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 7px;
+}
+.mcp-clip__surface > iframe { visibility: hidden; pointer-events: none; }
+.mcp-clip[data-clip-loaded] iframe { visibility: visible; }
+.mcp-clip[data-clip-loaded] .mcp-clip__poster { display: none; }
+.mcp-clip__poster {
+  background: var(--poster-light) center / contain no-repeat;
+}
+[data-theme="dark"] .mcp-clip__poster { background-image: var(--poster-dark); }
+#see-what-it-can-reach-demo .mcp-clip__surface { max-width: 740px; aspect-ratio: 740 / 820; }
+@container (width < 550px) {
+  #see-what-it-can-reach-demo .mcp-clip__surface { max-width: 402px; aspect-ratio: 402 / 1060; }
+  #claude-setup-demo .mcp-clip__surface { aspect-ratio: 4 / 5; }
+  .mcp-clip__poster { background-image: var(--poster-compact-light, var(--poster-light)); }
+  [data-theme="dark"] .mcp-clip__poster { background-image: var(--poster-compact-dark, var(--poster-dark)); }
+}
+@media (max-width: 599px) { #mcp-hero { display: none; } }
+.mcp-clip__toggle {
+  margin-top: .5rem;
+  min-height: 28px;
+  padding: .15rem .65rem;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+}
+.mcp-clip__toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

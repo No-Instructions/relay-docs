@@ -2,14 +2,15 @@
 title: Connect Claude
 description: Add Relay as a custom connector in Claude and choose which notes in your Relay Servers it can read.
 layout: doc.njk
+responsiveClips: true
 ---
 
 Connect Relay to Claude to share context between them. Claude can read from and write to the Relay Servers you select. You add Relay once as a custom connector, at claude.ai or in the Claude desktop app. The connector belongs to your Claude account, so it’s then available at claude.ai, in the desktop app and in Claude Code.
 
 If you already added Relay, [check the connection](#check-the-connection).
 
-<style>.cgpt-clip{container:cgpt-clip / inline-size;margin-block:1.5rem}.cgpt-clip iframe{display:block;width:100%;aspect-ratio:8 / 5;border:0;border-radius:7px}@container cgpt-clip (width < 550px){.cgpt-clip iframe{aspect-ratio:4 / 5}}</style>
-<figure class="cgpt-clip" id="claude-setup-demo"><iframe title="Adding Relay in Claude on the web: Plugins, Add custom connector, the name and server URL, the sign-in settings, then signing in to Relay and allowing access" src="/assets/relay-mcp/claude-add-connector-no-made-up-005b719b/index.html" loading="lazy"></iframe></figure>
+{% from "mcp-clip.njk" import clip %}
+{{ clip("claude-setup-demo", "Adding Relay in Claude on the web", "/assets/relay-mcp/claude-add-connector-no-made-up-005b719b/index.html", "claude-setup-demo") }}
 
 
 

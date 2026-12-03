@@ -1,0 +1,11 @@
+{% macro clip(id, title, source, poster) -%}
+<figure id="{{ id }}" class="mcp-clip">
+  <div class="clip-surface mcp-clip__surface"
+    style="--poster-light:url('/assets/relay-mcp/clip-posters/{{ poster }}-1280-light.webp');--poster-dark:url('/assets/relay-mcp/clip-posters/{{ poster }}-1280-dark.webp');{% if id != 'mcp-hero' %}--poster-compact-light:url('/assets/relay-mcp/clip-posters/{{ poster }}-390-light.webp');--poster-compact-dark:url('/assets/relay-mcp/clip-posters/{{ poster }}-390-dark.webp');{% endif %}">
+    <div class="mcp-clip__poster" role="img" aria-label="{{ title }}"></div>
+    <iframe id="{{ id }}-animation" title="{{ title }}" data-clip-src="{{ source }}" loading="lazy" tabindex="-1" inert aria-hidden="true"></iframe>
+  </div>
+  <button type="button" class="mcp-clip__toggle" aria-controls="{{ id }}-animation" aria-describedby="{{ id }}-description" hidden>Play</button>
+  <span id="{{ id }}-description" class="sr-only">{{ title }}</span>
+</figure>
+{%- endmacro %}

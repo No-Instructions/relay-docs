@@ -176,7 +176,7 @@ function validateApprovedClips({ siteDirectory, manifest, placements, ledger, re
   function validateException($, node, slot) {
     if (!slot.reason) throw new Error('legacy exception has no reason');
     if (node.attr('data-clip-desktop') || node.attr('data-clip-phone')) throw new Error('legacy exception cannot cover responsive variants');
-    const sources = [node.attr('src'), node.attr('poster'), ...node.find('source[src]').map((_, child) => $(child).attr('src')).get()].filter(Boolean);
+    const sources = [node.attr('src'), node.attr('data-clip-src'), node.attr('poster'), ...node.find('source[src]').map((_, child) => $(child).attr('src')).get()].filter(Boolean);
     if (JSON.stringify(sources.sort()) !== JSON.stringify(Object.keys(slot.files).sort())) {
       throw new Error('legacy media sources changed');
     }
