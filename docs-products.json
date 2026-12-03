@@ -145,8 +145,7 @@
             "title": "Relay MCP",
             "path": "mcp"
           }
-        ],
-        "headingOnly": true
+        ]
       },
       {
         "group": "How Relay works",
@@ -156,8 +155,7 @@
             "title": "Where your notes live",
             "path": "mcp/where-your-notes-live"
           }
-        ],
-        "headingOnly": true
+        ]
       },
       {
         "group": "Guides",
@@ -173,8 +171,7 @@
             ],
             "path": "mcp/guides/connect-an-assistant",
             "open": true,
-            "cards": true,
-            "headingOnly": true
+            "cards": true
           },
           {
             "title": "Manage access",
@@ -194,11 +191,9 @@
             ],
             "path": "mcp/guides/manage-access",
             "open": true,
-            "cards": true,
-            "headingOnly": true
+            "cards": true
           }
-        ],
-        "headingOnly": true
+        ]
       },
       {
         "group": "Troubleshooting",
@@ -212,8 +207,7 @@
             "title": "My assistant can’t open a note",
             "path": "mcp/assistant-cant-open-a-note"
           }
-        ],
-        "headingOnly": true
+        ]
       },
       {
         "group": "Reference",
@@ -223,8 +217,7 @@
             "title": "MCP server settings",
             "path": "mcp/server-settings"
           }
-        ],
-        "headingOnly": true
+        ]
       }
     ],
     "description": "Connect your AI assistants to the notes in your Relays.",
