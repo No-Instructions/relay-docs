@@ -1,78 +1,66 @@
 ---
 title: Connect Claude
-description: Add Relay as a custom connector in Claude and choose which notes in your Relay Servers it can read.
+description: Add Relay from Claude’s directory and choose which notes in your Relay Servers Claude can read or edit.
 layout: doc.njk
 ---
 
-Connect Relay to Claude to share context between them. Claude can read from and write to the Relay Servers you select. You add Relay once as a custom connector, at claude.ai or in the Claude desktop app. The connector belongs to your Claude account, so it’s then available at claude.ai, in the desktop app and in Claude Code.
+Connect Relay to Claude so Claude can read and edit notes in the Relay Servers and Shared Folders you choose.
 
-If you already added Relay, [check the connection](#check-the-connection).
+If you already connected Relay, [check the connection](#check-the-connection).
 
-<style>.cgpt-clip{container:cgpt-clip / inline-size;margin-block:1.5rem}.cgpt-clip iframe{display:block;width:100%;aspect-ratio:8 / 5;border:0;border-radius:7px}@container cgpt-clip (width < 550px){.cgpt-clip iframe{aspect-ratio:4 / 5}}</style>
-<figure class="cgpt-clip" id="claude-setup-demo"><iframe title="Adding Relay in Claude on the web: Plugins, Add custom connector, the name and server URL, the sign-in settings, then signing in to Relay and allowing access" src="/assets/relay-mcp/claude-add-connector-no-made-up-005b719b/index.html" loading="lazy"></iframe></figure>
+## Before you connect
 
+To test the connection, have a note in a Shared Folder you can access. If you need a folder, create one in [Relay Console](https://console.relay.md/relays).
 
+If you use a Team or Enterprise account, see [Workspace accounts](#workspace-accounts).
 
 ## Add Relay in Claude
 
-### 1. Open Plugins in Claude
+1. Open [Claude’s directory](https://claude.ai/directory?q=relay.md) and select **Relay.md** by **Relay**, marked **Community**. You can also open the [Relay.md listing](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) directly.
+2. Add Relay from the listing and follow the prompts to connect it to your Relay account. [UNVERIFIED: Confirm the listing’s action, any confirmation dialogs, and which action opens Relay sign-in or consent.]
+3. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay).
 
-Open [Plugins in Claude](https://claude.ai/plugins) in a browser. It’s also in the left sidebar, under **Plugins**.
+[UNVERIFIED: Confirm whether a Free account can add the Relay directory listing.]
 
-### 2. Select Add, then Add custom connector
+## Allow Claude to access Relay
 
-In the top right, select **Add** → **Add custom connector**.
+[UNVERIFIED: Confirm that the directory flow uses the same Relay sign-in and consent screens as the custom connector, including the default access selection.]
 
-{% set still = { name: 'claude-plugins-add-menu', alt: 'Claude’s Plugins page with the Add menu open. Add custom connector is the second item.', width: 545, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-connector', ring: true }] } %}{% include 'ui-still.njk' %}
-
-### 3. Fill in the dialog
-
-Enter `Relay.md` as the **Name** and `https://mcp.relay.md/mcp` as the **MCP server URL**. Select **Continue**.
-
-{% set still = { name: 'claude-add-custom-connector-filled', alt: 'Claude’s Add custom connector dialog with Relay.md in the name field and https://mcp.relay.md/mcp in the MCP server URL field. Continue is at the bottom right.', width: 577, overlays: [{ target: 'name', badge: 1, copy: 'Relay.md', label: 'Copy the name Relay.md' }, { target: 'url', badge: 2, copy: 'https://mcp.relay.md/mcp', label: 'Copy the MCP server URL https://mcp.relay.md/mcp' }, { target: 'continue', badge: 3, corner: true, ring: true }], caption: 'Select a numbered field here to copy its value, paste it into Claude, then select <strong>Continue</strong>.' } %}{% include 'ui-still.njk' %}
-
-Claude checks the server for a moment, then shows its sign-in settings. **Sign in now** and **Use Claude’s published identity** are already selected and marked **Detected**. Leave them as they are, add no request headers, and select **Add** at the bottom.
-
-{% set still = { name: 'claude-sign-in-settings', alt: 'Claude’s sign-in settings for the new connector. Sign in now and Use Claude’s published identity are selected and marked Detected. Add is at the bottom right.', width: 577, overlays: [{ target: 'add', badge: 4, corner: true, ring: true }], caption: 'Both choices are already selected and marked <strong>Detected</strong>. Leave them, then select <strong>Add</strong>. The dialog scrolls, so <strong>Add</strong> is at the bottom.' } %}{% include 'ui-still.njk' %}
-
-### 4. Sign up or sign in to Relay
-
-After you select **Add**, Claude takes you to Relay. If you’re not signed in to Relay yet, select Google, Microsoft, or GitHub. If you don’t have a Relay account, the same buttons create a free one. If you’re already signed in, Relay skips this step.
-
-### 5. Choose what Claude can access
-
-On Relay’s **Connect Claude** screen, keep **All my Relays** selected. That includes Relay Servers you join later. Claude can read notes across your Relay Servers and edit notes you have permission to edit.
+1. If Relay asks you to sign in, select Google, Microsoft, or GitHub. If you don’t have a Relay account, the same buttons create a free one.
+2. On Relay’s **Connect Claude** screen, choose the access you want to grant. **All my Relays** includes Relay Servers you join later. Claude can read notes across those servers and edit notes you have permission to edit. To limit Claude to particular Relay Servers or Shared Folders, or to grant read-only access, choose **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
+3. Select **Allow access** and return to Claude. [UNVERIFIED: Confirm where the directory flow returns you and what shows that Relay is connected.]
 
 {% set still = { name: 'relay-connect-claude-consent', alt: 'Relay’s Connect Claude screen with All my Relays selected and the Allow access button.', width: 704 } %}{% include 'ui-still.njk' %}
 
-To limit Claude to particular Relay Servers or Shared Folders, or to read-only access, choose **Selected Relays and Shared Folders** instead. You can also change access later in [Connected apps](/console/change-assistant-access/).
-
-### 6. Allow access
-
-Select **Allow access**. Relay takes you back to Claude, which shows **Connected to Relay.md.** and lists Relay.md under **Active**.
-
-{% set still = { name: 'claude-connected-to-relay', alt: 'Back in Claude: Relay.md listed under Active as a custom connector at mcp.relay.md, and a Connected to Relay.md message.', width: 830 } %}{% include 'ui-still.njk' %}
-
-If Relay says “You need a Shared Folder you can edit,” create one in [Relay Console](https://console.relay.md/relays) and connect again.
-
 ## Check the connection
 
-In a Claude chat, open **+** → **Connectors** and enable **Relay.md**. Ask Claude to [read a note you recognize](/mcp/#read-your-first-note). If Claude asks for your approval before it uses a Relay tool, select **Allow once** or **Always allow**. Compare Claude’s answer with the file in your Shared Folder.
-
-If claude.ai shows **Reconnect** after you approve access, see [Claude says Relay didn’t respond](/mcp/claude-says-relay-didnt-respond/).
+In a Claude chat, open **+** → **Connectors** and enable Relay if needed. Ask Claude to [read a note you recognize](/mcp/#read-your-first-note). If Claude asks for approval before using a Relay tool, approve the request. Compare Claude’s answer with the note in your Shared Folder. [UNVERIFIED: Confirm where Relay appears in chat after directory installation and what approval prompt, if any, the first read shows.]
 
 ### In the Claude desktop app
 
-The steps are the same in the Claude desktop app, with two extra screens. After you select **Add**, your browser opens and asks **Finish connecting a connector?** Select **Continue connecting** to go on to Relay. After you select **Allow access**, the browser shows **Connected** and asks to open Claude. Select **Open Claude** to go back to the app, where Relay.md is listed.
+If you added Relay on the web, sign in to Claude Desktop with the same Claude account. To add it from the desktop app, open **Plugins** or **Customize** in the sidebar and find Relay in the directory. [UNVERIFIED: Confirm the desktop directory entry point, install actions, and any browser handoff and return prompts.]
 
 ### In Claude Code
 
-Claude Code uses the same connector. In Claude Code, run `/mcp` and look for **claude.ai Relay.md** among the **claude.ai** connectors. If it’s missing, use `/status` to check which account is signed in: sessions that use an API key don’t inherit connectors from a Claude account. For more information, see [Use MCP servers from claude.ai](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai) in the Claude Code documentation.
-
-{% set still = { name: 'claude-code-mcp-servers-relay', alt: 'Claude Code’s /mcp screen, Manage MCP servers, with one server under claude.ai: claude.ai Relay.md, connected, 4 tools.', width: 500, overlays: [{ target: 'relay-md-row', ring: true }] } %}{% include 'ui-still.njk' %}
+Sign in to Claude Code with the same Claude account and run `/mcp` to look for Relay. If it’s missing, run `/status` to check which account you’re using. A session signed in with an API key doesn’t inherit connectors from your Claude account. See [Use MCP servers from claude.ai](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai). [UNVERIFIED: Confirm the group, name, and connection status that /mcp shows for the directory install.]
 
 ## Workspace accounts
 
-If your workspace manages connectors centrally, ask your workspace admin to add Relay under **Organization settings** → **Connectors**.
+If your Claude workspace manages plugins and connectors centrally, ask an Owner or Primary Owner to make Relay available. Anthropic documents separate controls for [plugins](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page) and [connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities). [UNVERIFIED: Confirm which organization settings an owner needs for the Relay listing and what a member sees before and after approval.]
 
-{% include "ui-still-copy-script.njk" %}
+## Add Relay as a custom connector
+
+If you can’t find Relay in the directory, or your workspace allows custom connectors but blocks the directory listing, add Relay by URL.
+
+1. Open Claude’s [Plugins page](https://claude.ai/plugins) and use **Add** to start adding a custom connector. [UNVERIFIED: Confirm the custom connector menu labels and any submenu.]
+2. Enter `https://mcp.relay.md/mcp` in the URL field and proceed to the settings screen. [UNVERIFIED: Confirm the URL field and the button that opens settings.]
+3. Enter `Relay.md` in **Name**. Keep **Sign-in method** set to **OAuth — Detected** and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Submit the settings. [UNVERIFIED: Confirm whether Name is already filled in, the exact settings labels and defaults, and the submit button.]
+4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay).
+
+## Troubleshoot the connection
+
+If Relay says “You need a Shared Folder you can edit,” create one in [Relay Console](https://console.relay.md/relays) and connect again.
+
+If Claude shows **Reconnect** after you approve access, see [Claude says Relay didn’t respond](/mcp/claude-says-relay-didnt-respond/).
+
+If Relay already works as a custom connector, you can keep using it. [UNVERIFIED: Confirm whether adding the directory listing reuses the custom connector, prompts for a change, or creates another entry.]
