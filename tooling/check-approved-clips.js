@@ -175,8 +175,26 @@ function validateApprovedClips({ siteDirectory, manifest, placements, ledger, re
 
   function validateException($, node, slot) {
     if (!slot.reason) throw new Error('legacy exception has no reason');
-    if (node.attr('data-clip-desktop') || node.attr('data-clip-phone')) throw new Error('legacy exception cannot cover responsive variants');
-    const sources = [node.attr('src'), node.attr('poster'), ...node.find('source[src]').map((_, child) => $(child).attr('src')).get()].filter(Boolean);
+    const responsive = node.attr('data-clip-desktop') !== undefined || node.attr('data-clip-phone') !== undefined;
+    let sources;
+    if (slot.variants) {
+      if (!node.is('iframe') || !responsive || node.attr('src') || node.attr('data-clip-src') ||
+          node.attr('srcdoc') !== undefined || $('script[src="' + responsiveLoader + '"]').length !== 1) {
+        throw new Error('expected a responsive iframe and one loader');
+      }
+      sources = [];
+      for (const layout of ['desktop', 'phone']) {
+        const reference = node.attr('data-clip-' + layout);
+        if (reference !== (slot.variants[layout] || '')) throw new Error(layout + ' clip source changed');
+        if (reference) sources.push(reference);
+      }
+      if (!sources.length) throw new Error('expected at least one pinned clip variant');
+    } else {
+      if (responsive) throw new Error('legacy exception cannot cover responsive variants');
+      sources = [node.attr('data-clip-src') || node.attr('src'), node.attr('poster'),
+        ...node.find('source[src]').map((_, child) => $(child).attr('src')).get()].filter(Boolean);
+    }
+    sources = [...new Set(sources)];
     if (JSON.stringify(sources.sort()) !== JSON.stringify(Object.keys(slot.files).sort())) {
       throw new Error('legacy media sources changed');
     }

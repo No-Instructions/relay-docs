@@ -3,8 +3,10 @@
     "build": "node prepare-build.js",
     "build:prod": "node prepare-build.js --validate",
     "serve": "npx @11ty/eleventy --serve --output=_serve-site",
-    "validate": "node validate-site.js",
-    "test": "node --test *.test.js"
+    "validate": "node validate-site.js && node tooling/check-clip-posters.js",
+    "test": "node --test *.test.js",
+    "clips:posters": "node tooling/generate-clip-posters.mjs",
+    "test:clip-browser": "node tooling/check-clip-first-paint.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",

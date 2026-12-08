@@ -244,6 +244,7 @@ function runBuild(advance) {
   const commands = [
     ['node_modules/@11ty/eleventy/cmd.cjs'],
     ['tooling/check-approved-clips.js'],
+    ['tooling/check-clip-posters.js'],
     ['generate-llms-full.js'],
     ['generate-og-images.js'],
   ];

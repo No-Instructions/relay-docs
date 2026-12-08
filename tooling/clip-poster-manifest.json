@@ -1,0 +1,648 @@
+{
+  "/": {
+    "/assets/same-line-editing/framed-desktop-96903062/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/223a30594c5630044ecfa8062aa325c3e455a1576b9d09ef353314fda92a37d3-600x316-light.webp",
+        "sha256": "dc722febc9644d88a55db1d39a5b9c01f4f81ae527100beabc10248c76adcff8",
+        "size": [
+          600,
+          316
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/223a30594c5630044ecfa8062aa325c3e455a1576b9d09ef353314fda92a37d3-600x316-dark.webp",
+        "sha256": "08a5a6db844e965ddcdbfc82bb534c1983293a5771ef27ab184f944c14a6e1ff",
+        "size": [
+          600,
+          316
+        ]
+      }
+    },
+    "/assets/relay-comments/hero-desktop-518cefce/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/45060352d2771e8963286e8d5cf5af6eb2d2f64e7693243b3b7df01bc0121ac5-720x450-light.webp",
+        "sha256": "a3be01e29e2bfb3e570f365d0899fc738d4044e2f908c8136deac296092d4e66",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/45060352d2771e8963286e8d5cf5af6eb2d2f64e7693243b3b7df01bc0121ac5-720x450-dark.webp",
+        "sha256": "636c19845ac794299c01b72aedaba92513378a09ad4d7d4406d5cac23a139152",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/same-line-editing/framed-phone-20cd4367/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/85928b7998f75b5f6be2dc591af82ae160bb1a47d18d89b432ab8891985cf3a5-358x796-light.webp",
+        "sha256": "1930b1a787357fd8647f8be506c473d64cf6cc216ff16f8762c005624cc79f67",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/85928b7998f75b5f6be2dc591af82ae160bb1a47d18d89b432ab8891985cf3a5-358x796-dark.webp",
+        "sha256": "e452a8001fef690825f1b19b683ea23e7372e8691db6f2a1fb44c216bb50c060",
+        "size": [
+          358,
+          796
+        ]
+      }
+    },
+    "/assets/relay-comments/hero-phone-d70c952a/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/2304b13003add2d0153aefe7806cc566aa0da877f6e55969bd856ecfcea12b5d-358x796-light.webp",
+        "sha256": "9597c1bc943f6c8432f31e8d72aef62af2499190c3123bf93c4154d382196ac5",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/2304b13003add2d0153aefe7806cc566aa0da877f6e55969bd856ecfcea12b5d-358x796-dark.webp",
+        "sha256": "40902ffe5f7e7fd5cc1e9abe19e645c981aa0e83d591ba8c41ae1e03db6d98ac",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  },
+  "/comments/": {
+    "/assets/relay-comments/hero-desktop-518cefce/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/45060352d2771e8963286e8d5cf5af6eb2d2f64e7693243b3b7df01bc0121ac5-720x450-light.webp",
+        "sha256": "a3be01e29e2bfb3e570f365d0899fc738d4044e2f908c8136deac296092d4e66",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/45060352d2771e8963286e8d5cf5af6eb2d2f64e7693243b3b7df01bc0121ac5-720x450-dark.webp",
+        "sha256": "636c19845ac794299c01b72aedaba92513378a09ad4d7d4406d5cac23a139152",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/relay-comments/hero-phone-d70c952a/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/2304b13003add2d0153aefe7806cc566aa0da877f6e55969bd856ecfcea12b5d-358x796-light.webp",
+        "sha256": "9597c1bc943f6c8432f31e8d72aef62af2499190c3123bf93c4154d382196ac5",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/2304b13003add2d0153aefe7806cc566aa0da877f6e55969bd856ecfcea12b5d-358x796-dark.webp",
+        "sha256": "40902ffe5f7e7fd5cc1e9abe19e645c981aa0e83d591ba8c41ae1e03db6d98ac",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  },
+  "/introduction/": {
+    "/assets/same-line-editing/framed-desktop-96903062/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/223a30594c5630044ecfa8062aa325c3e455a1576b9d09ef353314fda92a37d3-700x369-light.webp",
+        "sha256": "32ee875b3b370ef0f22edf95299cf1221b2415779c32bc260145adad6a478235",
+        "size": [
+          700,
+          369
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/223a30594c5630044ecfa8062aa325c3e455a1576b9d09ef353314fda92a37d3-700x369-dark.webp",
+        "sha256": "83c688e6e4c638040290a167f673f05e5270c7329c15c03fc07bb0218958efc1",
+        "size": [
+          700,
+          369
+        ]
+      }
+    },
+    "/assets/same-line-editing/framed-phone-introduction-20cd4367/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/6519b8e720116dc0b07554d8e5aae615158a69b704890f5311c7e933646022f9-358x796-light.webp",
+        "sha256": "a2b5f917a4a07c0a4ceea0d29771bb21254c128f7d8cdc5d9377aa63e2163b91",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/6519b8e720116dc0b07554d8e5aae615158a69b704890f5311c7e933646022f9-358x796-dark.webp",
+        "sha256": "dff60d36361fdbb1e098b4d8ac792b3c31e46fdd5fb44febd62ca02285c44962",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  },
+  "/mcp/": {
+    "/assets/relay-mcp/hero-ghost-text-fixed-5b58ba1f/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/c0fc279a790e5799b3b4e36bcd54d1619bbd6f71c77812e14e92c7a5e2523626-700x438-light.webp",
+        "sha256": "d784121495fe92201aacec72185092c9c3aea3e398cef99fbb6f903f9374522f",
+        "size": [
+          700,
+          438
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/c0fc279a790e5799b3b4e36bcd54d1619bbd6f71c77812e14e92c7a5e2523626-700x438-dark.webp",
+        "sha256": "dd0c509e01fe0b3fc26f7bb9e16553943b0d8b4af1fcd14ad2cdd71dc87e0de2",
+        "size": [
+          700,
+          438
+        ]
+      }
+    },
+    "/assets/relay-mcp/list-notes-sidebar-only-7f0cf057/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/7a2fd1d24365af74d46abfb9955180a74a987eb40b63814ecda4e9e24b07db80-700x776-light.webp",
+        "sha256": "b0e7d28c86cf5eeecd061ba5b694ec1435a53b9a9744beb2fbecd1608c367198",
+        "size": [
+          700,
+          776
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/7a2fd1d24365af74d46abfb9955180a74a987eb40b63814ecda4e9e24b07db80-700x776-dark.webp",
+        "sha256": "0323464e838bb6a135a0015ef7b620cf633f72a2e109071425e9bc7048100add",
+        "size": [
+          700,
+          776
+        ]
+      },
+      "390-light": {
+        "url": "/assets/clip-posters/7a2fd1d24365af74d46abfb9955180a74a987eb40b63814ecda4e9e24b07db80-358x944-light.webp",
+        "sha256": "d35d00938970fd05b1a714d492519e34626512fc9e95eb67cc07a37549514b21",
+        "size": [
+          358,
+          944
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/7a2fd1d24365af74d46abfb9955180a74a987eb40b63814ecda4e9e24b07db80-358x944-dark.webp",
+        "sha256": "cbc7b6a2728611521e383066243e37a75f6213a4e01efe01f0bb2d0709581f35",
+        "size": [
+          358,
+          944
+        ]
+      }
+    }
+  },
+  "/0.8.12/introduction/": {
+    "/assets/same-line-editing/framed-desktop-9ee0c130/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/6b6bd2391a7a38fa4395be80cd6eb5e4b45aa09e4b4b8f2fae4d093ddfca2e86-700x369-light.webp",
+        "sha256": "02a6f44e725f02a5133c1e4a08975322e704628f0484bf89285a4f004701c129",
+        "size": [
+          700,
+          369
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/6b6bd2391a7a38fa4395be80cd6eb5e4b45aa09e4b4b8f2fae4d093ddfca2e86-700x369-dark.webp",
+        "sha256": "2b713dc11f1fe6b8b9b1a325668ffe69b171cfc5e9be8eedd1ead3a14cb324ef",
+        "size": [
+          700,
+          369
+        ]
+      }
+    },
+    "/assets/same-line-editing/framed-phone-a2f551de/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/1d6bb5c0095b3ae27b613c8dd8a0777ea9e360cc82d215cfffef1a7ded6b0546-358x796-light.webp",
+        "sha256": "b5a59bc99fbfd8b4ce1004fd97a22e019e9dfe7a7615dcfe85b08924cfc1043b",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/1d6bb5c0095b3ae27b613c8dd8a0777ea9e360cc82d215cfffef1a7ded6b0546-358x796-dark.webp",
+        "sha256": "66c8943231840d84f57e7243862c1df7b69fc0a4f13427f3e73185e576d06cce",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  },
+  "/comments/0.5.2/": {
+    "/assets/relay-comments/hero-desktop-e810e6d2/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/cd32ce835a846288e4adbdcc4e50f1f3871d298705b5eb6429b55d09a69a0335-720x450-light.webp",
+        "sha256": "edb0a1f74a113e123b64469c0c5f957176d7e8f7a6b43e2139de8733acbf8d27",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/cd32ce835a846288e4adbdcc4e50f1f3871d298705b5eb6429b55d09a69a0335-720x450-dark.webp",
+        "sha256": "6543c9b25ca27b11edb1f62db317356806885b426a2a982eb885ccc838f2d591",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/relay-comments/hero-phone-a0ad4d8b/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/fb97fd525b872cd1182804fc66b4980d36a24132b7f0a68e441ef447afe356b0-358x796-light.webp",
+        "sha256": "679eb458091383f0cdfbd5d1dd619a85ac15b53c5c9651f6606d374023d2c57d",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/fb97fd525b872cd1182804fc66b4980d36a24132b7f0a68e441ef447afe356b0-358x796-dark.webp",
+        "sha256": "efd13aeb2430bfaf2277fdd73cbfeaa4de1aaba8898142a45c4c68a223e557bd",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  },
+  "/comments/comment-on-a-canvas/": {
+    "/assets/relay-comments/canvas-card-comment-desktop-40bc6b80/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/70aef28e04f2ab287d519616e175cd67844a9a34a71041ec90963e41aac4fa24-720x450-light.webp",
+        "sha256": "0ade6f0d0b1bd8757b86684838dbbbfa94385b227efcb0e56ec264d53f0b02bc",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/70aef28e04f2ab287d519616e175cd67844a9a34a71041ec90963e41aac4fa24-720x450-dark.webp",
+        "sha256": "975acb3b5fb37148326e3126ea98cdf4cfe256553ce451e1f0499504e0d42d64",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/relay-comments/canvas-pin-loop-e2c91764/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/d4f40e03c4904c5df25caec92c7fd66a628b3f36e2ba1b4ba62b3d321b556e1e-720x492-light.webp",
+        "sha256": "8798af5bd9783ee463959b58d4cd462b66262479d456d111e93d013a532fb154",
+        "size": [
+          720,
+          492
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/d4f40e03c4904c5df25caec92c7fd66a628b3f36e2ba1b4ba62b3d321b556e1e-720x492-dark.webp",
+        "sha256": "c239ec97ec81706c01975bc7c05bbcb863b226de9f47c34aa40524f1ee947bfa",
+        "size": [
+          720,
+          492
+        ]
+      },
+      "390-light": {
+        "url": "/assets/clip-posters/d4f40e03c4904c5df25caec92c7fd66a628b3f36e2ba1b4ba62b3d321b556e1e-358x520-light.webp",
+        "sha256": "19ea2acb1f1038a730bce4eff3e9417b0772ec045c1d13c3070632eaf707851d",
+        "size": [
+          358,
+          520
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/d4f40e03c4904c5df25caec92c7fd66a628b3f36e2ba1b4ba62b3d321b556e1e-358x520-dark.webp",
+        "sha256": "93d468a67f7e7ec64e3c17174a135b1abe33b01930d6ff766a07acd98bc8d21f",
+        "size": [
+          358,
+          520
+        ]
+      }
+    },
+    "/assets/relay-comments/canvas-card-comment-phone-bec2e7ca/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/76973dc3a2e4031521c0c39d1edc93820badb2d6c3b486207d276027505c6056-358x796-light.webp",
+        "sha256": "eaf0e9bfb26a2acad7140594f38a0f3eee5cbf3d7537d25b61fdf93811818b74",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/76973dc3a2e4031521c0c39d1edc93820badb2d6c3b486207d276027505c6056-358x796-dark.webp",
+        "sha256": "77a3101e340c28eb4bd3f68f0533ec79a66daf9f412a8eb7b51adbe2d265e9b1",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  },
+  "/comments/comment-on-a-note/": {
+    "/assets/relay-comments/hero-desktop-518cefce/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/45060352d2771e8963286e8d5cf5af6eb2d2f64e7693243b3b7df01bc0121ac5-720x450-light.webp",
+        "sha256": "a3be01e29e2bfb3e570f365d0899fc738d4044e2f908c8136deac296092d4e66",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/45060352d2771e8963286e8d5cf5af6eb2d2f64e7693243b3b7df01bc0121ac5-720x450-dark.webp",
+        "sha256": "636c19845ac794299c01b72aedaba92513378a09ad4d7d4406d5cac23a139152",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/relay-comments/callout-comment-desktop-6e3a4480/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/d053096bcedc37cfc140fb2d0244069c2da989900df33b8c1f497e31d5b14aa2-720x340-light.webp",
+        "sha256": "a82e871dd31f39a8f30837c5ca8648debc48714110df9d501163d32bba495028",
+        "size": [
+          720,
+          340
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/d053096bcedc37cfc140fb2d0244069c2da989900df33b8c1f497e31d5b14aa2-720x340-dark.webp",
+        "sha256": "970a4023407a24b65e7379140613a7f7d1a438054f793f95ec2995f6f7bb85bc",
+        "size": [
+          720,
+          340
+        ]
+      }
+    },
+    "/assets/relay-comments/open-sidebar-desktop-8749d5ac/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/2d3e90362d39f18089a9c8f022a3f51332047e01bb1c735893588bed8c8aec28-720x450-light.webp",
+        "sha256": "7a022633d4f0082362c23b64dc78c3e54171d675a2873985fc790afa7183ef0a",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/2d3e90362d39f18089a9c8f022a3f51332047e01bb1c735893588bed8c8aec28-720x450-dark.webp",
+        "sha256": "7ff618a017667d2984ec5effccf2af93d707ed046e39e8ee4fd36ca58a41279d",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/relay-comments/standalone-sidebar-bb8ebc30/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/a4cac11432f57a3d8c2b0af53fe59e4a9591a897dde08c783bb9f4bead0dd138-720x340-light.webp",
+        "sha256": "17e4c1c934149947f8f86744e915aa81b9ff7440386eb8d43b589151c926db8d",
+        "size": [
+          720,
+          340
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/a4cac11432f57a3d8c2b0af53fe59e4a9591a897dde08c783bb9f4bead0dd138-720x340-dark.webp",
+        "sha256": "23365a1e064b4df6ffe84e684b00f40a360678bf0acfc2764b9d773985db3752",
+        "size": [
+          720,
+          340
+        ]
+      },
+      "390-light": {
+        "url": "/assets/clip-posters/a4cac11432f57a3d8c2b0af53fe59e4a9591a897dde08c783bb9f4bead0dd138-358x360-light.webp",
+        "sha256": "a6ad2ac5868ebbcdf350a8658b94c9d3c5dadc05e51c89943f8210b99e8e2bc0",
+        "size": [
+          358,
+          360
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/a4cac11432f57a3d8c2b0af53fe59e4a9591a897dde08c783bb9f4bead0dd138-358x360-dark.webp",
+        "sha256": "94d33b21d2a1b1cb6f488c2832d0fcb7aaf4410638dd59b433e032ffe6825d6b",
+        "size": [
+          358,
+          360
+        ]
+      }
+    },
+    "/assets/relay-comments/hero-phone-d70c952a/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/2304b13003add2d0153aefe7806cc566aa0da877f6e55969bd856ecfcea12b5d-358x796-light.webp",
+        "sha256": "9597c1bc943f6c8432f31e8d72aef62af2499190c3123bf93c4154d382196ac5",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/2304b13003add2d0153aefe7806cc566aa0da877f6e55969bd856ecfcea12b5d-358x796-dark.webp",
+        "sha256": "40902ffe5f7e7fd5cc1e9abe19e645c981aa0e83d591ba8c41ae1e03db6d98ac",
+        "size": [
+          358,
+          796
+        ]
+      }
+    },
+    "/assets/relay-comments/callout-comment-phone-5bc0a5a2/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/5c2487021204dc724fe4b2c4cf5c7986e4473834a01ffba568015ed94dc733b2-358x796-light.webp",
+        "sha256": "6d3d2ed2dc7be165755db258f0f9cf52e12b6b7c26922e2cb1fc80860468c3aa",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/5c2487021204dc724fe4b2c4cf5c7986e4473834a01ffba568015ed94dc733b2-358x796-dark.webp",
+        "sha256": "2f047a4cf722af028afad6888d124af2e9d530c32e2e93b29498e860bbe8fe68",
+        "size": [
+          358,
+          796
+        ]
+      }
+    },
+    "/assets/relay-comments/open-sidebar-phone-30f93a35/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/8f711a8b7a6b2ce20847e5f101dd9f37c826613bf1e80bfdac5c9ed0137464cc-358x796-light.webp",
+        "sha256": "769993e6e74a199afe921a412dfa31617dbb91f1af31814543b7fff7bf028ddf",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/8f711a8b7a6b2ce20847e5f101dd9f37c826613bf1e80bfdac5c9ed0137464cc-358x796-dark.webp",
+        "sha256": "6be6b516df6381e15f5ae98c392dade41cb08867eda1e8010bc0da5a4b41aba3",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  },
+  "/comments/set-your-comment-identity/": {
+    "/assets/relay-comments/comment-identity-desktop-86299070/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/62e78d54659ef20c0112e8582cec1d98ddb13a844a7db985533aa707b383d627-720x417-light.webp",
+        "sha256": "3b024f368f180f53f2a43cecec614eb9b74df8e9442024e98cce8333d0c7e48b",
+        "size": [
+          720,
+          417
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/62e78d54659ef20c0112e8582cec1d98ddb13a844a7db985533aa707b383d627-720x417-dark.webp",
+        "sha256": "547268e630bde275bc6405f005971061197d9c70c0ea5dadfd38c87167a36cd6",
+        "size": [
+          720,
+          417
+        ]
+      }
+    },
+    "/assets/relay-comments/comment-identity-phone-2f898353/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/07016fa0b04ab018819afe54b22641ceee4c633de9b28f7f942e7c7ca4837d7b-358x347-light.webp",
+        "sha256": "fbae655a4fcd2f5df1c1ca54df29970db62af929b78f30014117746259370a9d",
+        "size": [
+          358,
+          347
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/07016fa0b04ab018819afe54b22641ceee4c633de9b28f7f942e7c7ca4837d7b-358x347-dark.webp",
+        "sha256": "e98289edcee6e3a6e49612c6446053bb272f798d27faeda045824bb2e8b93c8d",
+        "size": [
+          358,
+          347
+        ]
+      }
+    }
+  },
+  "/comments/suggest-edits/": {
+    "/assets/relay-comments/create-suggestion-desktop-b68904c6/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/23c1a32cdf77304ed3f80205d4f211fee816c708149dd56797d3f2979ccb6f63-720x450-light.webp",
+        "sha256": "329f9fc7ab445e0f7ac49580706aea736668a27460fd4f83b711ba0e11f16105",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/23c1a32cdf77304ed3f80205d4f211fee816c708149dd56797d3f2979ccb6f63-720x450-dark.webp",
+        "sha256": "6dfe911a452a87e181d11efeccf7e89ce53655b3acb1b9efe10534091ca14787",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/relay-comments/suggested-edits-desktop-48394311/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/5862e0c38293a7361ea22c8d19557840629e15bd97a470414cf3ea0ca420d275-720x450-light.webp",
+        "sha256": "0aae873aa86836c15aca505104fe0a25f058d563ce5f858609db08e1c8dbadfc",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/5862e0c38293a7361ea22c8d19557840629e15bd97a470414cf3ea0ca420d275-720x450-dark.webp",
+        "sha256": "91b36c8d1f7eb6687787ce5ccc77378f8a56c21378d86d04d8e5f0c9b764e755",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/relay-comments/create-suggestion-phone-5b09d0ea/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/c988698609f8815ce78e3927aebcd4c87b87ccafea62cb2ddc1221cbfcdfc374-358x796-light.webp",
+        "sha256": "26da296be5311b4b980b332115265eeba0e9331b786e9926b539ec77f0546e5c",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/c988698609f8815ce78e3927aebcd4c87b87ccafea62cb2ddc1221cbfcdfc374-358x796-dark.webp",
+        "sha256": "c6744f9c7407c47df4a7715d4cb550da79a9680b2ad2f9c3f8d52439c433058f",
+        "size": [
+          358,
+          796
+        ]
+      }
+    },
+    "/assets/relay-comments/suggested-edits-phone-cc75f53f/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/46e11a27b514a6d1a439f59fb447e9484e63c5275b6cbd772a2b3c1a5182b015-358x796-light.webp",
+        "sha256": "53a78cab48f277f7236d47719fa5bbdf4e86923702734178f999bebce1a1d71e",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/46e11a27b514a6d1a439f59fb447e9484e63c5275b6cbd772a2b3c1a5182b015-358x796-dark.webp",
+        "sha256": "ae667b85c7e62f53cdee2403f194b2da2acb2e3afdd898102db0ed959ee86052",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  },
+  "/comments/use-with-collaborators/": {
+    "/assets/relay-comments/reply-to-thread-desktop-983aab76/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/d5de17789480e3eb6434721bd3e1c96a5b9134ce517596a0b212b4cc85730396-720x450-light.webp",
+        "sha256": "e86f01f2841bdda1ef28e4b6b588e3b1dac15e4e091135433f2c4c5483e22fdf",
+        "size": [
+          720,
+          450
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/d5de17789480e3eb6434721bd3e1c96a5b9134ce517596a0b212b4cc85730396-720x450-dark.webp",
+        "sha256": "359568ea3e7f983194f5baa414ceefa781b2f04fbff5c2edc3d6d67eb9399592",
+        "size": [
+          720,
+          450
+        ]
+      }
+    },
+    "/assets/relay-comments/reply-to-thread-phone-976e9814/index.html": {
+      "390-light": {
+        "url": "/assets/clip-posters/7d73aef5b9d6f442726ae80816960a25017b8608f069c93f4f1cca3c5ab60717-358x796-light.webp",
+        "sha256": "8ce591d62248efb85cd07c626e10fc5fa94fdb14f5ac0391e773885726f60d31",
+        "size": [
+          358,
+          796
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/7d73aef5b9d6f442726ae80816960a25017b8608f069c93f4f1cca3c5ab60717-358x796-dark.webp",
+        "sha256": "154cb6a953b22f6f4d9acf0f47988a5b7669c53f66214e872cbaa09b0d80d536",
+        "size": [
+          358,
+          796
+        ]
+      }
+    }
+  }
+}

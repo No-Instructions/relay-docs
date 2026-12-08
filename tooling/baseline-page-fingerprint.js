@@ -103,8 +103,8 @@ function collectAssets(build, route, html, selector, attributes) {
     }
   }
 
-  for (const frame of $('iframe[src], iframe[data-clip-desktop][data-clip-phone]')) {
-    for (const attribute of ['src', 'data-clip-desktop', 'data-clip-phone']) {
+  for (const frame of $('iframe[src], iframe[data-clip-src], iframe[data-clip-desktop][data-clip-phone]')) {
+    for (const attribute of ['src', 'data-clip-src', 'data-clip-desktop', 'data-clip-phone']) {
       const reference = $(frame).attr(attribute);
       const path = reference && localFile(reference, route);
       if (path?.startsWith('assets/') && path.endsWith('/index.html')) {

@@ -2,6 +2,16 @@
 <iframe data-clip-desktop="{{ desktop }}" data-clip-phone="{{ phone }}" style="--clip-desktop-ratio: {{ desktopRatio }}; --clip-phone-ratio: {{ phoneRatio }}" title="{{ title }}"{% if linked %} tabindex="-1"{% endif %}></iframe>
 {% endmacro %}
 
+{% macro responsiveClipFigure(id, desktop, phone, title) %}
+{% if desktop or phone %}
+<div class="responsive-clip-placement">
+  <figure id="{{ id }}">
+    {{ responsiveClip(desktop.source or "", phone.source or "", desktop.ratio or "1 / 1", phone.ratio or "1 / 1", title) }}
+  </figure>
+</div>
+{% endif %}
+{% endmacro %}
+
 {% macro commentsHero(linked = false, desktop = "/assets/relay-comments/hero-desktop-518cefce/index.html", phone = "/assets/relay-comments/hero-phone-d70c952a/index.html") %}
 {{ responsiveClip(desktop, phone, "752 / 470", "360 / 800", "Adding a comment, replying, and resolving the thread in Obsidian", linked) }}
 {% endmacro %}

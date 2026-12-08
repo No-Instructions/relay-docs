@@ -36,7 +36,7 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.addTransform('clip-surfaces', function (html) {
     if (!this.page.outputPath || !this.page.outputPath.endsWith('.html')) return html;
-    return require('./clip-surfaces').wrapClips(html);
+    return require('./clip-surfaces').wrapClips(html, this.page.url);
   });
   eleventyConfig.addGlobalData('stylesVersion', () =>
     createHash('sha256').update(readFileSync('styles.css')).digest('hex').slice(0, 12)

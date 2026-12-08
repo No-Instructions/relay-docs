@@ -3,11 +3,19 @@ title: Connect Claude
 description: Add Relay to Claude on your phone or computer and choose which notes Claude can read or edit.
 layout: doc.njk
 hideInlineToc: true
+connectClaudeClips:
+  phoneDirectory: {}
+  computerDirectory: {}
+  iphoneCustom: {}
+  macDirectory: {}
+  computerCustom: {}
 ---
 
 Connect Relay to Claude so Claude can read and edit notes in the Relay Servers and Shared Folders you choose.
 
-<!-- Clip slot. Use relay-mcp-claude-mobile-web-add-from-directory below 550px of clip container width and relay-mcp-claude-add-from-directory at 550px and wider. Use the existing responsive clip pattern. -->
+{% from "responsive-clip.njk" import responsiveClipFigure %}
+<!-- Top slot. Phone browser directory below 600px of slot width; computer directory at 600px and wider. -->
+{{ responsiveClipFigure("claude-directory-quick-start-demo", connectClaudeClips.computerDirectory.desktop, connectClaudeClips.phoneDirectory.phone, "Add Relay from Claude’s directory") }}
 
 ## Quick start
 
@@ -20,7 +28,28 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 <!-- Directory still slots. Use claude-mobile-web-search and claude-mobile-web-listing on narrow screens, and claude-directory-results and claude-directory-listing on wide screens. -->
 
+## Use Claude’s directory in your browser
+
+Follow the [quick start](#quick-start) in your phone’s browser or on your computer.
+
+{% if connectClaudeClips.phoneDirectory.desktop or connectClaudeClips.phoneDirectory.phone %}
+
+### On your phone
+
+{{ responsiveClipFigure("claude-phone-browser-demo", connectClaudeClips.phoneDirectory.desktop, connectClaudeClips.phoneDirectory.phone, "Add Relay in a phone browser") }}
+
+{% endif %}
+{% if connectClaudeClips.computerDirectory.desktop or connectClaudeClips.computerDirectory.phone %}
+
+### On your computer
+
+{{ responsiveClipFigure("claude-computer-directory-demo", connectClaudeClips.computerDirectory.desktop, connectClaudeClips.computerDirectory.phone, "Add Relay in a computer browser") }}
+
+{% endif %}
+
 ## Add Relay in the Claude iPhone app
+
+{{ responsiveClipFigure("claude-iphone-app-demo", connectClaudeClips.iphoneCustom.desktop, connectClaudeClips.iphoneCustom.phone, "Add Relay as a custom connector in the Claude iPhone app") }}
 
 If you connect in your browser, **Relay.md** appears with four tools under **Settings** → **Connectors** in the iPhone app when you use the same Claude account. The browser takes fewer steps and skips the connector name and server URL. To start in the app, add Relay as a custom connector.
 
@@ -37,6 +66,8 @@ If you connect in your browser, **Relay.md** appears with four tools under **Set
 
 ## In the Claude desktop app
 
+{{ responsiveClipFigure("claude-mac-app-demo", connectClaudeClips.macDirectory.desktop, connectClaudeClips.macDirectory.phone, "Add Relay from the directory in Claude for Mac") }}
+
 If you added Relay in a browser, sign in to the Claude desktop app with the same Claude account. To add Relay from Claude for Mac, use the directory in the app.
 
 1. In the sidebar, open **Plugins**. Search for Relay and select the connector named **Relay.md**. Its listing shows **By Relay · Move context**.
@@ -47,6 +78,8 @@ If you added Relay in a browser, sign in to the Claude desktop app with the same
 If you add Relay as a custom connector from the desktop app, select **Continue connecting** when your browser asks **Finish connecting a connector?** Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). When your browser shows **Connected**, select **Open Claude** to return to the app and find **Relay.md**.
 
 ## Add Relay as a custom connector on your computer
+
+{{ responsiveClipFigure("claude-computer-custom-demo", connectClaudeClips.computerCustom.desktop, connectClaudeClips.computerCustom.phone, "Add Relay as a custom connector in Claude on a computer") }}
 
 If you can’t find Relay in the directory, or your workspace allows custom connectors but blocks the listing, add Relay by URL.
 

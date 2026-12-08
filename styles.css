@@ -1612,7 +1612,7 @@ html:not([data-relay-signed-in-hint="1"]) [data-console-label="console"] { displ
 .home-demo-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .home-demo-link:focus-visible::after { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 7px; }
 
-.clip-surface { display: block; }
+.clip-surface { display: block; position: relative; }
 html:not([data-theme="dark"]) .clip-surface > :is(iframe, video) {
   outline: 1px solid rgb(9 9 11 / 12%);
   outline-offset: -1px;
@@ -1621,10 +1621,40 @@ html:not([data-theme="dark"]) .clip-surface > :is(iframe, video) {
 .doc-content .clip-surface > :is(iframe, video) { display: block; margin: 0; }
 
 .clip-surface > iframe[data-clip-desktop] {
-  aspect-ratio: var(--clip-desktop-ratio);
+  --clip-slot-ratio: var(--clip-desktop-ratio);
+  aspect-ratio: var(--clip-slot-ratio);
+  /* The poster and iframe must use the same whole-pixel raster height. */
+  height: round(nearest, calc(100cqw / (var(--clip-slot-ratio))), 1px);
 }
-.clip-surface > iframe[data-clip-layout="phone"] {
-  aspect-ratio: var(--clip-phone-ratio);
+.clip-surface:has(> iframe[data-clip-desktop]),
+.responsive-clip-placement { container-type: inline-size; }
+.responsive-clip-placement iframe { width: 100%; border: 0; border-radius: 7px; }
+
+.clip-surface[data-clip-poster]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--color-bg) var(--poster-desktop-light) center / 100% 100% no-repeat;
+}
+[data-theme="dark"] .clip-surface[data-clip-poster]::after { background-image: var(--poster-desktop-dark); }
+.clip-surface:not([data-clip-painted]) > iframe[data-clip-poster-frame] { pointer-events: none; }
+.clip-surface[data-clip-painted]::after { visibility: hidden; }
+
+@container (width < 600px) {
+  .clip-surface > iframe[data-clip-desktop] { --clip-slot-ratio: var(--clip-phone-ratio); }
+  .responsive-clip-placement > figure:has(iframe[data-clip-phone=""]) { display: none; }
+  .clip-surface[data-clip-poster][data-clip-responsive]::after { background-image: var(--poster-phone-light); }
+  [data-theme="dark"] .clip-surface[data-clip-poster][data-clip-responsive]::after { background-image: var(--poster-phone-dark); }
+}
+@container (width >= 600px) {
+  .responsive-clip-placement > figure:has(iframe[data-clip-desktop=""]) { display: none; }
+}
+@media (max-width: 599px) {
+  .clip-surface[data-clip-poster]:not([data-clip-responsive])::after { background-image: var(--poster-phone-light, var(--poster-desktop-light)); }
+  [data-theme="dark"] .clip-surface[data-clip-poster]:not([data-clip-responsive])::after {
+    background-image: var(--poster-phone-dark, var(--poster-desktop-dark));
+  }
 }
 
 /* Click-to-enlarge for docs screenshots (src/assets/js/screenshot-zoom.js). */

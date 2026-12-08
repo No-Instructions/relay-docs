@@ -134,13 +134,14 @@ test('the CLI guards the complete pipeline, preserves order and returns the chil
   const expected = [
     'node_modules/@11ty/eleventy/cmd.cjs',
     'tooling/check-approved-clips.js',
+    'tooling/check-clip-posters.js',
     'generate-llms-full.js',
     'generate-og-images.js',
     'validate-site.js',
     'tooling/baseline-page-digests.js --prebuild',
     'tooling/baseline-page-digests.js --postbuild',
   ];
-  for (const step of [...expected.slice(0, 5), 'tooling/baseline-page-digests.js']) {
+  for (const step of [...expected.slice(0, 6), 'tooling/baseline-page-digests.js']) {
     const script = path.join(root, step);
     fs.mkdirSync(path.dirname(script), { recursive: true });
     fs.writeFileSync(script, `
@@ -171,7 +172,7 @@ test('the CLI guards the complete pipeline, preserves order and returns the chil
   assert.equal(defaultBuild.status, 0, defaultBuild.stderr);
   assert.equal(content(output), 'default build');
   assert.deepEqual(fs.readFileSync(path.join(root, 'pipeline.log'), 'utf8').trim().split('\n'),
-    [...expected, ...expected.slice(0, 4), ...expected.slice(0, 4), ...expected.slice(5)]);
+    [...expected, ...expected.slice(0, 5), ...expected.slice(0, 5), ...expected.slice(6)]);
 });
 
 test('storage failure staging new state leaves the current output and prior rollback untouched', t => {
