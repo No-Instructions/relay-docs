@@ -160,7 +160,7 @@ To use the same notes in ChatGPT, see [Connect ChatGPT](/mcp/connect-chatgpt/).
 
 ## Claude plans and workspace accounts
 
-You can add Relay from the directory on any Claude plan, including Free.
+On a computer, you can add Relay from the directory on any Claude plan, including Free. In the Claude mobile app, you add it as a custom connector instead (see [From your phone](#on-your-phone)), and on Claude Free you can have only one custom connector.
 
 <span id="workspace-accounts"></span>
 
