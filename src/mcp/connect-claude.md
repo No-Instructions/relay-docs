@@ -45,10 +45,12 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 ## From your computer
 
-1. Open the [Relay.md listing in Claude](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) in your browser. To find it under **Plugins**, search for `relay.md` and select **Relay.md** by **Relay**. The listing shows **Move context**, and its description starts with “Move context into and out of Claude.”
+1. In Claude, open **Plugins**, search for `relay.md`, and select **Relay.md** by **Relay**. In a browser, you can also open the [Relay.md listing](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) directly.
 2. Select **Add**.
 3. If prompted, sign in to Relay. Select **Allow access**.
-4. Back in Claude, select **Try in chat** and send the suggested prompt to ask what Relay can do.
+4. Back in Claude, select **Try in chat**. <!-- [UNVERIFIED: Confirm that the desktop app shows Try in chat on the Relay.md listing after setup.] -->
+
+When you start in the Claude desktop app, finish in your browser by selecting **Connect and open desktop app**, then **Open Claude** when prompted.
 
 <!-- Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. -->
 
