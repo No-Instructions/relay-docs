@@ -397,9 +397,222 @@
      }
     }
    }
+  },
+  {
+   "name": "claude-ios-add-custom-connector-filled",
+   "theme": "light",
+   "file": "claude-ios-add-custom-connector-filled-light.png",
+   "sha256": "0422544cc4ae4d425e00e35ecbfad91b8ed9552346a7bf12f88052af37bee656",
+   "layer": "claude-ios/2026-12-07",
+   "screen": "claude-ios-add-custom-connector-filled",
+   "state": "Claude for iPhone, Add custom connector, Name Relay and MCP server URL https://mcp.relay.md/mcp filled in, Continue enabled",
+   "transientState": null,
+   "width": 402,
+   "height": 570,
+   "pixelRatio": 2,
+   "targets": {
+    "name": {
+     "x": 17,
+     "y": 193.59,
+     "width": 368,
+     "height": 40,
+     "fraction": {
+      "x": 0.04229,
+      "y": 0.33964,
+      "width": 0.91542,
+      "height": 0.07018
+     }
+    },
+    "url": {
+     "x": 17,
+     "y": 275.17,
+     "width": 368,
+     "height": 40,
+     "fraction": {
+      "x": 0.04229,
+      "y": 0.48276,
+      "width": 0.91542,
+      "height": 0.07018
+     }
+    },
+    "continue": {
+     "x": 17,
+     "y": 496.03,
+     "width": 368,
+     "height": 40,
+     "fraction": {
+      "x": 0.04229,
+      "y": 0.87023,
+      "width": 0.91542,
+      "height": 0.07018
+     }
+    }
+   }
+  },
+  {
+   "name": "claude-ios-add-custom-connector-filled",
+   "theme": "dark",
+   "file": "claude-ios-add-custom-connector-filled-dark.png",
+   "sha256": "9d41d70a968a9baa6efccb2de181ccb4e038ea0646ba6e39134657a9e754f591",
+   "layer": "claude-ios/2026-12-07",
+   "screen": "claude-ios-add-custom-connector-filled",
+   "state": "Claude for iPhone, Add custom connector, Name Relay and MCP server URL https://mcp.relay.md/mcp filled in, Continue enabled",
+   "transientState": null,
+   "width": 402,
+   "height": 570,
+   "pixelRatio": 2,
+   "targets": {
+    "name": {
+     "x": 17,
+     "y": 193.59,
+     "width": 368,
+     "height": 40,
+     "fraction": {
+      "x": 0.04229,
+      "y": 0.33964,
+      "width": 0.91542,
+      "height": 0.07018
+     }
+    },
+    "url": {
+     "x": 17,
+     "y": 275.17,
+     "width": 368,
+     "height": 40,
+     "fraction": {
+      "x": 0.04229,
+      "y": 0.48276,
+      "width": 0.91542,
+      "height": 0.07018
+     }
+    },
+    "continue": {
+     "x": 17,
+     "y": 496.03,
+     "width": 368,
+     "height": 40,
+     "fraction": {
+      "x": 0.04229,
+      "y": 0.87023,
+      "width": 0.91542,
+      "height": 0.07018
+     }
+    }
+   }
+  },
+  {
+   "name": "claude-ios-sign-in-settings-add",
+   "theme": "light",
+   "file": "claude-ios-sign-in-settings-add-light.png",
+   "sha256": "36951e603cbe0e88ed42c35160c17189c3e0dd2e228e66e4c708775e2800742d",
+   "layer": "claude-ios/2026-12-07",
+   "screen": "claude-ios-sign-in-settings-add",
+   "state": "Claude for iPhone, Add custom connector settings, Use Claude's published identity marked Detected, scrolled to Add and Back",
+   "transientState": null,
+   "width": 402,
+   "height": 874,
+   "pixelRatio": 2,
+   "targets": {
+    "add": {
+     "x": 17,
+     "y": 736.34,
+     "width": 368,
+     "height": 40,
+     "fraction": {
+      "x": 0.04229,
+      "y": 0.8425,
+      "width": 0.91542,
+      "height": 0.04577
+     }
+    }
+   }
+  },
+  {
+   "name": "claude-ios-sign-in-settings-add",
+   "theme": "dark",
+   "file": "claude-ios-sign-in-settings-add-dark.png",
+   "sha256": "db9f8197267858a77f13ec30dc9af594d6a042eea63fb6816da03a9e7b4550b8",
+   "layer": "claude-ios/2026-12-07",
+   "screen": "claude-ios-sign-in-settings-add",
+   "state": "Claude for iPhone, Add custom connector settings, Use Claude's published identity marked Detected, scrolled to Add and Back",
+   "transientState": null,
+   "width": 402,
+   "height": 874,
+   "pixelRatio": 2,
+   "targets": {
+    "add": {
+     "x": 17,
+     "y": 736.34,
+     "width": 368,
+     "height": 40,
+     "fraction": {
+      "x": 0.04229,
+      "y": 0.8425,
+      "width": 0.91542,
+      "height": 0.04577
+     }
+    }
+   }
+  },
+  {
+   "name": "claude-ios-connectors-relay",
+   "theme": "light",
+   "file": "claude-ios-connectors-relay-light.png",
+   "sha256": "0494eba12c960d9df2c692a9c61a08d417567f53c69f47b327c0b6b7c9d44afa",
+   "layer": "claude-ios/2026-12-07",
+   "screen": "claude-ios-connectors-relay",
+   "state": "Claude for iPhone, Connectors with Relay listed and its 4 tools",
+   "transientState": null,
+   "width": 402,
+   "height": 610,
+   "pixelRatio": 2,
+   "targets": {
+    "relay-row": {
+     "x": 16,
+     "y": 528.69,
+     "width": 370,
+     "height": 54,
+     "fraction": {
+      "x": 0.0398,
+      "y": 0.8667,
+      "width": 0.9204,
+      "height": 0.08852
+     }
+    }
+   }
+  },
+  {
+   "name": "claude-ios-connectors-relay",
+   "theme": "dark",
+   "file": "claude-ios-connectors-relay-dark.png",
+   "sha256": "7262255e0ebeb19f6a884b72739ecf435ca16b74af1aca62f448f9326774420d",
+   "layer": "claude-ios/2026-12-07",
+   "screen": "claude-ios-connectors-relay",
+   "state": "Claude for iPhone, Connectors with Relay listed and its 4 tools",
+   "transientState": null,
+   "width": 402,
+   "height": 610,
+   "pixelRatio": 2,
+   "targets": {
+    "relay-row": {
+     "x": 16,
+     "y": 528.69,
+     "width": 370,
+     "height": 54,
+     "fraction": {
+      "x": 0.0398,
+      "y": 0.8667,
+      "width": 0.9204,
+      "height": 0.08852
+     }
+    }
+   }
   }
  ],
  "additionalKitCommits": {
-  "claude-code-mcp-servers-relay": "25dae2358ae3273eb8766ac9abdf3073a530f31f"
+  "claude-code-mcp-servers-relay": "25dae2358ae3273eb8766ac9abdf3073a530f31f",
+  "claude-ios-add-custom-connector-filled": "c23b6b01a1c11402c0d4a946ecf3fe080806ab0e",
+  "claude-ios-sign-in-settings-add": "c23b6b01a1c11402c0d4a946ecf3fe080806ab0e",
+  "claude-ios-connectors-relay": "c23b6b01a1c11402c0d4a946ecf3fe080806ab0e"
  }
 }

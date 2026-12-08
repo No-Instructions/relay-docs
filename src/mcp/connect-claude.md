@@ -38,15 +38,18 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 2. Tap **+**, then **Add custom connector**.
 3. Type **Relay** in **Name**, and paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **MCP server URL**. Tap **Continue**, then **Add**.
 
-   <!-- Filled iPhone connector form still. Place the numbered copy badge on MCP server URL here. -->
+   {% set still = { name: 'claude-ios-add-custom-connector-filled', alt: 'The Add custom connector form with Relay in Name and the MCP server URL filled in. Continue is below the fields.', width: 360, overlays: [{ target: 'url', badge: 3, copy: 'https://mcp.relay.md/mcp', label: 'Copy the MCP server URL from the form' }, { target: 'continue', ring: true }] } %}{% include 'ui-still.njk' %}
+
+   {% set still = { name: 'claude-ios-sign-in-settings-add', alt: 'The custom connector settings with the Add button at the bottom.', width: 360, overlays: [{ target: 'add', ring: true }] } %}{% include 'ui-still.njk' %}
 
 4. When your iPhone asks to let Claude sign in, tap **Continue**. Sign in to Relay, [choose what Claude can access](#allow-claude-to-access-relay), and tap **Allow access**. **Relay** then appears under **Connectors**.
+
+   {% set still = { name: 'claude-ios-connectors-relay', alt: 'Relay listed under Connectors in the Claude app.', width: 360, overlays: [{ target: 'relay-row', ring: true }] } %}{% include 'ui-still.njk' %}
 
 On Claude Free you can add one custom connector. If you already use it, [add Relay as a plugin from the browser](#on-your-computer) instead.
 
 <!-- [UNVERIFIED: Confirm the in-app connector menus on Android.] -->
-
-<!-- iPhone custom connector still slots. Use claude-iphone-connector-settings, claude-iphone-connector-menu, claude-iphone-connector-form, claude-iphone-connector-add, claude-iphone-connector-prompt, and claude-iphone-connector-details beside their matching steps. -->
+<!-- [UNVERIFIED: Confirm the light-theme iPhone stills against the app. The setup recording shows dark mode.] -->
 
 <span id="on-your-computer"></span><span id="use-claude-s-directory-in-your-browser"></span>
 
@@ -168,3 +171,4 @@ If your Claude workspace manages plugins centrally, ask an Owner or Primary Owne
 
 {% set currentRelayApp = "claude" %}
 {% include "relay-mcp-next-steps.njk" %}
+{% include "ui-still-copy-script.njk" %}
