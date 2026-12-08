@@ -26,9 +26,11 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 <span id="add-relay-in-claude"></span>
 
+## Connect Relay
+
 <span id="on-your-phone"></span><span id="add-relay-in-the-claude-iphone-app"></span>
 
-## From your phone
+### From your phone
 
 {{ responsiveClipFigure("claude-iphone-app-demo", connectClaudeClips.iphoneCustom.desktop, connectClaudeClips.iphoneCustom.phone, "Add Relay as a custom connector in the Claude iPhone app") }}
 
@@ -45,7 +47,7 @@ On Claude Free you can add one custom connector. If you already use it, [add Rel
 
 <span id="on-your-computer"></span><span id="use-claude-s-directory-in-your-browser"></span>
 
-## From your computer
+### From your computer
 
 1. In Claude, open **Plugins**, search for `relay.md`, and select **Relay.md** by **Relay**. In a browser, you can also open the [Relay.md listing](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) directly.
 2. Select **Add**.
@@ -57,6 +59,24 @@ On Claude Free you can add one custom connector. If you already use it, [add Rel
 When you start in the Claude desktop app, finish in your browser by selecting **Connect and open desktop app**, then **Open Claude** when prompted.
 
 <!-- Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. -->
+
+<span id="in-claude-code"></span>
+
+### From Claude Code
+
+To add Relay in Claude Code, paste this request into Claude Code on a Mac or Linux:
+
+```text
+Add the Relay MCP server and sign me in. Run `claude mcp add -s user --transport http relay https://mcp.relay.md/mcp`. Then run the sign-in in the background and give me the sign-in link it prints: on macOS `script -q /dev/null claude mcp login relay`, on Linux `script -qec "claude mcp login relay" /dev/null`.
+```
+
+Relay opens in your browser. Sign in, choose what Claude Code can access, and select **Allow access**. Then exit with `/exit` and run `claude --continue` in the same folder. For scopes and checks, see [Connect Claude Code](/mcp/connect-claude-code/).
+
+If you already added Relay in Claude, Claude Code signed in with the same Claude account has it too. Run `/mcp` and look for **claude.ai Relay.md** among the **claude.ai** connectors. <!-- [UNVERIFIED: Confirm the group, name, and connection status that /mcp shows for the directory install.] --> <!-- [UNVERIFIED: Confirm how /mcp lists a custom connector added in the phone app.] -->
+
+{% set still = { name: 'claude-code-mcp-servers-relay', alt: 'Claude Code’s /mcp screen, Manage MCP servers, with one server under claude.ai: claude.ai Relay.md, connected, 4 tools.', width: 500, overlays: [{ target: 'relay-md-row', ring: true }] } %}{% include 'ui-still.njk' %}
+
+If Relay is missing, run `/status` to check which account you’re using. A session signed in with an API key doesn’t inherit connectors from your Claude account. For more information, see [Use MCP servers from claude.ai](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai).
 
 ## Allow Claude to access Relay
 
@@ -85,19 +105,6 @@ If your browser shows **Couldn't connect** during setup from Claude for Mac, ret
 
 Check the email at the top right of Relay’s **Connect Claude** screen. If it shows the wrong Relay account, don’t continue. Sign out at [Relay Console](https://console.relay.md/), then go back to the **Relay.md** listing and select **Connect** to start again with the right account.
 
-## In the Claude desktop app
-
-{{ responsiveClipFigure("claude-mac-app-demo", connectClaudeClips.macDirectory.desktop, connectClaudeClips.macDirectory.phone, "Add Relay from the directory in Claude for Mac") }}
-
-If you added Relay in a browser, sign in to the Claude desktop app with the same Claude account. To add Relay from Claude for Mac, use the directory in the app.
-
-1. In the sidebar, open **Plugins**. Search for Relay and select the connector named **Relay.md**.
-2. Select **Add** at the top. When Claude says **Finish connecting Relay.md in your browser**, [allow Claude to access Relay](#allow-claude-to-access-relay) in the browser.
-3. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
-4. Back in the app, look for **Added** at the top of the listing and **Connected** next to **Relay.md** under **Connectors**.
-
-If you add Relay as a custom connector from the desktop app, select **Continue connecting** when your browser asks **Finish connecting a connector?** Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). When your browser shows **Connected**, select **Open Claude** to return to the app and find **Relay.md**.
-
 ## Use Relay in your Claude apps
 
 Connect Relay once, then use it in these apps with the same Claude account.
@@ -111,6 +118,19 @@ Connect Relay once, then use it in these apps with the same Claude account.
 - The **Code** tab in Claude for iOS and Claude for Android
 
 To use the same notes in ChatGPT, see [Connect ChatGPT](/mcp/connect-chatgpt/).
+
+## In the Claude desktop app
+
+{{ responsiveClipFigure("claude-mac-app-demo", connectClaudeClips.macDirectory.desktop, connectClaudeClips.macDirectory.phone, "Add Relay from the directory in Claude for Mac") }}
+
+If you added Relay in a browser, sign in to the Claude desktop app with the same Claude account. To add Relay from Claude for Mac, use the directory in the app.
+
+1. In the sidebar, open **Plugins**. Search for Relay and select the connector named **Relay.md**.
+2. Select **Add** at the top. When Claude says **Finish connecting Relay.md in your browser**, [allow Claude to access Relay](#allow-claude-to-access-relay) in the browser.
+3. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
+4. Back in the app, look for **Added** at the top of the listing and **Connected** next to **Relay.md** under **Connectors**.
+
+If you add Relay as a custom connector from the desktop app, select **Continue connecting** when your browser asks **Finish connecting a connector?** Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). When your browser shows **Connected**, select **Open Claude** to return to the app and find **Relay.md**.
 
 ## Add Relay as a custom connector on your computer
 
@@ -143,22 +163,6 @@ You can add Relay from the directory on any Claude plan, including Free.
 <span id="workspace-accounts"></span>
 
 If your Claude workspace manages plugins centrally, ask an Owner or Primary Owner to make Relay available. If it manages connectors centrally, ask your workspace admin to add Relay under **Organization settings** → **Connectors**. Anthropic documents separate controls for [plugins](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page) and [connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities). <!-- [UNVERIFIED: Confirm which organization settings an owner needs for the Relay listing and what a member sees before and after approval.] -->
-
-## In Claude Code
-
-To add Relay in Claude Code, paste this request into Claude Code on a Mac or Linux:
-
-```text
-Add the Relay MCP server and sign me in. Run `claude mcp add -s user --transport http relay https://mcp.relay.md/mcp`. Then run the sign-in in the background and give me the sign-in link it prints: on macOS `script -q /dev/null claude mcp login relay`, on Linux `script -qec "claude mcp login relay" /dev/null`.
-```
-
-Relay opens in your browser. Sign in, choose what Claude Code can access, and select **Allow access**. Then exit with `/exit` and run `claude --continue` in the same folder. For scopes and checks, see [Connect Claude Code](/mcp/connect-claude-code/).
-
-If you already added Relay in Claude, Claude Code signed in with the same Claude account has it too. Run `/mcp` and look for **claude.ai Relay.md** among the **claude.ai** connectors. <!-- [UNVERIFIED: Confirm the group, name, and connection status that /mcp shows for the directory install.] --> <!-- [UNVERIFIED: Confirm how /mcp lists a custom connector added in the phone app.] -->
-
-{% set still = { name: 'claude-code-mcp-servers-relay', alt: 'Claude Code’s /mcp screen, Manage MCP servers, with one server under claude.ai: claude.ai Relay.md, connected, 4 tools.', width: 500, overlays: [{ target: 'relay-md-row', ring: true }] } %}{% include 'ui-still.njk' %}
-
-If Relay is missing, run `/status` to check which account you’re using. A session signed in with an API key doesn’t inherit connectors from your Claude account. For more information, see [Use MCP servers from claude.ai](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai).
 
 {% set currentRelayApp = "claude" %}
 {% include "relay-mcp-next-steps.njk" %}
