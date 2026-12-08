@@ -21,6 +21,8 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 {% from "responsive-clip.njk" import responsiveClipFigure %}
 
+{{ responsiveClipFigure("claude-directory-quick-start-demo", connectClaudeClips.computerDirectory.desktop, connectClaudeClips.computerDirectory.phone, "Add Relay from Claude’s directory on a computer") }}
+
 ## Quick start
 
 <span id="add-relay-in-claude"></span>
@@ -53,8 +55,6 @@ If you’re signed in to Claude in your phone’s browser, open **Plugins**, sea
 <span id="on-your-computer"></span><span id="use-claude-s-directory-in-your-browser"></span>
 
 ### Add Relay from Claude’s directory on your computer
-
-{{ responsiveClipFigure("claude-computer-directory-demo", connectClaudeClips.computerDirectory.desktop, connectClaudeClips.computerDirectory.phone, "Add Relay from Claude’s directory on a computer") }}
 
 1. Open the [Relay.md listing in Claude](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) in your browser. To find it under **Plugins**, search for `relay.md` and select **Relay.md** by **Relay**. The listing shows **Move context**, and its description starts with “Move context into and out of Claude.”
 2. Select **Add**.
