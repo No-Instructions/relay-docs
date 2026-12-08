@@ -50,3 +50,6 @@ If Relay says “You need a Shared Folder you can edit,” [share a folder](/gui
 ## Check the connection
 
 Start a chat and select Relay.md with `@`. [Ask ChatGPT to read a note you recognize](/mcp/#read-your-first-note), then compare its answer with the note in your Shared Folder.
+
+{% set currentRelayApp = "chatgpt" %}
+{% include "relay-mcp-next-steps.njk" %}

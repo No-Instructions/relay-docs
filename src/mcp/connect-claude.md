@@ -93,4 +93,7 @@ Claude Code uses the same connector. In Claude Code, run `/mcp` and look for **c
 
 If your workspace manages connectors centrally, ask your workspace admin to add Relay under **Organization settings** → **Connectors**.
 
+{% set currentRelayApp = "claude" %}
+{% include "relay-mcp-next-steps.njk" %}
+
 {% include "ui-still-copy-script.njk" %}

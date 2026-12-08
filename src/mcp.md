@@ -6,8 +6,6 @@ layout: doc.njk
 
 Connect your AI assistants to Relay with MCP to share context across your devices, your apps, and the people you work with. You, your teammates and all of your assistants read and edit the same notes, whether you’re in Obsidian, Claude or another app that supports MCP.
 
-Relay MCP works with Relay Servers hosted on [Relay Cloud](/guides/choose-how-to-host-relay/#relay-cloud).
-
 <style>@media (max-width: 599px) { #mcp-hero { display: none; } }</style>
 <figure id="mcp-hero"><iframe title="Claude and Obsidian working on the same note" src="/assets/relay-mcp/hero-ghost-text-fixed-5b58ba1f/index.html" loading="lazy" style="display:block;width:100%;aspect-ratio:8/5;border:0"></iframe></figure>
 
@@ -18,7 +16,7 @@ Relay MCP works with Relay Servers hosted on [Relay Cloud](/guides/choose-how-to
 - [Connect Claude](/mcp/connect-claude/)
 - [Connect ChatGPT](/mcp/connect-chatgpt/)
 - [Connect Claude Code](/mcp/connect-claude-code/)
-- [Or another app that supports MCP](/mcp/server-settings/)
+- To add Relay in the Codex CLI, see the [Relay MCP server settings](/mcp/server-settings/) and [OpenAI’s Codex MCP setup](https://developers.openai.com/learn/docs-mcp#quickstart). Use the same server settings for other apps that support MCP.
 
 <span id="start-with-a-shared-folder"></span>
 <span id="dont-have-a-relay-yet"></span>
@@ -66,12 +64,7 @@ Your assistants can list the notes in a Shared Folder, open a Markdown note, and
 
 ## What your assistants can reach
 
-You choose which Relay Servers and Shared Folders your assistants can reach and whether they can edit notes or have read-only access. [See where your notes live](/mcp/where-your-notes-live/), or [change an assistant’s access](/console/change-assistant-access/) at any time.
+You choose which Relay Servers and Shared Folders your assistants can reach and whether they can edit notes or have read-only access. [See where your notes live](/mcp/where-your-notes-live/).
 
-## Work on the same notes in Obsidian
-
-To write in the same notes yourself, [set up Relay for Obsidian](/guides/set-up-relay/). To work with a team, [invite someone to your Relay Server](/guides/invite-a-collaborator/).
-
-## Not on Relay Cloud?
-
-Relay MCP supports Relay Servers hosted on Relay Cloud only. If you host your Relay Server yourself, an agent with access to your vault can [work directly with the local Markdown files](/guides/collaborate-with-an-agent/), and self-hosted MCP is coming.
+{% set currentRelayApp = "overview" %}
+{% include "relay-mcp-next-steps.njk" %}
