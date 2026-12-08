@@ -169,6 +169,10 @@
                 "path": "mcp/connect-claude"
               },
               {
+                "title": "Connect ChatGPT",
+                "path": "mcp/connect-chatgpt"
+              },
+              {
                 "title": "Connect Claude Code",
                 "path": "mcp/connect-claude-code"
               }

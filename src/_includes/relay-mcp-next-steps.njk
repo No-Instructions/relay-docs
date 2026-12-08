@@ -1,0 +1,20 @@
+{% if currentRelayApp == "overview" %}<span id="work-on-the-same-notes-in-obsidian"></span>{% endif %}
+
+## Use Relay with your other apps and teammates
+
+One Relay account gives your connected apps access to the same notes in your Shared Folders.
+
+{% if currentRelayApp == "overview" -%}
+- Start with one of the [connection guides](#connect-your-assistants). To use the same notes from your computer or phone, see the app list in the guide for your assistant.
+{% else -%}
+- Connect another assistant to the same notes. {% if currentRelayApp == "claude" %}Use the ChatGPT guide above or [connect Claude Code](/mcp/connect-claude-code/).{% else %}Use the Claude guide above or [connect Claude Code](/mcp/connect-claude-code/).{% endif %} To add Relay in the Codex CLI, see the [Relay MCP server settings](/mcp/server-settings/) and [OpenAI’s Codex MCP setup](https://developers.openai.com/learn/docs-mcp#quickstart).
+- Use the same notes on your computer and phone. See [the app list above](#use-relay-in-your-{{ currentRelayApp }}-apps) for where to use the connection.
+{% endif -%}
+- Give a teammate a Share Key so they can [join your Relay Server in Relay Console](/console/#join-a-relay-server). They can then connect their own AI app to the Shared Folder you both have access to.
+- [Set up Relay for Obsidian](/guides/set-up-relay/) to open the same notes as Markdown files on your computer. With [real-time editing in Obsidian](/guides/obsidian-for-work/#is-it-real-time), you can work together on those files as an alternative to Google Docs or Notion and keep your own local copy.
+- To use Relay with your team at work, see [plans for larger teams](/guides/upgrade-to-a-paid-plan/), [Shared Folder roles](/guides/private-shared-folders/#can-i-set-per-folder-view-and-edit-roles), and [what Relay can see](/how-relay-works/what-relay-can-see/).
+- Choose which Relay Servers or Shared Folders each app can reach and whether it can read or edit notes. To update those choices later, [change an assistant’s access](/console/change-assistant-access/).
+
+{% if currentRelayApp == "overview" %}<span id="not-on-relay-cloud"></span>{% endif %}
+
+Relay MCP works only with Relay Servers hosted on [Relay Cloud](/guides/choose-how-to-host-relay/#relay-cloud). Support for self-hosted Relay Servers is planned.
