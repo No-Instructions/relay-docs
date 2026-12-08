@@ -644,5 +644,41 @@
         ]
       }
     }
+  },
+  "/mcp/connect-claude/": {
+    "/assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html": {
+      "1280-light": {
+        "url": "/assets/clip-posters/ca69dcb6d70d10408628ca87524ddd865f5926214dd055c306c014f840d5f66b-700x437-light.webp",
+        "sha256": "baf10b44ea0151acca7dbce1422692de9230f74e7ff168421f2d4125c12cc556",
+        "size": [
+          700,
+          437
+        ]
+      },
+      "1280-dark": {
+        "url": "/assets/clip-posters/ca69dcb6d70d10408628ca87524ddd865f5926214dd055c306c014f840d5f66b-700x437-dark.webp",
+        "sha256": "82935b7b419bb978f4f8676eddb4cd5db82b7e2bb4e06b59e9407fa5b5fb9fa3",
+        "size": [
+          700,
+          437
+        ]
+      },
+      "390-light": {
+        "url": "/assets/clip-posters/ca69dcb6d70d10408628ca87524ddd865f5926214dd055c306c014f840d5f66b-358x448-light.webp",
+        "sha256": "48e894f79075bb90b3dd69d6ff0e3e535219940cb4f5ddb836998a1fd407a0d8",
+        "size": [
+          358,
+          448
+        ]
+      },
+      "390-dark": {
+        "url": "/assets/clip-posters/ca69dcb6d70d10408628ca87524ddd865f5926214dd055c306c014f840d5f66b-358x448-dark.webp",
+        "sha256": "a9c97ae3bf3af9b8c1088c11b92e185bde35d025b33d3de88f06578aae92bd53",
+        "size": [
+          358,
+          448
+        ]
+      }
+    }
   }
 }

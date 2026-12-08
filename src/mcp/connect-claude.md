@@ -5,7 +5,13 @@ layout: doc.njk
 hideInlineToc: true
 connectClaudeClips:
   phoneDirectory: {}
-  computerDirectory: {}
+  computerDirectory:
+    desktop:
+      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html
+      ratio: "700 / 437"
+    phone:
+      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html
+      ratio: "360 / 450"
   iphoneCustom: {}
   macDirectory: {}
   computerCustom: {}
@@ -48,7 +54,6 @@ If you’re signed in to Claude in your phone’s browser, open **Plugins**, sea
 
 ### Add Relay from Claude’s directory on your computer
 
-<!-- The released computer directory clip goes here, under the computer quick start. -->
 {{ responsiveClipFigure("claude-computer-directory-demo", connectClaudeClips.computerDirectory.desktop, connectClaudeClips.computerDirectory.phone, "Add Relay from Claude’s directory on a computer") }}
 
 1. Open the [Relay.md listing in Claude](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) in your browser. To find it under **Plugins**, search for `relay.md` and select **Relay.md** by **Relay**. The listing shows **Move context**, and its description starts with “Move context into and out of Claude.”

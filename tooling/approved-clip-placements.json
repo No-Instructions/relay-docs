@@ -180,5 +180,18 @@
         "/assets/relay-mcp/list-notes-sidebar-only-7f0cf057/index.html": "7f0cf057c29a72091c6ad16e5c23049b997ec2aaac08f15405533cdff62b7bc2"
       }
     }
+  ],
+  "/mcp/connect-claude/": [
+    {
+      "selector": "#claude-computer-directory-demo iframe",
+      "reason": "Sealed Claude directory walkthrough review build fb6dc6fd, approved for both widths and themes.",
+      "variants": {
+        "desktop": "/assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html",
+        "phone": "/assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html"
+      },
+      "files": {
+        "/assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html": "ca69dcb6d70d10408628ca87524ddd865f5926214dd055c306c014f840d5f66b"
+      }
+    }
   ]
 }
