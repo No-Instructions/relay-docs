@@ -4,7 +4,7 @@ description: Add Relay as a custom connector in Claude and choose which notes in
 layout: doc.njk
 ---
 
-Connect Relay to Claude to share context between them. Claude can read from and write to the Relay Servers you select. You add Relay once as a custom connector, at claude.ai or in the Claude desktop app. The connector belongs to your Claude account, so it’s then available at claude.ai, in the desktop app and in Claude Code.
+Connect Relay to Claude to share context between them. Claude can read from and write to the Relay Servers you select. The connector belongs to your Claude account, so you only need to add it once.
 
 If you already added Relay, [check the connection](#check-the-connection).
 
@@ -25,6 +25,18 @@ Connect Relay once. It’s then available in every Claude app where you sign in 
 In each chat, if Relay is off, enable it under **+** → **Connectors**.
 
 The same goes for ChatGPT. See [Connect ChatGPT](/mcp/connect-chatgpt/).
+
+## Add Relay in the Claude iPhone app
+
+On your iPhone, add Relay as a custom connector by URL, and on a computer you can also add it from Claude’s directory.
+
+1. Tap the sidebar button in the top left of the Claude app, then tap your account at the bottom to open **Settings**.
+2. Scroll down to **App**, tap **Connectors**, then tap **+** in the top right and choose **Add custom connector**.
+3. Enter `Relay.md` in **Name** and `https://mcp.relay.md/mcp` in **MCP server URL**. Tap **Continue**.
+4. Leave **Sign in now** and **Use Claude’s published identity** selected. Scroll to the bottom and tap **Add**.
+5. When your iPhone asks to let Claude sign in, tap **Continue**. On Relay’s **Sign in** screen, tap **Sign in with Google**, **Sign in with Microsoft**, or **Sign in with GitHub**.
+6. On Relay’s **Connect Claude** screen, choose **All my Relays** or **Selected Relays and Shared Folders**, then tap **Allow access**.
+7. Back in **Connectors**, scroll down to **Relay.md**. Tap it to see the connector’s tools and the **Disconnect** option.
 
 <style>.cgpt-clip{container:cgpt-clip / inline-size;margin-block:1.5rem}.cgpt-clip iframe{display:block;width:100%;aspect-ratio:8 / 5;border:0;border-radius:7px}@container cgpt-clip (width < 550px){.cgpt-clip iframe{aspect-ratio:4 / 5}}</style>
 <figure class="cgpt-clip" id="claude-setup-demo"><iframe title="Adding Relay in Claude on the web: Plugins, Add custom connector, the name and server URL, the sign-in settings, then signing in to Relay and allowing access" src="/assets/relay-mcp/claude-add-connector-no-made-up-005b719b/index.html" loading="lazy"></iframe></figure>
