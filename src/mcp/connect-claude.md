@@ -32,23 +32,26 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 ### From your computer
 
-1. Open the [Relay.md listing in Claude](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p). Or, in the desktop app, open **Plugins** from the left sidebar, search for `relay.md`, and select **Relay.md** by **Relay**.
+1. Open the [Relay.md listing in Claude.ai](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p).
 2. Select **Add**.
 3. If prompted, sign in to Relay. Select **Allow access**.
-4. If you started in the desktop app, [finish connecting in your browser](#in-the-claude-desktop-app). Back in Claude, select **Try in chat**. <!-- [UNVERIFIED: Confirm that the desktop app shows Try in chat on the Relay.md listing after setup.] -->
+4. Back in Claude, select **Try in chat**.
 
 **Relay.md** then shows **Connected**.
 
 <!-- Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. -->
 
 <details class="doc-disclosure" id="in-the-claude-desktop-app">
-<summary>In the Claude desktop app</summary>
+<summary>Add from the Claude desktop app instead</summary>
 
 {{ responsiveClipFigure("claude-mac-app-demo", connectClaudeClips.macDirectory.desktop, connectClaudeClips.macDirectory.phone, "Add Relay from the directory in Claude for Mac") }}
 
-1. When Claude says **Finish connecting Relay.md in your browser**, [allow Claude to access Relay](#allow-claude-to-access-relay) in the browser.
-2. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
-3. Back in the app, look for **Added** at the top of the listing and **Connected** next to **Relay.md** under **Connectors**.
+1. In the desktop app, open **Plugins** from the left sidebar, search for `relay.md`, and select **Relay.md** by **Relay**.
+2. Select **Add**. Claude says **Finish connecting Relay.md in your browser** and opens your browser.
+3. In the browser, sign in to Relay if prompted, and select **Allow access**.
+4. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
+
+Back in the app, **Relay.md** shows **Connected**.
 
 </details>
 
