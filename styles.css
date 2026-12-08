@@ -1720,3 +1720,9 @@ html.screenshot-zoom-open {
   border-radius: 8px;
   background: #fff;
 }
+
+/* A collapsed aside inside a doc page: a plain summary line that opens to show extra steps. */
+.doc-disclosure { margin: 1rem 0 1.5rem; }
+.doc-disclosure > summary { cursor: pointer; font-weight: 500; color: var(--text-secondary, inherit); width: fit-content; }
+.doc-disclosure > summary:hover { color: var(--text-primary, inherit); }
+.doc-disclosure[open] > summary { margin-bottom: 0.75rem; }

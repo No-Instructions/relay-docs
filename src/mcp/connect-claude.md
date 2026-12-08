@@ -41,13 +41,16 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 <!-- Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. -->
 
-#### In the Claude desktop app
+<details class="doc-disclosure" id="in-the-claude-desktop-app">
+<summary>In the Claude desktop app</summary>
 
 {{ responsiveClipFigure("claude-mac-app-demo", connectClaudeClips.macDirectory.desktop, connectClaudeClips.macDirectory.phone, "Add Relay from the directory in Claude for Mac") }}
 
 1. When Claude says **Finish connecting Relay.md in your browser**, [allow Claude to access Relay](#allow-claude-to-access-relay) in the browser.
 2. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
 3. Back in the app, look for **Added** at the top of the listing and **Connected** next to **Relay.md** under **Connectors**.
+
+</details>
 
 <span id="on-your-phone"></span><span id="add-relay-in-the-claude-iphone-app"></span>
 
@@ -172,3 +175,17 @@ If your Claude workspace manages plugins centrally, ask an Owner or Primary Owne
 {% set currentRelayApp = "claude" %}
 {% include "relay-mcp-next-steps.njk" %}
 {% include "ui-still-copy-script.njk" %}
+<script>
+(() => {
+  const details = document.getElementById('in-the-claude-desktop-app');
+  const fragment = '#' + details.id;
+  function openFromHash() {
+    if (location.hash === fragment) details.open = true;
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  document.querySelectorAll('a[href="' + fragment + '"]').forEach(link => {
+    link.addEventListener('click', () => { details.open = true; });
+  });
+})();
+</script>
