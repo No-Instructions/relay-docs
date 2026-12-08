@@ -12,7 +12,7 @@ for (const frame of document.querySelectorAll('iframe[data-clip-poster-frame]'))
   let readiness;
   let pending;
   let timeout;
-  let startupObserver;
+  let bootObserver;
   let playing = false;
 
   function post(action, details = {}) {
@@ -22,7 +22,8 @@ for (const frame of document.querySelectorAll('iframe[data-clip-poster-frame]'))
   function stop() {
     navigation++;
     clearTimeout(timeout);
-    startupObserver?.disconnect();
+    bootObserver?.disconnect();
+    bootObserver = null;
     pending = null;
     slot.removeAttribute('data-clip-painted');
     frame.removeAttribute('src');
@@ -50,41 +51,36 @@ for (const frame of document.querySelectorAll('iframe[data-clip-poster-frame]'))
     if (toggle) toggle.textContent = 'Pause';
   }
 
-  function reveal() {
-    const generation = navigation;
-    afterPaint(() => {
-      if (navigation !== generation) return;
-      slot.setAttribute('data-clip-painted', '');
-      // Give the paused opening frame a paint of its own before the clock starts.
-      if (readiness !== 'load') afterPaint(() => {
-        if (navigation !== generation || pending || !playing) return;
-        post('play');
-      });
-      playing = true;
-    });
-  }
-
   frame.addEventListener('load', () => {
-    if (!source || frame.contentDocument?.URL !== new URL(source, location.href).href) return;
-    if (!frame.contentDocument?.body || frame.contentDocument.readyState !== 'complete') return;
-    if (toggle) frame.contentDocument.body.inert = true;
-    if (readiness === 'load') {
-      const generation = navigation;
-      frame.contentDocument.fonts.ready.then(() => {
-        if (navigation === generation) reveal();
+    const clipDocument = frame.contentDocument;
+    if (!source || clipDocument?.URL !== new URL(source, location.href).href) return;
+    if (!clipDocument.body || clipDocument.readyState !== 'complete') return;
+    if (toggle) clipDocument.body.inert = true;
+    const generation = navigation;
+    clipDocument.fonts.ready.then(() => {
+      if (generation !== navigation) return;
+      const reveal = () => afterPaint(() => {
+        if (generation !== navigation) return;
+        slot.setAttribute('data-clip-painted', '');
+        playing = true;
       });
-      return;
-    }
-    const root = frame.contentDocument.getElementById('root');
-    function seekOpeningFrame() {
-      if (!root.firstElementChild) return;
-      startupObserver?.disconnect();
-      pending = { id: ++requestId, opening: true };
-      post('seek', { time: 0, playing: false, request_id: pending.id });
-    }
-    startupObserver = new MutationObserver(seekOpeningFrame);
-    startupObserver.observe(root, { childList: true });
-    seekOpeningFrame();
+
+      // Kit clips start on their own. Their boot marker keeps the poster over
+      // the unfinished shell until it can paint, without commanding the clock.
+      const booting = clipDocument.querySelector('[data-ss-booting]');
+      if (!booting) {
+        reveal();
+        return;
+      }
+      const observer = new MutationObserver(() => {
+        if (booting.hasAttribute('data-ss-booting')) return;
+        observer.disconnect();
+        if (bootObserver === observer) bootObserver = null;
+        reveal();
+      });
+      bootObserver = observer;
+      observer.observe(booting, { attributes: true, attributeFilter: ['data-ss-booting'] });
+    });
   });
 
   window.addEventListener('message', event => {
@@ -92,12 +88,7 @@ for (const frame of document.querySelectorAll('iframe[data-clip-poster-frame]'))
     if (event.source !== frame.contentWindow || event.origin !== location.origin ||
         state?.type !== 'baseline-review' || state.event !== 'state' || !pending) return;
     if (readiness === 'tagged' && state.request_id !== pending.id) return;
-    if (pending.opening) {
-      if (!state.paused || (readiness === 'classic' &&
-          (!Number.isFinite(state.time) || Math.abs(state.time) > 0.025))) return;
-      pending = null;
-      reveal();
-    } else if (state.paused === !pending.playing) {
+    if (state.paused === !pending.playing) {
       clearTimeout(timeout);
       playing = pending.playing;
       pending = null;

@@ -3,7 +3,11 @@ import { clipContext, clipSelector, launchClipBrowser, themes, widths } from './
 const origin = process.env.DOCS_CLIP_ORIGIN || 'http://127.0.0.1:8899';
 const baseline = process.argv.includes('--baseline');
 const all = process.argv.includes('--all-iframes');
+const startupOnly = process.argv.includes('--startup-only');
 const routeFilter = process.argv.slice(2).filter(argument => argument.startsWith('/'));
+const claudeRoute = '/mcp/connect-claude/';
+const claudeHero = '#claude-directory-quick-start-demo iframe';
+const startupBudgetMs = 1000;
 const cases = [
   ['/mcp/', '#mcp-hero iframe', [1280]],
   ['/mcp/', '#see-what-it-can-reach-demo iframe'],
@@ -14,6 +18,28 @@ const cases = [
 ];
 const browser = await launchClipBrowser('check docs clip handoff at first paint');
 let failed = false;
+
+async function measureStartup(page) {
+  await page.goto(origin + claudeRoute, { waitUntil: 'domcontentloaded' });
+  const sample = await page.waitForFunction(selector => {
+    const frame = document.querySelector(selector);
+    const loaded = window.clipLoadTimes.get(frame);
+    const painted = window.clipPaintTimes.get(frame.parentElement);
+    if (loaded === undefined || painted === undefined) return;
+    const clock = frame.contentWindow.__stageshow?.clock;
+    if (!clock) return;
+
+    // Read the clock directly. Sending a message would change the startup behavior.
+    const time = clock.now();
+    window.clipFirstVisibleClock ??= time;
+    if (time <= window.clipFirstVisibleClock) return;
+    return {
+      loadToHandoffMs: painted - loaded,
+      loadToAdvancingMs: performance.now() - loaded,
+    };
+  }, claudeHero, { timeout: 40000 });
+  return sample.jsonValue();
+}
 
 async function measure(page, route, selector) {
   const started = performance.now();
@@ -128,32 +154,20 @@ try {
     const context = await clipContext(browser, width, theme);
     try {
       await context.addInitScript(() => {
-        // Hold the opening frame for pixel comparison after the host reveals it.
-        if (window === window.top) {
-          window.clipLoadTimes = new WeakMap();
-          window.clipPaintTimes = new WeakMap();
-          document.addEventListener('DOMContentLoaded', () => {
-            for (const frame of document.querySelectorAll('iframe')) {
-              frame.addEventListener('load', () => {
-                if (frame.contentDocument?.URL !== 'about:blank') {
-                  window.clipLoadTimes.set(frame, performance.now());
-                }
-              });
-            }
-          });
-          new MutationObserver(records => {
-            for (const { target } of records) {
-              if (target.hasAttribute('data-clip-painted')) window.clipPaintTimes.set(target, performance.now());
-            }
-          }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-clip-painted'] });
-          return;
-        }
-        window.addEventListener('message', event => {
-          if (event.origin === location.origin && event.source === window.parent &&
-              event.data?.type === 'baseline-review' && event.data.action === 'play') {
-            event.stopImmediatePropagation();
+        if (window !== window.top) return;
+        window.clipLoadTimes = new WeakMap();
+        window.clipPaintTimes = new WeakMap();
+        document.addEventListener('load', event => {
+          const frame = event.target;
+          if (frame instanceof HTMLIFrameElement && frame.contentDocument?.URL !== 'about:blank') {
+            window.clipLoadTimes.set(frame, performance.now());
           }
         }, true);
+        new MutationObserver(records => {
+          for (const { target } of records) {
+            if (target.hasAttribute('data-clip-painted')) window.clipPaintTimes.set(target, performance.now());
+          }
+        }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-clip-painted'] });
       });
       await context.route(url => url.origin === origin &&
         /^\/assets\/.*\/(?:index\.html|[^/]+\.(?:mp4|webm))$/.test(url.pathname), async route => {
@@ -161,6 +175,12 @@ try {
         await route.continue();
       });
       const page = await context.newPage();
+      if (startupOnly || (!baseline && (!routeFilter.length || routeFilter.includes(claudeRoute)))) {
+        const startup = await measureStartup(page);
+        console.log(JSON.stringify({ route: claudeRoute, selector: claudeHero, width, theme, ...startup }));
+        if (startup.loadToAdvancingMs >= startupBudgetMs) failed = true;
+      }
+      if (startupOnly) continue;
       const checks = all ? cases.filter(([, selector]) => selector.endsWith(' video')) : cases;
       if (all) {
         const { default: manifest } = await import('./clip-poster-manifest.json', { with: { type: 'json' } });
@@ -188,36 +208,39 @@ try {
       await context.close();
     }
   }
-  if (!baseline && !routeFilter.length) {
+  if (!baseline && !startupOnly && !routeFilter.length) {
     const context = await clipContext(browser, 390, 'dark');
     try {
       const page = await context.newPage();
       await page.emulateMedia({ reducedMotion: 'reduce' });
       const requests = [];
       page.on('request', request => {
-        if (request.url().includes('/claude-add-connector-no-made-up-')) requests.push(request.url());
+        if (request.resourceType() === 'document') requests.push(new URL(request.url()).pathname);
       });
-      await page.goto(origin + '/mcp/connect-claude/');
-      const slot = page.locator('#claude-setup-demo .clip-surface');
-      const toggle = page.locator('#claude-setup-demo button');
-      const frame = slot.locator('iframe');
-      if (requests.length || await frame.getAttribute('src') || !await slot.getAttribute('data-poster-phone-dark')) {
-        throw new Error('Reduced motion loaded a clip before Play or skipped its poster');
+      await page.goto(origin + claudeRoute);
+      const frame = page.locator(claudeHero);
+      const toggle = page.locator('#claude-directory-quick-start-demo .mcp-clip__toggle');
+      if (await toggle.count()) {
+        const slot = frame.locator('..');
+        const source = await frame.getAttribute('data-clip-phone');
+        if (requests.includes(source) || await frame.getAttribute('src') || !await slot.getAttribute('data-poster-phone-dark')) {
+          throw new Error('Reduced motion loaded a clip before Play or skipped its poster');
+        }
+        await toggle.press('Enter');
+        await slot.and(page.locator('[data-clip-painted]')).waitFor();
+        if (!await frame.evaluate(element => element.inert && element.contentDocument.body.inert)) {
+          throw new Error('The MCP iframe became focusable');
+        }
+        await toggle.press('Space');
+        await toggle.and(page.getByRole('button', { name: 'Play', exact: true })).waitFor();
+        await toggle.press('Enter');
+        await toggle.and(page.getByRole('button', { name: 'Pause', exact: true })).waitFor();
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.waitForFunction(selector => !document.querySelector(selector).hasAttribute('src'), claudeHero);
+        console.log('MCP reduced-motion poster, keyboard play/pause, inert iframe and motion changes passed.');
       }
-      await toggle.press('Enter');
-      await slot.and(page.locator('[data-clip-painted]')).waitFor();
-      if (!await frame.evaluate(element => element.inert && element.contentDocument.body.inert)) {
-        throw new Error('The MCP iframe became focusable');
-      }
-      await toggle.press('Space');
-      await toggle.and(page.getByRole('button', { name: 'Play', exact: true })).waitFor();
-      await toggle.press('Enter');
-      await toggle.and(page.getByRole('button', { name: 'Pause', exact: true })).waitFor();
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
-      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.waitForFunction(() => !document.querySelector('#claude-setup-demo iframe').hasAttribute('src'));
-      console.log('MCP reduced-motion poster, keyboard play/pause, inert iframe and motion changes passed.');
     } finally {
       await context.close();
     }

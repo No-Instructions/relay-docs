@@ -28,7 +28,7 @@ test('validation rejects missing posters and a poster from a different clip hash
   assert.throws(() => readPoster('src', source, { ...entry, sha256: 'different' }, 'light'), /Invalid poster bytes/);
 });
 
-function host(readiness, reduced = false, variants) {
+function host(readiness, reduced = false, variants, startsBooting = false) {
   const frames = [];
   const attributes = new Map();
   const sent = [];
@@ -36,6 +36,8 @@ function host(readiness, reduced = false, variants) {
   let receive;
   let click;
   let resize;
+  let bootChanged;
+  let booting = startsBooting;
   let width = 700;
   const slot = {
     getBoundingClientRect: () => ({ width }),
@@ -53,7 +55,7 @@ function host(readiness, reduced = false, variants) {
     removeAttribute: () => { frame.src = undefined; },
     addEventListener: (event, callback) => { load = callback; },
     contentDocument: { body: {}, URL: origin + source, readyState: 'complete',
-      fonts: { ready: Promise.resolve() }, getElementById: () => ({ firstElementChild: {} }) },
+      fonts: { ready: Promise.resolve() }, querySelector: () => booting ? { hasAttribute: () => booting } : null },
     contentWindow: { postMessage: message => sent.push(message) },
   };
   runInNewContext(readFileSync('src/assets/js/responsive-clips.js', 'utf8'), {
@@ -62,12 +64,17 @@ function host(readiness, reduced = false, variants) {
     location: new URL(origin), URL,
     matchMedia: () => ({ matches: reduced, addEventListener() {} }),
     requestAnimationFrame: callback => frames.push(callback),
-    MutationObserver: class { observe() {} disconnect() {} },
+    MutationObserver: class {
+      constructor(callback) { bootChanged = callback; }
+      observe() {}
+      disconnect() { bootChanged = undefined; }
+    },
     ResizeObserver: class { constructor(callback) { resize = callback; } observe() {} },
     clearTimeout, setTimeout,
   });
   return {
-    frame, sent, click, load,
+    frame, sent, click, load, toggle,
+    finishBooting: () => { booting = false; bootChanged?.(); },
     setWidth: value => { width = value; resize(); },
     paint: () => frames.shift()?.(),
     painted: () => attributes.has('data-clip-painted'),
@@ -78,41 +85,62 @@ function host(readiness, reduced = false, variants) {
   };
 }
 
-test('holds the poster through delayed load, seek acknowledgment and two animation frames', () => {
-  const clip = host('tagged');
-  assert.equal(clip.painted(), false);
+test('every clip waits for fonts and two frames without sending a startup command', async () => {
+  for (const readiness of ['tagged', 'classic', 'load']) {
+    const clip = host(readiness);
+    let ready;
+    clip.frame.contentDocument.fonts.ready = new Promise(resolve => { ready = resolve; });
+
+    assert.equal(clip.painted(), false);
+    clip.load();
+    clip.paint();
+    assert.equal(clip.painted(), false);
+    ready();
+    await Promise.resolve();
+    clip.paint();
+    assert.equal(clip.painted(), false);
+    clip.paint();
+    assert.equal(clip.painted(), true);
+    assert.deepEqual(clip.sent, []);
+  }
+});
+
+test('keeps the poster over a booting clip until its first scene can paint', async () => {
+  const clip = host('tagged', false, undefined, true);
   clip.load();
-  assert.equal(clip.sent[0].action, 'seek');
-  clip.state(clip.sent[0].request_id, 'https://example.test');
-  clip.state(0);
+  await Promise.resolve();
+  clip.paint();
   clip.paint();
   assert.equal(clip.painted(), false);
-  clip.state(clip.sent[0].request_id);
+  clip.finishBooting();
   clip.paint();
   assert.equal(clip.painted(), false);
   clip.paint();
   assert.equal(clip.painted(), true);
-  clip.paint();
-  clip.paint();
-  assert.equal(clip.sent[1].action, 'play');
+  assert.deepEqual(clip.sent, []);
 });
 
-test('message-free clips wait for load and two frames, and reduced-motion clips wait for Play', async () => {
-  const legacy = host('load');
-  legacy.load();
-  await Promise.resolve();
-  legacy.paint();
-  assert.equal(legacy.painted(), false);
-  legacy.paint();
-  assert.equal(legacy.painted(), true);
-  assert.equal(legacy.sent.length, 0);
-
+test('reduced-motion clips wait for Play and a first Pause still uses the clip controls', async () => {
   const reduced = host('tagged', true);
   assert.equal(reduced.frame.src, undefined);
   assert.equal(reduced.painted(), false);
   reduced.click();
   assert.equal(reduced.frame.src, source);
   assert.equal(reduced.painted(), false);
+  reduced.load();
+  await Promise.resolve();
+  reduced.paint();
+  reduced.paint();
+  reduced.click();
+  const [command] = reduced.sent;
+  assert.equal(reduced.sent.length, 1);
+  assert.equal(command.action, 'pause');
+  reduced.state(command.request_id, 'https://example.test');
+  reduced.state(0);
+  assert.equal(reduced.toggle.textContent, 'Pause');
+  reduced.state(command.request_id);
+  assert.equal(reduced.painted(), true);
+  assert.equal(reduced.toggle.textContent, 'Play');
 });
 
 test('wraps the wide-only MCP hero whether or not it already has a surface', () => {
