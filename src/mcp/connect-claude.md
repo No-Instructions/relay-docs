@@ -32,9 +32,9 @@ If you use a Team or Enterprise account, see [Workspace accounts](#workspace-acc
 
 ## Add Relay in Claude
 
-1. Open [Claude’s directory](https://claude.ai/directory?q=relay.md) and select **Relay.md** by **Relay**, marked **Community**. You can also open the [Relay.md listing](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) directly.
-2. Add Relay from the listing and follow the prompts to connect it to your Relay account. [UNVERIFIED: Confirm the listing’s action, any confirmation dialogs, and which action opens Relay sign-in or consent.]
-3. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay).
+1. At claude.ai, open **Plugins** in the sidebar. In **Search**, enter `relay.md`, then select **See all results**.
+2. Select **Relay.md**, the **Community** listing labeled **Connector** and **By Relay**. You can also open the [Relay.md listing](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) directly.
+3. At the top of the listing, select **Add**. Claude opens Relay so you can [choose what Claude can access](#allow-claude-to-access-relay).
 
 [UNVERIFIED: Confirm whether a Free account can add the Relay directory listing.]
 
@@ -42,15 +42,16 @@ If you use a Team or Enterprise account, see [Workspace accounts](#workspace-acc
 
 [UNVERIFIED: Confirm that the directory flow uses the same Relay sign-in and consent screens as the custom connector, including the default access selection.]
 
-1. If Relay asks you to sign in, select Google, Microsoft, or GitHub. If you don’t have a Relay account, the same buttons create a free one.
-2. On Relay’s **Connect Claude** screen, choose the access you want to grant. **All my Relays** includes Relay Servers you join later. Claude can read notes across those servers and edit notes you have permission to edit. To limit Claude to particular Relay Servers or Shared Folders, or to grant read-only access, choose **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
-3. Select **Allow access** and return to Claude. [UNVERIFIED: Confirm where the directory flow returns you and what shows that Relay is connected.]
+1. If Relay asks you to sign in, sign in to your Relay account.
+2. On Relay’s **Connect Claude** screen, **All my Relays** is selected under **Access**. It includes every Shared Folder in every Relay Server, including servers you join later. To choose read or edit access for particular Relay Servers or Shared Folders, select **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
+3. Select **Allow access**. Claude returns to the **Relay.md** listing, which shows **Added** at the top and **Connected** next to **Relay.md** under **Connectors**.
 
 {% set still = { name: 'relay-connect-claude-consent', alt: 'Relay’s Connect Claude screen with All my Relays selected and the Allow access button.', width: 704 } %}{% include 'ui-still.njk' %}
 
 ## Check the connection
 
-In a Claude chat, open **+** → **Connectors** and enable Relay if needed. Ask Claude to [read a note you recognize](/mcp/#read-your-first-note). If Claude asks for approval before using a Relay tool, approve the request. Compare Claude’s answer with the note in your Shared Folder. [UNVERIFIED: Confirm where Relay appears in chat after directory installation and what approval prompt, if any, the first read shows.]
+1. On the **Relay.md** listing in Claude, select **Try in chat**. Claude opens a chat with a prompt about what Relay can do.
+2. Send the prompt. When Claude reads a note through Relay, the chat shows **Using Relay.md, reading a page**.
 
 ### In the Claude desktop app
 
@@ -79,4 +80,4 @@ If Relay says “You need a Shared Folder you can edit,” create one in [Relay 
 
 If Claude shows **Reconnect** after you approve access, see [Claude says Relay didn’t respond](/mcp/claude-says-relay-didnt-respond/).
 
-If Relay already works as a custom connector, you can keep using it. [UNVERIFIED: Confirm whether adding the directory listing reuses the custom connector, prompts for a change, or creates another entry.]
+If Relay already works as a custom connector, you can keep using it. If you want to switch to the directory listing, remove the custom connector first so **Relay.md** appears in search. [UNVERIFIED: Confirm whether adding the directory listing reuses the custom connector, prompts for a change, or creates another entry.]
