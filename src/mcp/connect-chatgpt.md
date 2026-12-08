@@ -30,7 +30,7 @@ ChatGPT Business, Enterprise, and Edu support custom MCP servers with read and w
 
 <!-- [UNVERIFIED: Check whether ChatGPT Pro can list and read Relay notes and which menus Pro uses.] -->
 
-Add the server on ChatGPT web. You can add it directly from **Plugins** without turning on Developer Mode.
+Add the server on ChatGPT web. You can add it directly from **Plugins** without turning on Developer Mode. OpenAI’s [custom MCP server setup](https://developers.openai.com/api/docs/guides/custom-mcp-server) shows the fields.
 
 ## Add Relay in ChatGPT
 
@@ -41,7 +41,7 @@ Add the server on ChatGPT web. You can add it directly from **Plugins** without 
 5. To give ChatGPT access to eligible Shared Folders across your Relay Servers, including ones you join later, select **All my Relays**. To pick specific Relay Servers or Shared Folders and choose **Read only** or **Can edit** for each, select **Selected Relays and Shared Folders**.
 6. Select **Allow access** to return to ChatGPT.
 
-<!-- [UNVERIFIED: Confirm the Continue to Relay.md label and the OAuth fields and consent screen shown during default setup.] -->
+<!-- [UNVERIFIED: Confirm the Continue to Relay.md label the default OAuth fields and Relay consent screen, and whether ChatGPT requires a separate Install step.] -->
 
 If Relay says “You need a Shared Folder you can edit,” [share a folder](/guides/share-a-folder/) and try again.
 
