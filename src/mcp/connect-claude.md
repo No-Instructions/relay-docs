@@ -50,19 +50,19 @@ If you add Relay as a custom connector from the desktop app, select **Continue c
 
 If you can’t find Relay in the directory, or your workspace allows custom connectors but blocks the listing, add Relay by URL.
 
-1. Open Claude’s [Plugins page](https://claude.ai/plugins). In the top right, select **Add** → **Add custom connector**. <!-- [UNVERIFIED: Confirm the custom connector menu labels and any submenu.] -->
+1. Open Claude’s [Plugins page](https://claude.ai/plugins). In the top right, select **Add**, then **Add custom connector**.
 
    {% set still = { name: 'claude-plugins-add-menu', alt: 'Claude’s Plugins page with the Add menu open. Add custom connector is the second item.', width: 545, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-connector', ring: true }] } %}{% include 'ui-still.njk' %}
 
-2. Enter `https://mcp.relay.md/mcp` in **Server URL** and select **Continue**. <!-- [UNVERIFIED: Confirm the URL field and the button that opens settings.] -->
+2. In **Server URL**, enter `https://mcp.relay.md/mcp`, then select **Continue**.
 
    <!-- Refreshed still slots. Use claude-add-custom-connector-url and claude-add-custom-connector-filled for the URL-only form. -->
 
-3. On the settings screen, leave **Name** set to `Relay.md`, **Sign-in method** set to **OAuth** (**Detected**), and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Select **Add**. <!-- [UNVERIFIED: Confirm whether Name is already filled in, the exact settings labels and defaults, and the submit button.] -->
+3. The settings screen fills in **Name** as `Relay.md`. Keep **Sign-in method** set to **OAuth**, marked **Detected**, and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Select **Add**.
 
    <!-- Refreshed still slot. Use claude-add-custom-connector-settings for the OAuth settings. -->
 
-4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Back in **Plugins**, look for **Connected to Relay.md.** and **Relay.md** under **Your plugins**.
+4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Claude returns to **Plugins** and shows **Connected to Relay.md.** Find **Relay.md** under **Your plugins**.
 
    <!-- Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. -->
 
