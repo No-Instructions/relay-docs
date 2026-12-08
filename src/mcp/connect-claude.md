@@ -46,7 +46,7 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
    {% set still = { name: 'claude-ios-connectors-relay', alt: 'Relay listed under Connectors in the Claude app.', width: 360, overlays: [{ target: 'relay-row', ring: true }] } %}{% include 'ui-still.njk' %}
 
-On Claude Free you can add one custom connector. If you already use it, [add Relay as a plugin from the browser](#on-your-computer) instead.
+If you’ve already used your one free custom connector, you can still [add Relay as a plugin from the browser](#on-your-computer) instead.
 
 <!-- [UNVERIFIED: Confirm the in-app connector menus on Android.] -->
 <!-- [UNVERIFIED: Confirm the light-theme iPhone stills against the app. The setup recording shows dark mode.] -->
