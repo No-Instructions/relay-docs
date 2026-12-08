@@ -8,6 +8,24 @@ Connect Relay to Claude to share context between them. Claude can read from and 
 
 If you already added Relay, [check the connection](#check-the-connection).
 
+## Use Relay in your Claude apps
+
+Connect Relay once. It’s then available in every Claude app where you sign in with the same Claude account, including on your phone:
+
+- [Claude chat at claude.ai](https://claude.ai/new).
+- Claude chat in the Claude desktop app, on Mac, Windows, and Linux.
+- Claude chat in Claude for iOS and Claude for Android.
+- Claude Cowork at claude.ai, in the Claude desktop app, and in Claude for iOS and Claude for Android.
+- Claude Code in the terminal.
+- Claude Code in VS Code and in JetBrains IDEs.
+- Claude Code in the Claude desktop app.
+- [Claude Code at claude.ai](https://claude.ai/code).
+- The **Code** tab in Claude for iOS and Claude for Android.
+
+In each chat, if Relay is off, enable it under **+** → **Connectors**.
+
+The same goes for ChatGPT. See [Connect ChatGPT](/mcp/connect-chatgpt/).
+
 <style>.cgpt-clip{container:cgpt-clip / inline-size;margin-block:1.5rem}.cgpt-clip iframe{display:block;width:100%;aspect-ratio:8 / 5;border:0;border-radius:7px}@container cgpt-clip (width < 550px){.cgpt-clip iframe{aspect-ratio:4 / 5}}</style>
 <figure class="cgpt-clip" id="claude-setup-demo"><iframe title="Adding Relay in Claude on the web: Plugins, Add custom connector, the name and server URL, the sign-in settings, then signing in to Relay and allowing access" src="/assets/relay-mcp/claude-add-connector-no-made-up-005b719b/index.html" loading="lazy"></iframe></figure>
 
