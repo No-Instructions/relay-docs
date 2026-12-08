@@ -35,7 +35,9 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 1. In the Claude app, open the sidebar and tap your account at the bottom to open **Settings**. Under **App**, tap **Connectors**.
 2. Tap **+**, then **Add custom connector**.
 3. Enter `Relay` in **Name** and `https://mcp.relay.md/mcp` in **MCP server URL**. Tap **Continue**. Leave **Sign in now** and **Use Claude’s published identity** selected, then scroll down and tap **Add**.
-4. When your iPhone asks to let Claude sign in, tap **Continue**. Sign in to Relay, [choose what Claude can access](#allow-claude-to-access-relay), and tap **Allow access**. Back in **Connectors**, **Relay** appears with four tools.
+4. When your iPhone asks to let Claude sign in, tap **Continue**. Sign in to Relay, [choose what Claude can access](#allow-claude-to-access-relay), and tap **Allow access**.
+
+On Claude Free you can add one custom connector. If you already use it, [add Relay from your computer](#on-your-computer) instead.
 
 <!-- [UNVERIFIED: Confirm the in-app connector menus on Android.] -->
 
@@ -67,8 +69,6 @@ When you start in the Claude desktop app, finish in your browser by selecting **
 
 ## Check the connection
 
-After you allow access from the directory, the listing shows **Added** and the connector row shows **Connected**. When Claude reads a note with the directory connector, the chat shows **Using Relay.md, reading a page**.
-
 To test with a note you know, open a Claude chat. If the connector is off, enable it under **+** → **Connectors**. <!-- [UNVERIFIED: Confirm the iPhone custom connector’s entry and controls in the chat connector menu.] --> Ask Claude to [read a note you recognize](/mcp/#read-your-first-note) and compare its answer with the note in your Shared Folder. If Claude asks for tool approval, select **Allow once** or **Always allow**.
 
 <!-- Connection still slots. Use claude-directory-connected for the listing and claude-directory-reading for the chat. -->
@@ -81,7 +81,7 @@ If Claude shows **Reconnect** after you approve access, see [Claude says Relay d
 
 If your browser shows **Couldn't connect** during setup from Claude for Mac, return to the **Relay.md** listing in the app. To try again, select **Connect** next to **Relay.md** under **Connectors**.
 
-If Relay’s **Connect Claude** screen shows the wrong Relay account, don’t continue. Your account’s email is at the top right of that screen. Sign out at [Relay Console](https://console.relay.md/), then go back to the **Relay.md** listing and select **Connect** to start again with the right account.
+Check the email at the top right of Relay’s **Connect Claude** screen. If it shows the wrong Relay account, don’t continue. Sign out at [Relay Console](https://console.relay.md/), then go back to the **Relay.md** listing and select **Connect** to start again with the right account.
 
 ## In the Claude desktop app
 
@@ -89,7 +89,7 @@ If Relay’s **Connect Claude** screen shows the wrong Relay account, don’t co
 
 If you added Relay in a browser, sign in to the Claude desktop app with the same Claude account. To add Relay from Claude for Mac, use the directory in the app.
 
-1. In the sidebar, open **Plugins**. Search for Relay and select the connector named **Relay.md**. Its listing shows **By Relay · Move context**.
+1. In the sidebar, open **Plugins**. Search for Relay and select the connector named **Relay.md**.
 2. Select **Add** at the top. When Claude says **Finish connecting Relay.md in your browser**, [allow Claude to access Relay](#allow-claude-to-access-relay) in the browser.
 3. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
 4. Back in the app, look for **Added** at the top of the listing and **Connected** next to **Relay.md** under **Connectors**.
@@ -124,11 +124,11 @@ If you can’t find Relay in the directory, or your workspace allows custom conn
 
    <!-- Refreshed still slots. Use claude-add-custom-connector-url and claude-add-custom-connector-filled for the URL-only form. -->
 
-3. The settings screen fills in **Name** as `Relay.md`. Keep **Sign-in method** set to **OAuth**, marked **Detected**, and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Select **Add**.
+3. Keep **Sign-in method** set to **OAuth**, marked **Detected**, and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Select **Add**.
 
    <!-- Refreshed still slot. Use claude-add-custom-connector-settings for the OAuth settings. -->
 
-4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Claude returns to **Plugins** and shows **Connected to Relay.md.** Find **Relay.md** under **Your plugins**.
+4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Find **Relay.md** under **Your plugins**.
 
    <!-- Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. -->
 
@@ -137,8 +137,6 @@ If Relay already works as a custom connector, you can keep using it. If you want
 ## Claude plans and workspace accounts
 
 You can add Relay from the directory on any Claude plan, including Free.
-
-In a browser, the **Plugins** sidebar search for `relay.md` lists **Relay.md** as a **Connector** by **Relay**. On a computer, **See all results** shows its **Community** badge. The listing shows **By Relay · Move context**.
 
 <span id="workspace-accounts"></span>
 
