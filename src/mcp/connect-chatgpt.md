@@ -8,17 +8,29 @@ hideInlineToc: true
 
 Connect Relay to ChatGPT so it can read and edit notes in the Shared Folders you choose.
 
-## Quick start
+<span id="quick-start"></span>
 
-<div id="add-relay-in-chatgpt"></div>
+## Connect Relay
 
-1. Open [Plugins in ChatGPT](https://chatgpt.com/plugins) on the web, select **+**, then select **Add custom MCP server**.
-2. Enter `Relay.md` as the name and `https://mcp.relay.md/mcp` as the server URL, with **Authentication** set to **OAuth**.
+<span id="add-relay-in-chatgpt"></span>
+
+### From your computer
+
+1. Open [Plugins in ChatGPT](https://chatgpt.com/plugins), select **+**, then select **Add custom MCP server**.
+2. Type **Relay** in **Name**, and paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **Server URL**. Set **Authentication** to **OAuth**.
 3. Review the warning, select **I understand and want to continue**, then select **Create as a plugin**.
-4. Select **Continue to Relay.md**, then sign in to Relay if prompted.
-5. Keep **All my Relays** selected or [choose which folders ChatGPT can access](#allow-chatgpt-to-access-relay). Select **Allow access**, then ask ChatGPT to read a note with Relay.md selected.
+4. Continue to Relay when prompted, then sign in to Relay if asked.
+5. Keep **All my Relays** selected or [choose which folders ChatGPT can access](#allow-chatgpt-to-access-relay). Select **Allow access**.
 
-<!-- [UNVERIFIED: Confirm the Continue to Relay.md label the default OAuth fields and Relay consent screen, and whether ChatGPT requires a separate Install step.] -->
+<!-- [UNVERIFIED: Confirm the continue button label when the plugin is named Relay, the default OAuth fields and Relay consent screen, and whether ChatGPT requires a separate Install step.] -->
+
+### From your phone
+
+Add Relay [on a computer](#from-your-computer). ChatGPT doesn't let you add it in the app. Once it's added, it works in the ChatGPT app too.
+
+### From Codex
+
+To add Relay in the Codex CLI, see [MCP server settings](/mcp/server-settings/).
 
 ## Allow ChatGPT to access Relay
 
@@ -28,7 +40,7 @@ To give ChatGPT access to eligible Shared Folders across your Relay Servers, inc
 
 ## Check the connection
 
-Start a chat and select Relay.md with `@`. [Ask ChatGPT to read a note you recognize](/mcp/#read-your-first-note), then compare its answer with the note in your Shared Folder.
+Start a chat and select **Relay** with `@`. [Ask ChatGPT to read a note you recognize](/mcp/#read-your-first-note). If the answer matches the note in your Shared Folder, Relay is connected.
 
 ## Troubleshoot the connection
 
@@ -36,17 +48,9 @@ If Relay says “You need a Shared Folder you can edit,” [share a folder](/gui
 
 <!-- [UNVERIFIED: Confirm the no-editable-folder message and whether it also appears when choosing read-only access.] -->
 
-## ChatGPT plans and workspace accounts
+<span id="use-relay-in-your-chatgpt-apps"></span>
 
-<span id="before-you-start"></span>
-
-ChatGPT Business, Enterprise, and Edu support custom MCP servers with read and write tools. On Business, an admin or owner creates the plugin. On Enterprise or Edu, an admin, owner, or authorized member can connect it. On either plan, an admin or owner can publish it for the workspace. ChatGPT Pro supports custom MCP servers with read and fetch permissions. For plan and workspace requirements, see [OpenAI’s guide to connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
-
-<!-- [UNVERIFIED: Check whether ChatGPT Pro can list and read Relay notes and which menus Pro uses.] -->
-
-Add the server on ChatGPT web. You can add it directly from **Plugins** without turning on Developer Mode. OpenAI’s [custom MCP server setup](https://developers.openai.com/api/docs/guides/custom-mcp-server) shows the fields.
-
-## Use Relay in your ChatGPT apps
+## Add once, use it in every ChatGPT app
 
 Add Relay on the web, then use it in these apps with the same ChatGPT account and workspace.
 
@@ -59,7 +63,13 @@ Add Relay on the web, then use it in these apps with the same ChatGPT account an
 
 To select Relay in a chat, mention it with `@` or select it from the composer’s plugins menu. Availability depends on your plan and workspace. For details, see [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
-The same goes for Claude. See [Connect Claude](/mcp/connect-claude/).
+## ChatGPT plans and workspace accounts
+
+<span id="before-you-start"></span>
+
+ChatGPT Business, Enterprise, and Edu support custom MCP servers with read and write tools. On Business, an admin or owner creates the plugin. On Enterprise or Edu, an admin, owner, or authorized member can connect it. On Business, Enterprise, and Edu, an admin or owner can publish it for the workspace. ChatGPT Pro supports custom MCP servers with read and fetch permissions. For plan and workspace requirements, see [OpenAI’s guide to connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+<!-- [UNVERIFIED: Check whether ChatGPT Pro can list and read Relay notes and which menus Pro uses.] -->
 
 {% set currentRelayApp = "chatgpt" %}
 {% include "relay-mcp-next-steps.njk" %}
