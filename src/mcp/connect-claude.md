@@ -4,7 +4,6 @@ description: Add Relay to Claude on your phone or computer and choose which note
 layout: doc.njk
 hideInlineToc: true
 connectClaudeClips:
-  phoneDirectory: {}
   computerDirectory:
     desktop:
       source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html
@@ -23,13 +22,13 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 {{ responsiveClipFigure("claude-directory-quick-start-demo", connectClaudeClips.computerDirectory.desktop, connectClaudeClips.computerDirectory.phone, "Add Relay from Claude’s directory on a computer") }}
 
-## Quick start
+<span id="quick-start"></span>
 
 <span id="add-relay-in-claude"></span>
 
 <span id="on-your-phone"></span><span id="add-relay-in-the-claude-iphone-app"></span>
 
-### From your phone
+## From your phone
 
 {{ responsiveClipFigure("claude-iphone-app-demo", connectClaudeClips.iphoneCustom.desktop, connectClaudeClips.iphoneCustom.phone, "Add Relay as a custom connector in the Claude iPhone app") }}
 
@@ -38,23 +37,13 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 3. Enter `Relay` in **Name** and `https://mcp.relay.md/mcp` in **MCP server URL**. Tap **Continue**. Leave **Sign in now** and **Use Claude’s published identity** selected, then scroll down and tap **Add**.
 4. When your iPhone asks to let Claude sign in, tap **Continue**. Sign in to Relay, [choose what Claude can access](#allow-claude-to-access-relay), and tap **Allow access**. Back in **Connectors**, **Relay** appears with four tools.
 
-<!-- [UNVERIFIED: Confirm the browser setup and in-app connector menus on Android.] -->
+<!-- [UNVERIFIED: Confirm the in-app connector menus on Android.] -->
 
 <!-- iPhone custom connector still slots. Use claude-iphone-connector-settings, claude-iphone-connector-menu, claude-iphone-connector-form, claude-iphone-connector-add, claude-iphone-connector-prompt, and claude-iphone-connector-details beside their matching steps. -->
 
-<span id="add-relay-in-your-phone-s-browser"></span>
-
-#### Optional: Add Relay in your phone’s browser
-
-If you’re signed in to Claude in your phone’s browser, open **Plugins**, search for `relay.md`, and tap **Relay.md** by **Relay**. Tap **Add**, sign in to Relay, and tap **Allow access**. If the Relay.md listing link opens the Claude app, use **Settings** → **Connectors** to add Relay there. <!-- [UNVERIFIED: Confirm this link opens the listing in the phone's browser and not the Claude app.] -->
-
-{{ responsiveClipFigure("claude-phone-browser-demo", connectClaudeClips.phoneDirectory.desktop, connectClaudeClips.phoneDirectory.phone, "Add Relay in a phone browser") }}
-
-<!-- Phone directory still slots. Use claude-mobile-web-search, claude-mobile-web-listing, and claude-mobile-web-connectors for the browser route. -->
-
 <span id="on-your-computer"></span><span id="use-claude-s-directory-in-your-browser"></span>
 
-### From your computer
+## From your computer
 
 1. Open the [Relay.md listing in Claude](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) in your browser. To find it under **Plugins**, search for `relay.md` and select **Relay.md** by **Relay**. The listing shows **Move context**, and its description starts with “Move context into and out of Claude.”
 2. Select **Add**.
@@ -72,7 +61,7 @@ If you’re signed in to Claude in your phone’s browser, open **Plugins**, sea
 
 3. Select **Allow access** to return to Claude.
 
-<!-- Sign-in still slots. Use claude-mobile-web-signin or claude-iphone-connector-signin for the matching iPhone route. Use the restored consent still for the shared access step. -->
+<!-- Use claude-iphone-connector-signin for the iPhone sign-in step and the restored consent still for shared access. -->
 
 ## Check the connection
 
@@ -80,7 +69,7 @@ After you allow access from the directory, the listing shows **Added** and the c
 
 To test with a note you know, open a Claude chat. If the connector is off, enable it under **+** → **Connectors**. <!-- [UNVERIFIED: Confirm the iPhone custom connector’s entry and controls in the chat connector menu.] --> Ask Claude to [read a note you recognize](/mcp/#read-your-first-note) and compare its answer with the note in your Shared Folder. If Claude asks for tool approval, select **Allow once** or **Always allow**.
 
-<!-- Connection still slots. Use claude-mobile-web-added or claude-directory-connected for the listing, and claude-mobile-web-using or claude-directory-reading for the chat. -->
+<!-- Connection still slots. Use claude-directory-connected for the listing and claude-directory-reading for the chat. -->
 
 ## Troubleshoot the connection
 
