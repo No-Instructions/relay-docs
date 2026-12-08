@@ -42,7 +42,7 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 4. When your iPhone asks to let Claude sign in, tap **Continue**. Sign in to Relay, [choose what Claude can access](#allow-claude-to-access-relay), and tap **Allow access**. **Relay** then appears under **Connectors**.
 
-On Claude Free you can add one custom connector. If you already use it, [add Relay from your computer](#on-your-computer) instead.
+On Claude Free you can add one custom connector. If you already use it, [add Relay as a plugin from the browser](#on-your-computer) instead.
 
 <!-- [UNVERIFIED: Confirm the in-app connector menus on Android.] -->
 
