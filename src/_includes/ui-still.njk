@@ -1,6 +1,6 @@
-{#- A still of product UI rendered from the animation kit: a light and a dark picture that follow the site theme, with optional overlays placed from the kit's element positions. Set `still` first: { name, alt, width (max px), overlays: [{ target, badge, copy, label, ring }] }. -#}
+{#- A still of product UI rendered from the animation kit: a light and a dark picture that follow the site theme, with optional overlays placed from the kit's element positions. Set `still` first: { name, alt, width (max px), fullWidthOnPhone, overlays: [{ target, badge, copy, label, ring }] }. -#}
 {%- set picture = mcpUiStills.byName[still.name] -%}
-<figure class="ui-still" style="max-width:{{ still.width or picture.width }}px"><div class="ui-still__frame">
+<figure class="ui-still{% if still.fullWidthOnPhone %} ui-still--phone-column{% endif %}" style="--ui-still-max-width:{{ still.width or picture.width }}px"><div class="ui-still__frame">
 {%- for variant in ["system", "light", "dark"] -%}
 <picture class="comments-screenshot comments-screenshot--{{ variant }}">{% if variant == "system" %}<source media="(prefers-color-scheme: dark)" srcset="{{ mcpUiStills.directory }}{{ picture.dark.file }}">{% endif %}<img src="{{ mcpUiStills.directory }}{{ (picture.dark.file if variant == 'dark' else picture.light.file) }}" alt="{{ still.alt }}" width="{{ picture.width }}" height="{{ picture.height }}" loading="lazy"></picture>
 {%- endfor -%}

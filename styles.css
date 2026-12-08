@@ -1528,7 +1528,10 @@ html.multi-product { --docs-header-height: 106px; }
 /* Stills of product UI rendered from the animation kit's layers (src/_includes/ui-still.njk): a light and a dark picture reuse the comments-screenshot
    switching above; the numbered badges, rings and Copy buttons are HTML placed over the picture in percentages of its box, so they stay on their
    targets at any width. */
-.doc-content .ui-still { margin: 1.25rem 0 1.5rem; }
+.doc-content .ui-still { margin: 1.25rem 0 1.5rem; max-width: var(--ui-still-max-width, 100%); }
+@media (max-width: 599px) {
+  .doc-content .ui-still--phone-column { max-width: 100%; }
+}
 .doc-content .ui-still figcaption { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.45; font-style: normal; text-align: left; }
 .ui-still__frame { position: relative; }
 .ui-still__box { position: absolute; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; padding: 0; margin: 0; border: 0; border-radius: 8px; background: transparent; outline: 2px solid #7a6ae8; outline-offset: 2px; color: inherit; font: inherit; }
