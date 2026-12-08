@@ -180,14 +180,5 @@
         "/assets/relay-mcp/list-notes-sidebar-only-7f0cf057/index.html": "7f0cf057c29a72091c6ad16e5c23049b997ec2aaac08f15405533cdff62b7bc2"
       }
     }
-  ],
-  "/mcp/connect-claude/": [
-    {
-      "selector": "#claude-setup-demo iframe",
-      "reason": "Approved production placement for this Relay MCP demonstration.",
-      "files": {
-        "/assets/relay-mcp/claude-add-connector-no-made-up-005b719b/index.html": "005b719b0666a542c98769a52441c7cb871f26e4dcb2b8641f57c5d8f2b4c304"
-      }
-    }
   ]
 }
