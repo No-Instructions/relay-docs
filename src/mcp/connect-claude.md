@@ -35,7 +35,7 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 {{ responsiveClipFigure("claude-iphone-app-demo", connectClaudeClips.iphoneCustom.desktop, connectClaudeClips.iphoneCustom.phone, "Add Relay as a custom connector in the Claude iPhone app") }}
 
 1. In the Claude app, open the sidebar and tap your account at the bottom to open **Settings**. Under **App**, tap **Connectors**.
-2. Tap **+**, then **Add custom connector**.
+2. In the top right, tap **+**, then **Add custom connector**.
 3. Type **Relay** in **Name**, and paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **MCP server URL**. Tap **Continue**, then **Add**.
 
    {% set still = { name: 'claude-ios-add-custom-connector-filled', alt: 'The Add custom connector form with Relay in Name and the MCP server URL filled in. Continue is below the fields.', width: 360, overlays: [{ target: 'url', badge: 3, copy: 'https://mcp.relay.md/mcp', label: 'Copy the MCP server URL from the form' }, { target: 'continue', ring: true }] } %}{% include 'ui-still.njk' %}
