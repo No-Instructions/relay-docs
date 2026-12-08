@@ -36,7 +36,10 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 1. In the Claude app, open the sidebar and tap your account at the bottom to open **Settings**. Under **App**, tap **Connectors**.
 2. Tap **+**, then **Add custom connector**.
-3. Enter `Relay` in **Name** and `https://mcp.relay.md/mcp` in **MCP server URL**. Tap **Continue**. Leave **Sign in now** and **Use Claude’s published identity** selected, then scroll down and tap **Add**.
+3. Type **Relay** in **Name**, and paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **MCP server URL**. Tap **Continue**, then **Add**.
+
+   <!-- Filled iPhone connector form still. Place the numbered copy badge on MCP server URL here. -->
+
 4. When your iPhone asks to let Claude sign in, tap **Continue**. Sign in to Relay, [choose what Claude can access](#allow-claude-to-access-relay), and tap **Allow access**. **Relay** then appears under **Connectors**.
 
 On Claude Free you can add one custom connector. If you already use it, [add Relay from your computer](#on-your-computer) instead.
@@ -49,7 +52,7 @@ On Claude Free you can add one custom connector. If you already use it, [add Rel
 
 ### From your computer
 
-1. Open the [Relay.md listing in Claude](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p). In the desktop app, open **Plugins**, search for `relay.md`, and select **Relay.md** by **Relay**.
+1. Open the [Relay.md listing in Claude](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p). Or, in the desktop app, open **Plugins** from the left sidebar, search for `relay.md`, and select **Relay.md** by **Relay**.
 2. Select **Add**.
 3. If prompted, sign in to Relay. Select **Allow access**.
 4. If you started in the desktop app, [finish connecting in your browser](#in-the-claude-desktop-app). Back in Claude, select **Try in chat**. <!-- [UNVERIFIED: Confirm that the desktop app shows Try in chat on the Relay.md listing after setup.] -->

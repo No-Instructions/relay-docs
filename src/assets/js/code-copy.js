@@ -1,27 +1,20 @@
-// A Copy button on every code block in a docs page. The button sits over the block's top right corner
-// and copies the block's text exactly as written.
+// Copy full code blocks and explicitly marked inline values.
 (function () {
-  var blocks = document.querySelectorAll('.doc-content pre');
-  if (!blocks.length || !navigator.clipboard) return;
-  blocks.forEach(function (pre) {
-    if (pre.closest('.code-block')) return;
-    var wrap = document.createElement('div');
-    wrap.className = 'code-block';
-    pre.parentNode.insertBefore(wrap, pre);
-    wrap.appendChild(pre);
+  if (!navigator.clipboard) return;
+
+  function addCopyButton(container, code, label) {
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'code-block__copy';
     button.textContent = 'Copy';
-    button.setAttribute('aria-label', 'Copy this code');
+    button.setAttribute('aria-label', label);
     var status = document.createElement('span');
     status.className = 'visually-hidden';
     status.setAttribute('aria-live', 'polite');
-    wrap.appendChild(button);
-    wrap.appendChild(status);
+    container.appendChild(button);
+    container.appendChild(status);
     var timer;
     button.addEventListener('click', function () {
-      var code = pre.querySelector('code') || pre;
       navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).then(function () {
         button.textContent = 'Copied';
         button.setAttribute('data-copied', '');
@@ -34,5 +27,19 @@
         }, 1600);
       });
     });
+  }
+
+  document.querySelectorAll('.doc-content pre').forEach(function (pre) {
+    if (pre.closest('.code-block')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'code-block';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    addCopyButton(wrap, pre.querySelector('code') || pre, 'Copy this code');
+  });
+
+  document.querySelectorAll('.doc-content .inline-copy').forEach(function (container) {
+    var code = container.querySelector('code');
+    if (code) addCopyButton(container, code, container.dataset.copyLabel || 'Copy this value');
   });
 })();
