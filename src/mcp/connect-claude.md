@@ -22,7 +22,7 @@ Connect Relay once. It’s then available in every Claude app where you sign in 
 - [Claude Code at claude.ai](https://claude.ai/code).
 - The **Code** tab in Claude for iOS and Claude for Android.
 
-In each chat, if Relay is off, enable it under **+** → **Connectors**. [UNVERIFIED: Confirm whether Relay can be added from the phone app itself, or only on the web and desktop.]
+Set Relay up at claude.ai or in the Claude desktop app. Your phone picks it up the next time you open Claude there. In each chat, if Relay is off, enable it under **+** → **Connectors**.
 
 ## Before you connect
 
