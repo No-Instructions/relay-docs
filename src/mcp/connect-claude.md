@@ -63,7 +63,7 @@ To start in the Claude app, add Relay as a custom connector.
 
 ## Allow Claude to access Relay
 
-1. If Relay asks you to sign in, choose Google, Microsoft, or GitHub. If you don’t have a Relay account, select **Get started** to create one for free. <!-- [UNVERIFIED: Walk through account creation from Get started and confirm it returns to Connect Claude.] -->
+1. If Relay asks you to sign in, choose Google, Microsoft, or GitHub. If you don’t have a Relay account, select **Get started** to create one for free.
 2. On Relay’s **Connect Claude** screen, leave **All my Relays** selected to give Claude access to every Shared Folder you can access, including in Relay Servers you join later. Claude can edit notes you have permission to edit. To limit access to specific Relay Servers or Shared Folders, or to make it read-only, choose **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
 3. Select **Allow access** to return to Claude.
 
@@ -78,6 +78,8 @@ To test with a note you know, open a Claude chat. If Relay is off, enable **Rela
 If Claude shows **Reconnect** after you approve access, see [Claude says Relay didn’t respond](/mcp/claude-says-relay-didnt-respond/).
 
 If your browser shows **Couldn't connect** during setup from Claude for Mac, return to the **Relay.md** listing in the app. To try again, select **Connect** next to **Relay.md** under **Connectors**.
+
+If Relay’s **Connect Claude** screen shows the wrong Relay account, don’t continue. Your account’s email is at the top right of that screen. Sign out at [Relay Console](https://console.relay.md/), then go back to the **Relay.md** listing and select **Connect** to start again with the right account.
 
 ## In the Claude desktop app
 
