@@ -18,7 +18,6 @@ Connect Relay to ChatGPT so it can read and edit notes in the Shared Folders you
 4. Select **Continue to Relay.md**, then sign in to Relay if prompted.
 5. Keep **All my Relays** selected or [choose which folders ChatGPT can access](#allow-chatgpt-to-access-relay). Select **Allow access**, then ask ChatGPT to read a note with Relay.md selected.
 
-<!-- [UNVERIFIED: Connect once with ChatGPT's default settings on production and confirm it reaches Connected.] -->
 <!-- [UNVERIFIED: Confirm the Continue to Relay.md label the default OAuth fields and Relay consent screen, and whether ChatGPT requires a separate Install step.] -->
 
 ## Allow ChatGPT to access Relay
