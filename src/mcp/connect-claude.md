@@ -10,25 +10,19 @@ If you already connected Relay, [check the connection](#check-the-connection).
 
 ## Use Relay in your Claude apps
 
-Connect Relay once at claude.ai or in the Claude desktop app. Relay is available in these apps when you sign in with the same Claude account, including on your phone.
+Connect Relay once. It’s then available in every Claude app where you sign in with the same Claude account, including on your phone:
 
 - [Claude chat at claude.ai](https://claude.ai/new).
-- Claude chat in the Claude desktop app for Mac, Windows, and Linux (beta). [UNVERIFIED: Confirm Relay in desktop chat on Windows and Linux.]
-- Claude chat in Claude for iOS and Claude for Android. [UNVERIFIED: Confirm Relay appears in a chat on each phone after setup on the web or desktop.]
-- Claude Cowork at claude.ai, in the Claude desktop app for Mac, Windows, and Linux (beta), and in Claude for iOS and Claude for Android, if your plan includes Cowork on that device. [UNVERIFIED: Read a Relay note in Cowork on the web, on Mac, Windows, and Linux, and on both phones.]
-- Claude Code in the terminal, in VS Code, and in JetBrains IDEs. [UNVERIFIED: Confirm the same Relay connection in VS Code and JetBrains.]
-- Claude Code in the Claude desktop app for Mac, Windows, and Linux (beta), in local and SSH sessions. [UNVERIFIED: Confirm Relay in desktop Code on Mac, Windows, and Linux, in local and SSH sessions.]
-- [Claude Code at claude.ai](https://claude.ai/code) and the **Code** tab in Claude for iOS and Claude for Android. [UNVERIFIED: Confirm Relay in a cloud session and a Remote Control session on the web and both phones.]
-- Claude in Chrome when the side panel runs Cowork. [UNVERIFIED: Read a Relay note in the Cowork side panel.]
-- Claude for Excel, Word, PowerPoint, and Outlook when you sign in with your Claude account and your organization enables Relay. [UNVERIFIED: Confirm the same Relay connection appears in all four Microsoft 365 add-ins.]
+- Claude chat in the Claude desktop app, on Mac, Windows, and Linux.
+- Claude chat in Claude for iOS and Claude for Android.
+- Claude Cowork at claude.ai, in the Claude desktop app, and in Claude for iOS and Claude for Android.
+- Claude Code in the terminal.
+- Claude Code in VS Code and in JetBrains IDEs.
+- Claude Code in the Claude desktop app.
+- [Claude Code at claude.ai](https://claude.ai/code).
+- The **Code** tab in Claude for iOS and Claude for Android.
 
-In each chat, if Relay is off, enable it under **+** → **Connectors**. Adding a custom connector from the phone app is in beta. On Claude’s Free plan, you can add one custom connector.
-
-### Check for extra setup
-
-- If you use Claude Code with an API key or through Amazon Bedrock, Google Vertex AI, or Microsoft Foundry, use the [direct setup command](/mcp/connect-claude-code/#add-relay-in-claude-code).
-- If you use the Claude API or Claude Agent SDK with an API key, configure Relay separately in your integration.
-- If you use Claude through a Team or Enterprise workspace, an owner may need to add or allow Relay before you connect. See [Workspace accounts](#workspace-accounts).
+In each chat, if Relay is off, enable it under **+** → **Connectors**. [UNVERIFIED: Confirm whether Relay can be added from the phone app itself, or only on the web and desktop.]
 
 ## Before you connect
 
