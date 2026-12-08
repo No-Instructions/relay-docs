@@ -33,8 +33,8 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 ### From your computer
 
 1. Open the [Relay.md listing in Claude.ai](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p).
-2. Select **Add**.
-3. If prompted, sign in to Relay. Select **Allow access**.
+2. Select **Add** (in the top right).
+3. If prompted, sign in to Relay. [Choose Claude’s access level](#allow-claude-to-access-relay). Select **Allow access**.
 4. Back in Claude, select **Try in chat**.
 
 **Relay.md** then shows **Connected**.
@@ -48,7 +48,7 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 1. In the desktop app, open **Plugins** from the left sidebar, search for `relay.md`, and select **Relay.md** by **Relay**.
 2. Select **Add**. Claude says **Finish connecting Relay.md in your browser** and opens your browser.
-3. In the browser, sign in to Relay if prompted, and select **Allow access**.
+3. In the browser, sign in to Relay if prompted, [choose Claude’s access level](#allow-claude-to-access-relay), and select **Allow access**.
 4. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
 
 Back in the app, **Relay.md** shows **Connected**.
