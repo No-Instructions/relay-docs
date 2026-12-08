@@ -59,7 +59,7 @@ To start in the Claude app, add Relay as a custom connector.
 2. At the top of the listing, select **Add**, then [allow Claude to access Relay](#allow-claude-to-access-relay).
 3. Back on the listing, look for **Added** at the top and **Connected** next to **Relay.md** under **Connectors**.
 
-<!-- [UNVERIFIED: Confirm whether a Free account can add the Relay directory listing.] -->
+You can add Relay from the directory on any Claude plan, including Free.
 
 ## Allow Claude to access Relay
 
