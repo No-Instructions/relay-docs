@@ -66,7 +66,7 @@ If you can’t find Relay in the directory, or your workspace allows custom conn
 
    <!-- Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. -->
 
-If Relay already works as a custom connector, you can keep using it. If you want to switch to the directory listing, remove the custom connector first so **Relay.md** appears in search. <!-- [UNVERIFIED: Confirm whether adding the directory listing reuses the custom connector, prompts for a change, or creates another entry.] -->
+If Relay already works as a custom connector, you can keep using it. If you want to switch to the directory listing, remove the custom connector first so **Relay.md** appears in search.
 
 ## Allow Claude to access Relay
 
