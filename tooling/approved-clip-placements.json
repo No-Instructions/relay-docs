@@ -180,5 +180,18 @@
         "/assets/relay-mcp/list-notes-sidebar-only-7f0cf057/index.html": "7f0cf057c29a72091c6ad16e5c23049b997ec2aaac08f15405533cdff62b7bc2"
       }
     }
+  ],
+  "/mcp/connect-claude/": [
+    {
+      "selector": "#claude-computer-custom-demo iframe",
+      "reason": "Independent sealed review passed for Claude custom connector build 85a043dac86b, desktop and compact.",
+      "variants": {
+        "desktop": "/assets/relay-mcp/relay-mcp-claude-add-connector-85a043da/index.html",
+        "phone": "/assets/relay-mcp/relay-mcp-claude-add-connector-85a043da/index.html"
+      },
+      "files": {
+        "/assets/relay-mcp/relay-mcp-claude-add-connector-85a043da/index.html": "5245d1a9bf7d21b9213f850e6abc260376b58e15bfa4647ccea75d0d387ca70c"
+      }
+    }
   ]
 }
