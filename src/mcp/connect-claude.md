@@ -144,7 +144,15 @@ If your Claude workspace manages plugins centrally, ask an Owner or Primary Owne
 
 ## In Claude Code
 
-Sign in to Claude Code with the same Claude account and run `/mcp`. If you added the custom connector on your computer, look for **claude.ai Relay.md** among the **claude.ai** connectors. <!-- [UNVERIFIED: Confirm the group, name, and connection status that /mcp shows for the directory install.] --> <!-- [UNVERIFIED: Confirm how /mcp lists a custom connector added in the phone app.] -->
+To add Relay in Claude Code, paste this request into Claude Code on a Mac or Linux:
+
+```text
+Add the Relay MCP server and sign me in. Run `claude mcp add -s user --transport http relay https://mcp.relay.md/mcp`. Then run the sign-in in the background and give me the sign-in link it prints: on macOS `script -q /dev/null claude mcp login relay`, on Linux `script -qec "claude mcp login relay" /dev/null`.
+```
+
+Relay opens in your browser. Sign in, choose what Claude Code can access, and select **Allow access**. Then exit with `/exit` and run `claude --continue` in the same folder. For scopes and checks, see [Connect Claude Code](/mcp/connect-claude-code/).
+
+If you already added Relay in Claude, Claude Code signed in with the same Claude account has it too. Run `/mcp` and look for **claude.ai Relay.md** among the **claude.ai** connectors. <!-- [UNVERIFIED: Confirm the group, name, and connection status that /mcp shows for the directory install.] --> <!-- [UNVERIFIED: Confirm how /mcp lists a custom connector added in the phone app.] -->
 
 {% set still = { name: 'claude-code-mcp-servers-relay', alt: 'Claude Code’s /mcp screen, Manage MCP servers, with one server under claude.ai: claude.ai Relay.md, connected, 4 tools.', width: 500, overlays: [{ target: 'relay-md-row', ring: true }] } %}{% include 'ui-still.njk' %}
 
