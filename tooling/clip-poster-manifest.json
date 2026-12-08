@@ -644,41 +644,5 @@
         ]
       }
     }
-  },
-  "/mcp/connect-claude/": {
-    "/assets/relay-mcp/relay-mcp-claude-add-connector-85a043da/index.html": {
-      "1280-light": {
-        "url": "/assets/clip-posters/5245d1a9bf7d21b9213f850e6abc260376b58e15bfa4647ccea75d0d387ca70c-700x437-light.webp",
-        "sha256": "17ac48d6e91c801aecfc7aecd506f6fee91ff004fc7dd5480c041e00aa88dcd1",
-        "size": [
-          700,
-          437
-        ]
-      },
-      "1280-dark": {
-        "url": "/assets/clip-posters/5245d1a9bf7d21b9213f850e6abc260376b58e15bfa4647ccea75d0d387ca70c-700x437-dark.webp",
-        "sha256": "2ab120ffdf140a1004dc864c1d7e6096efa0fb242a2b7d72ce036d9592a26cde",
-        "size": [
-          700,
-          437
-        ]
-      },
-      "390-light": {
-        "url": "/assets/clip-posters/5245d1a9bf7d21b9213f850e6abc260376b58e15bfa4647ccea75d0d387ca70c-358x448-light.webp",
-        "sha256": "b234609d5c5fa2d9c29489b5ca6e67aced6b12075846c21ec751c76d3fda4e8d",
-        "size": [
-          358,
-          448
-        ]
-      },
-      "390-dark": {
-        "url": "/assets/clip-posters/5245d1a9bf7d21b9213f850e6abc260376b58e15bfa4647ccea75d0d387ca70c-358x448-dark.webp",
-        "sha256": "d25edfee036e6e38041c4374ff831b5774e303c76b7b9fad3b103e15a3043d42",
-        "size": [
-          358,
-          448
-        ]
-      }
-    }
   }
 }

@@ -8,13 +8,7 @@ connectClaudeClips:
   computerDirectory: {}
   iphoneCustom: {}
   macDirectory: {}
-  computerCustom:
-    desktop:
-      source: /assets/relay-mcp/relay-mcp-claude-add-connector-85a043da/index.html
-      ratio: "700 / 437"
-    phone:
-      source: /assets/relay-mcp/relay-mcp-claude-add-connector-85a043da/index.html
-      ratio: "360 / 450"
+  computerCustom: {}
 ---
 
 Connect Relay to Claude so Claude can read and edit notes in the Relay Servers and Shared Folders you choose.
@@ -91,19 +85,19 @@ If you can’t find Relay in the directory, or your workspace allows custom conn
 
 1. Open Claude’s [Plugins page](https://claude.ai/plugins). In the top right, select **Add**, then **Add custom connector**.
 
-   {% set still = { name: 'claude-plugins-add-menu', alt: 'Claude’s Plugins page with the Add menu open. Add custom connector is the second item.', width: 674, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-connector', ring: true }] } %}{% include 'ui-still.njk' %}
+   {% set still = { name: 'claude-plugins-add-menu', alt: 'Claude’s Plugins page with the Add menu open. Add custom connector is the second item.', width: 545, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-connector', ring: true }] } %}{% include 'ui-still.njk' %}
 
 2. In **Server URL**, enter `https://mcp.relay.md/mcp`, then select **Continue**.
 
-   {% set still = { name: 'claude-add-custom-connector-filled', alt: 'Claude’s Add custom connector dialog with the Relay endpoint in Server URL and Continue at the bottom right.', width: 716, overlays: [{ target: 'url', copy: 'https://mcp.relay.md/mcp', label: 'Copy the Relay server URL' }, { target: 'continue', ring: true }] } %}{% include 'ui-still.njk' %}
+   <!-- Refreshed still slots. Use claude-add-custom-connector-url and claude-add-custom-connector-filled for the URL-only form. -->
 
 3. The settings screen fills in **Name** as `Relay.md`. Keep **Sign-in method** set to **OAuth**, marked **Detected**, and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Select **Add**.
 
-   {% set still = { name: 'claude-add-custom-connector-settings', alt: 'Claude’s settings show Relay.md, OAuth marked Detected, and Claude’s OAuth client (CIMD). Add is at the bottom right.', width: 716, overlays: [{ target: 'sign-in-method', ring: true }, { target: 'oauth-client', ring: true }, { target: 'add', ring: true }] } %}{% include 'ui-still.njk' %}
+   <!-- Refreshed still slot. Use claude-add-custom-connector-settings for the OAuth settings. -->
 
 4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Claude returns to **Plugins** and shows **Connected to Relay.md.** Find **Relay.md** under **Your plugins**.
 
-   {% set still = { name: 'claude-connected-to-relay', alt: 'Claude’s Plugins page with Relay.md under Your plugins and the Connected to Relay.md. message.', width: 830, overlays: [{ target: 'relay-row', ring: true }] } %}{% include 'ui-still.njk' %}
+   <!-- Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. -->
 
 If Relay already works as a custom connector, you can keep using it. If you want to switch to the directory listing, remove the custom connector first so **Relay.md** appears in search.
 
@@ -112,7 +106,7 @@ If Relay already works as a custom connector, you can keep using it. If you want
 1. If Relay asks you to sign in, choose Google, Microsoft, or GitHub. If you don’t have a Relay account, select **Get started** to create one for free.
 2. On Relay’s **Connect Claude** screen, leave **All my Relays** selected to give Claude access to every Shared Folder you can access, including in Relay Servers you join later. Claude can edit notes you have permission to edit. To limit access to specific Relay Servers or Shared Folders, or to make it read-only, choose **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
 
-   {% set still = { name: 'relay-connect-claude-consent', alt: 'Relay’s Connect Claude screen with All my Relays selected and the Allow access button.', width: 656 } %}{% include 'ui-still.njk' %}
+   {% set still = { name: 'relay-connect-claude-consent', alt: 'Relay’s Connect Claude screen with All my Relays selected and the Allow access button.', width: 704 } %}{% include 'ui-still.njk' %}
 
 3. Select **Allow access** to return to Claude.
 
@@ -173,5 +167,3 @@ If Relay is missing, run `/status` to check which account you’re using. A sess
 
 {% set currentRelayApp = "claude" %}
 {% include "relay-mcp-next-steps.njk" %}
-
-{% include "ui-still-copy-script.njk" %}
