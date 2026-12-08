@@ -49,16 +49,22 @@ On Claude Free you can add one custom connector. If you already use it, [add Rel
 
 ### From your computer
 
-1. In Claude, open **Plugins**, search for `relay.md`, and select **Relay.md** by **Relay**. In a browser, you can also open the [Relay.md listing](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p) directly.
+1. Open the [Relay.md listing in Claude](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p). In the desktop app, open **Plugins**, search for `relay.md`, and select **Relay.md** by **Relay**.
 2. Select **Add**.
 3. If prompted, sign in to Relay. Select **Allow access**.
-4. Back in Claude, select **Try in chat**. <!-- [UNVERIFIED: Confirm that the desktop app shows Try in chat on the Relay.md listing after setup.] -->
+4. If you started in the desktop app, [finish connecting in your browser](#in-the-claude-desktop-app). Back in Claude, select **Try in chat**. <!-- [UNVERIFIED: Confirm that the desktop app shows Try in chat on the Relay.md listing after setup.] -->
 
 **Relay.md** then shows **Connected**.
 
-When you start in the Claude desktop app, finish in your browser by selecting **Connect and open desktop app**, then **Open Claude** when prompted.
-
 <!-- Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. -->
+
+#### In the Claude desktop app
+
+{{ responsiveClipFigure("claude-mac-app-demo", connectClaudeClips.macDirectory.desktop, connectClaudeClips.macDirectory.phone, "Add Relay from the directory in Claude for Mac") }}
+
+1. When Claude says **Finish connecting Relay.md in your browser**, [allow Claude to access Relay](#allow-claude-to-access-relay) in the browser.
+2. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
+3. Back in the app, look for **Added** at the top of the listing and **Connected** next to **Relay.md** under **Connectors**.
 
 <span id="in-claude-code"></span>
 
@@ -77,6 +83,34 @@ If you already added Relay in Claude, Claude Code signed in with the same Claude
 {% set still = { name: 'claude-code-mcp-servers-relay', alt: 'Claude Code’s /mcp screen, Manage MCP servers, with one server under claude.ai: claude.ai Relay.md, connected, 4 tools.', width: 500, overlays: [{ target: 'relay-md-row', ring: true }] } %}{% include 'ui-still.njk' %}
 
 If Relay is missing, run `/status` to check which account you’re using. A session signed in with an API key doesn’t inherit connectors from your Claude account. For more information, see [Use MCP servers from claude.ai](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai).
+
+<span id="add-relay-as-a-custom-connector-on-your-computer"></span>
+
+### As a custom connector
+
+{{ responsiveClipFigure("claude-computer-custom-demo", connectClaudeClips.computerCustom.desktop, connectClaudeClips.computerCustom.phone, "Add Relay as a custom connector in Claude on a computer") }}
+
+If you can’t add Relay from the directory, for example because your workspace blocks the listing, add it as a custom connector.
+
+1. Open Claude’s [Plugins page](https://claude.ai/plugins). In the top right, select **Add**, then **Add custom connector**.
+
+   {% set still = { name: 'claude-plugins-add-menu', alt: 'Claude’s Plugins page with the Add menu open. Add custom connector is the second item.', width: 545, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-connector', ring: true }] } %}{% include 'ui-still.njk' %}
+
+2. In **Server URL**, enter `https://mcp.relay.md/mcp`, then select **Continue**.
+
+   <!-- Refreshed still slots. Use claude-add-custom-connector-url and claude-add-custom-connector-filled for the URL-only form. -->
+
+3. Keep **Sign-in method** set to **OAuth**, marked **Detected**, and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Select **Add**.
+
+   <!-- Refreshed still slot. Use claude-add-custom-connector-settings for the OAuth settings. -->
+
+4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Find **Relay.md** under **Your plugins**.
+
+   <!-- Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. -->
+
+If you add Relay as a custom connector from the desktop app, select **Continue connecting** when your browser asks **Finish connecting a connector?** Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). When your browser shows **Connected**, select **Open Claude** to return to the app and find **Relay.md**.
+
+If Relay already works as a custom connector, you can keep using it. If you want to switch to the directory listing, remove the custom connector first so **Relay.md** appears in search.
 
 ## Allow Claude to access Relay
 
@@ -105,7 +139,9 @@ If your browser shows **Couldn't connect** during setup from Claude for Mac, ret
 
 Check the email at the top right of Relay’s **Connect Claude** screen. If it shows the wrong Relay account, don’t continue. Sign out at [Relay Console](https://console.relay.md/), then go back to the **Relay.md** listing and select **Connect** to start again with the right account.
 
-## Use Relay in your Claude apps
+<span id="use-relay-in-your-claude-apps"></span>
+
+## Add once, use it in every Claude app
 
 Connect Relay once, then use it in these apps with the same Claude account.
 
@@ -118,43 +154,6 @@ Connect Relay once, then use it in these apps with the same Claude account.
 - The **Code** tab in Claude for iOS and Claude for Android
 
 To use the same notes in ChatGPT, see [Connect ChatGPT](/mcp/connect-chatgpt/).
-
-## In the Claude desktop app
-
-{{ responsiveClipFigure("claude-mac-app-demo", connectClaudeClips.macDirectory.desktop, connectClaudeClips.macDirectory.phone, "Add Relay from the directory in Claude for Mac") }}
-
-If you added Relay in a browser, sign in to the Claude desktop app with the same Claude account. To add Relay from Claude for Mac, use the directory in the app.
-
-1. In the sidebar, open **Plugins**. Search for Relay and select the connector named **Relay.md**.
-2. Select **Add** at the top. When Claude says **Finish connecting Relay.md in your browser**, [allow Claude to access Relay](#allow-claude-to-access-relay) in the browser.
-3. On Claude’s **One last check** screen, select **Connect and open desktop app**. When your browser asks **Open Claude?**, select **Open Claude**.
-4. Back in the app, look for **Added** at the top of the listing and **Connected** next to **Relay.md** under **Connectors**.
-
-If you add Relay as a custom connector from the desktop app, select **Continue connecting** when your browser asks **Finish connecting a connector?** Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). When your browser shows **Connected**, select **Open Claude** to return to the app and find **Relay.md**.
-
-## Add Relay as a custom connector on your computer
-
-{{ responsiveClipFigure("claude-computer-custom-demo", connectClaudeClips.computerCustom.desktop, connectClaudeClips.computerCustom.phone, "Add Relay as a custom connector in Claude on a computer") }}
-
-If you can’t find Relay in the directory, or your workspace allows custom connectors but blocks the listing, add Relay by URL.
-
-1. Open Claude’s [Plugins page](https://claude.ai/plugins). In the top right, select **Add**, then **Add custom connector**.
-
-   {% set still = { name: 'claude-plugins-add-menu', alt: 'Claude’s Plugins page with the Add menu open. Add custom connector is the second item.', width: 545, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-connector', ring: true }] } %}{% include 'ui-still.njk' %}
-
-2. In **Server URL**, enter `https://mcp.relay.md/mcp`, then select **Continue**.
-
-   <!-- Refreshed still slots. Use claude-add-custom-connector-url and claude-add-custom-connector-filled for the URL-only form. -->
-
-3. Keep **Sign-in method** set to **OAuth**, marked **Detected**, and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Select **Add**.
-
-   <!-- Refreshed still slot. Use claude-add-custom-connector-settings for the OAuth settings. -->
-
-4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Find **Relay.md** under **Your plugins**.
-
-   <!-- Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. -->
-
-If Relay already works as a custom connector, you can keep using it. If you want to switch to the directory listing, remove the custom connector first so **Relay.md** appears in search.
 
 ## Claude plans and workspace accounts
 
