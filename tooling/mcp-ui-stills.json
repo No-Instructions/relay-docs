@@ -581,60 +581,6 @@
    }
   },
   {
-   "name": "chatgpt-plugins",
-   "theme": "light",
-   "file": "chatgpt-plugins-light.png",
-   "sha256": "9db483c3f0b534d4f3d9ac968dadaf8b3c0300f559e3d97a0be19e8b0e5b7d2e",
-   "layer": "chatgpt-web/2026-11-26",
-   "screen": "chatgpt-plugins",
-   "state": "Plugins page",
-   "transientState": null,
-   "width": 1040,
-   "height": 400,
-   "pixelRatio": 2,
-   "targets": {
-    "add": {
-     "x": 915.33,
-     "y": 40,
-     "width": 76.67,
-     "height": 36,
-     "fraction": {
-      "x": 0.88012,
-      "y": 0.1,
-      "width": 0.07372,
-      "height": 0.09
-     }
-    }
-   }
-  },
-  {
-   "name": "chatgpt-plugins",
-   "theme": "dark",
-   "file": "chatgpt-plugins-dark.png",
-   "sha256": "6e65b2d27a2079e75b7e5ea62b46840c006ce69aa885925ccbde959b5fd3ab8f",
-   "layer": "chatgpt-web/2026-11-26",
-   "screen": "chatgpt-plugins",
-   "state": "Plugins page",
-   "transientState": null,
-   "width": 1040,
-   "height": 400,
-   "pixelRatio": 2,
-   "targets": {
-    "add": {
-     "x": 915.33,
-     "y": 40,
-     "width": 76.67,
-     "height": 36,
-     "fraction": {
-      "x": 0.88012,
-      "y": 0.1,
-      "width": 0.07372,
-      "height": 0.09
-     }
-    }
-   }
-  },
-  {
    "name": "chatgpt-plugins-add-menu",
    "theme": "light",
    "file": "chatgpt-plugins-add-menu-light.png",

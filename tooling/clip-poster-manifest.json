@@ -682,34 +682,34 @@
     }
   },
   "/mcp/connect-chatgpt/": {
-    "/assets/relay-mcp/chatgpt-add-server-ghost-text-fixed-ae5ceae6/index.html": {
+    "/assets/relay-mcp/relay-mcp-chatgpt-add-server-v2-c02dfb52/index.html": {
       "1280-light": {
-        "url": "/assets/clip-posters/02ea0bc11e797b3dfbde2c3237c8205a0b74252e79c388856b763feed03f308f-700x437-light.webp",
-        "sha256": "40754f6400c062be42429afc616a18bd6c7c0a5b78489d06ac214d1e697ee68c",
+        "url": "/assets/clip-posters/232ff532a8b8f1d8f0debce4da68034800256fe387c6c5f31bf3580734773529-700x437-light.webp",
+        "sha256": "6b653978bb0397deb6e14b2edf41ef25c989518b8f336de2c35956473ba25af3",
         "size": [
           700,
           437
         ]
       },
       "1280-dark": {
-        "url": "/assets/clip-posters/02ea0bc11e797b3dfbde2c3237c8205a0b74252e79c388856b763feed03f308f-700x437-dark.webp",
-        "sha256": "eb6485be68fa153105143afd0340d7c7d5fdf5f53502368dfb174d1613633ade",
+        "url": "/assets/clip-posters/232ff532a8b8f1d8f0debce4da68034800256fe387c6c5f31bf3580734773529-700x437-dark.webp",
+        "sha256": "2180fada835ab5d00311156b669c734c49bda7fb6f9688de0635fc164bde81c6",
         "size": [
           700,
           437
         ]
       },
       "390-light": {
-        "url": "/assets/clip-posters/02ea0bc11e797b3dfbde2c3237c8205a0b74252e79c388856b763feed03f308f-358x448-light.webp",
-        "sha256": "d18fe8ef68bebf3db3d03a6c8df082a5bfbe8337902262dfee7eee538fb33a97",
+        "url": "/assets/clip-posters/232ff532a8b8f1d8f0debce4da68034800256fe387c6c5f31bf3580734773529-358x448-light.webp",
+        "sha256": "448c0e4f5d0d2b05ec2e6197d22fded1141740b08229d23c0dbd02461f487c5a",
         "size": [
           358,
           448
         ]
       },
       "390-dark": {
-        "url": "/assets/clip-posters/02ea0bc11e797b3dfbde2c3237c8205a0b74252e79c388856b763feed03f308f-358x448-dark.webp",
-        "sha256": "b73f74a4705a1d5717306dceba8726b63be18852a612bebd84b122570da1098d",
+        "url": "/assets/clip-posters/232ff532a8b8f1d8f0debce4da68034800256fe387c6c5f31bf3580734773529-358x448-dark.webp",
+        "sha256": "dc1208c63afd2065236c9696d31834cff28102880c92295f227f0a8ec76c2129",
         "size": [
           358,
           448

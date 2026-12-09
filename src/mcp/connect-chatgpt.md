@@ -9,7 +9,7 @@ hideInlineToc: true
 Connect Relay to ChatGPT so it can read and edit notes in the Shared Folders you choose.
 
 {% from "responsive-clip.njk" import responsiveClipFigure %}
-{% set chatgptSetup = "/assets/relay-mcp/chatgpt-add-server-ghost-text-fixed-ae5ceae6/index.html" %}
+{% set chatgptSetup = "/assets/relay-mcp/relay-mcp-chatgpt-add-server-v2-c02dfb52/index.html" %}
 
 {{ responsiveClipFigure("chatgpt-setup-demo", { source: chatgptSetup, ratio: "700 / 437" }, { source: chatgptSetup, ratio: "360 / 450" }, "Add Relay as a custom MCP server in ChatGPT and allow access") }}
 
