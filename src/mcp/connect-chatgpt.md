@@ -30,7 +30,7 @@ Add Relay to ChatGPT on a computer. ChatGPT can't add it from a phone.
 
    {% set still = { name: 'chatgpt-plugins-add-menu', alt: 'The Add menu with Add custom MCP server.', width: 1040, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-mcp-server', ring: true }] } %}{% include 'ui-still.njk' %}
 
-2. Type **Relay.md** in **Name**. Under **Connection**, paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **Server URL**. Leave **Authentication** set to **OAuth**.
+2. Type **Relay.md** in **Name**. ChatGPT doesn’t accept the name `Relay`, because another app already uses it. Under **Connection**, paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **Server URL**. Leave **Authentication** set to **OAuth**.
 
    <style>.cgpt-icons{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 1.5rem;max-width:600px;font-size:.9rem;line-height:1.45}.cgpt-icons span{flex:1 1 16rem}.cgpt-icons img{display:block;width:56px;height:56px;border-radius:12px;border:1px solid rgba(9,9,11,.15)}</style>
    <p class="cgpt-icons"><span>Optional: to give the plugin Relay’s icon, save one of these and select it under <strong>Icon</strong> before you create the plugin. We haven’t found a way to change the icon afterward.</span><a href="/assets/relay-mcp/relay-icon-on-black-256.png" download><img src="/assets/relay-mcp/relay-icon-on-black-256.png" alt="Relay icon, white on black" width="256" height="256"></a><a href="/assets/relay-mcp/relay-icon-on-white-256.png" download><img src="/assets/relay-mcp/relay-icon-on-white-256.png" alt="Relay icon, black on white" width="256" height="256"></a></p>
