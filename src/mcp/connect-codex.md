@@ -37,3 +37,6 @@ Open a new Codex session and run `/mcp` to check that `{{ codexMcp.serverName }}
 If Relay says “You need a Shared Folder you can edit,” create one in [Relay Console](https://console.relay.md/relays) and connect again.
 
 For anything else, ask in [Relay’s Discord](https://discord.relay.md).
+
+{% set currentRelayApp = "codex" %}
+{% include "relay-mcp-next-steps.njk" %}

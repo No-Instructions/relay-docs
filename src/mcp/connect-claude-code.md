@@ -40,3 +40,6 @@ The request adds Relay with `-s user`, so it’s available to you in every folde
 | `-s user` | You, in every folder. |
 | `-s local` | You, only in the folder where you ran the command. |
 | `-s project` | Everyone who works in the project, through a shared `.mcp.json` file. |
+
+{% set currentRelayApp = "claude-code" %}
+{% include "relay-mcp-next-steps.njk" %}

@@ -8,6 +8,9 @@ You can set up several Relay Servers from one account, up to 25, and each has it
 
 {% if currentRelayApp == "overview" -%}
 - Start with one of the [connection guides](#connect-your-assistants). To use the same notes from your computer or phone, see the app list in the guide for your assistant.
+{% elif currentRelayApp == "codex" or currentRelayApp == "claude-code" -%}
+- Connect another assistant to the same notes. See the [Claude guide](/mcp/connect-claude/), the [ChatGPT guide](/mcp/connect-chatgpt/), or {% if currentRelayApp == "codex" %}[Connect Claude Code](/mcp/connect-claude-code/){% else %}[Connect Codex](/mcp/connect-codex/){% endif %}.
+- To use the same notes on your computer and phone, see {% if currentRelayApp == "codex" %}[Add once, use it in every ChatGPT app](/mcp/connect-chatgpt/#use-relay-in-your-chatgpt-apps){% else %}[Add once, use it in every Claude app](/mcp/connect-claude/#use-relay-in-your-claude-apps){% endif %}.
 {% else -%}
 - Connect another assistant to the same notes. {% if currentRelayApp == "claude" %}Use the [ChatGPT guide](/mcp/connect-chatgpt/) or [connect Claude Code](/mcp/connect-claude-code/).{% else %}Use the [Claude guide](/mcp/connect-claude/) or [connect Claude Code](/mcp/connect-claude-code/).{% endif %} To add Relay in the Codex CLI, see [Connect Codex](/mcp/connect-codex/).
 - Use the same notes on your computer and phone. See [the app list above](#use-relay-in-your-{{ currentRelayApp }}-apps) for where to use the connection.
