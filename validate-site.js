@@ -33,7 +33,7 @@ const UNLISTED_PATHS = new Set(
 // Directories in _site/ that are not doc pages
 const SKIP_DIRS = new Set(['assets']);
 
-function collectHtmlFiles(dir) {
+function collectHtmlFiles(dir, { includeAssets = false } = {}) {
   const results = [];
 
   function walk(current) {
@@ -43,7 +43,7 @@ function collectHtmlFiles(dir) {
       const topDir = relToSite.split(path.sep)[0];
 
       if (entry.isDirectory()) {
-        if (SKIP_DIRS.has(topDir)) continue;
+        if (!includeAssets && SKIP_DIRS.has(topDir)) continue;
         walk(full);
       } else if (entry.isFile() && entry.name.endsWith('.html')) {
         results.push(full);
@@ -249,15 +249,38 @@ function checkDiscovery({ siteDir = SITE_DIR, navPaths = NAV_PATHS, privateRoute
   return errors;
 }
 
+const workingSlot = /\b(?:still|clip)[\s-]+slots?\b/i;
+const isWorkingComment = text => text.includes('UNVERIFIED') || workingSlot.test(text);
+
+function stripWorkingComments(html) {
+  if (!isWorkingComment(html)) return html;
+  const { load } = require('cheerio');
+  const $ = load(html, { sourceCodeLocationInfo: true });
+  const ranges = [];
+  function visit(node) {
+    if (node.type === 'comment' && isWorkingComment(node.data)) {
+      ranges.push(node.sourceCodeLocation);
+    }
+    for (const child of node.children || []) visit(child);
+  }
+  visit($.root()[0]);
+  for (const { startOffset, endOffset } of ranges.sort((a, b) => b.startOffset - a.startOffset)) {
+    html = html.slice(0, startOffset) + html.slice(endOffset);
+  }
+  return html;
+}
+
 // Authoring evidence belongs in private page records, never served HTML comments.
 function checkInternalEvidence(htmlFile, html) {
   const { load } = require('cheerio');
   const $ = load(html);
   const errors = [];
+  const relativeFile = path.relative(SITE_DIR, htmlFile);
+  if (html.includes('UNVERIFIED')) errors.push(`${relativeFile}: UNVERIFIED marker in public HTML`);
   const marker = /^\s*(?:MEASURED|OPEN|REPORTED|SOURCE|VERIFIED)\s*[:\u2014-]|\bthr_[a-z0-9]+\b|\.bb\/thread-storage|\/Users\/[^/]+\/|\/private\/tmp\/|\b(?:Detailed evidence|Evidence in)\b/i;
   function visit(node) {
-    if (node.type === 'comment' && marker.test(node.data)) {
-      errors.push(`${path.relative(SITE_DIR, htmlFile)}: internal authoring evidence in HTML comment`);
+    if (node.type === 'comment' && (workingSlot.test(node.data) || marker.test(node.data))) {
+      errors.push(`${relativeFile}: internal authoring evidence in HTML comment`);
     }
     for (const child of node.children || []) visit(child);
   }
@@ -296,23 +319,30 @@ function main() {
     process.exit(1);
   }
 
-  const htmlFiles = collectHtmlFiles(SITE_DIR);
+  const evidenceOnly = process.argv.includes('--evidence-only');
+  const outputHtml = collectHtmlFiles(SITE_DIR, { includeAssets: true });
+  const htmlFiles = outputHtml.filter(file => !SKIP_DIRS.has(path.relative(SITE_DIR, file).split(path.sep)[0]));
+  const docFiles = new Set(htmlFiles);
   const errors = [];
 
   const idCache = new Map();
-  for (const htmlFile of htmlFiles) {
+  for (const htmlFile of outputHtml) {
     const html = fs.readFileSync(htmlFile, 'utf-8');
-    errors.push(...checkMeta(htmlFile, html));
     errors.push(...checkInternalEvidence(htmlFile, html));
-    errors.push(...checkInternalLinks(htmlFile, html, { idCache }));
+    if (!evidenceOnly && docFiles.has(htmlFile)) {
+      errors.push(...checkMeta(htmlFile, html));
+      errors.push(...checkInternalLinks(htmlFile, html, { idCache }));
+    }
   }
 
-  errors.push(...checkNavCoverage(htmlFiles));
-  const policy = readSourcePolicy();
-  if (require('./products').previewDrafts) for (const route of [...policy.privateRoutes]) {
-    if (require('./products').productForUrl(route)?.draft) policy.privateRoutes.delete(route);
+  if (!evidenceOnly) {
+    errors.push(...checkNavCoverage(htmlFiles));
+    const policy = readSourcePolicy();
+    if (require('./products').previewDrafts) for (const route of [...policy.privateRoutes]) {
+      if (require('./products').productForUrl(route)?.draft) policy.privateRoutes.delete(route);
+    }
+    errors.push(...checkDiscovery(policy));
   }
-  errors.push(...checkDiscovery(policy));
 
   if (errors.length > 0) {
     console.error(`Validation failed (${errors.length} error${errors.length === 1 ? '' : 's'}):`);
@@ -322,6 +352,10 @@ function main() {
     process.exit(1);
   }
 
+  if (evidenceOnly) {
+    console.log(`Authoring evidence checked in ${outputHtml.length} HTML files.`);
+    return;
+  }
   console.log(`Validation passed: ${htmlFiles.length} files checked.`);
   console.log(`  Nav coverage: ${NAV_PATHS.size} required pages, all present.`);
   console.log(`  Unlisted allowlist: ${UNLISTED_PATHS.size} entries.`);
@@ -329,4 +363,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { checkInternalEvidence, checkInternalLinks, checkNavCoverage, checkDiscovery, readSourcePolicy, srcsetUrls };
+module.exports = { checkInternalEvidence, stripWorkingComments, checkInternalLinks, checkNavCoverage, checkDiscovery, readSourcePolicy, srcsetUrls };

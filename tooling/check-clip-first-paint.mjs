@@ -1,4 +1,7 @@
-import { clipContext, clipSelector, launchClipBrowser, themes, widths } from './clip-poster-browser.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { load } from 'cheerio';
+import { clipContext, launchClipBrowser, themes, widths } from './clip-poster-browser.mjs';
 
 const origin = process.env.DOCS_CLIP_ORIGIN || 'http://127.0.0.1:8899';
 const baseline = process.argv.includes('--baseline');
@@ -8,7 +11,8 @@ const routeFilter = process.argv.slice(2).filter(argument => argument.startsWith
 const claudeRoute = '/mcp/connect-claude/';
 const claudeHero = '#claude-directory-quick-start-demo iframe';
 const startupBudgetMs = 1000;
-const cases = [
+const selectorForLocalMedia = '.doc-content iframe[data-clip-poster-frame], .doc-content video';
+const defaultCases = [
   ['/mcp/', '#mcp-hero iframe', [1280]],
   ['/mcp/', '#see-what-it-can-reach-demo iframe'],
   ['/comments/', '.comments-thread-hero iframe'],
@@ -19,40 +23,80 @@ const cases = [
 const browser = await launchClipBrowser('check docs clip handoff at first paint');
 let failed = false;
 
-async function measureStartup(page) {
-  await page.goto(origin + claudeRoute, { waitUntil: 'domcontentloaded' });
-  const sample = await page.waitForFunction(selector => {
-    const frame = document.querySelector(selector);
-    const loaded = window.clipLoadTimes.get(frame);
-    const painted = window.clipPaintTimes.get(frame.parentElement);
-    if (loaded === undefined || painted === undefined) return;
-    const clock = frame.contentWindow.__stageshow?.clock;
-    if (!clock) return;
-
-    // Read the clock directly. Sending a message would change the startup behavior.
-    const time = clock.now();
-    window.clipFirstVisibleClock ??= time;
-    if (time <= window.clipFirstVisibleClock) return;
-    return {
-      loadToHandoffMs: painted - loaded,
-      loadToAdvancingMs: performance.now() - loaded,
-    };
-  }, claudeHero, { timeout: 40000 });
-  return sample.jsonValue();
+function localMediaCases(site) {
+  const cases = [];
+  for (const path of readdirSync(site, { recursive: true }).sort()) {
+    if (path.startsWith('assets/') || !path.endsWith('index.html')) continue;
+    const route = '/' + path.slice(0, -'index.html'.length);
+    if (routeFilter.length && !routeFilter.includes(route)) continue;
+    const html = readFileSync(join(site, path), 'utf8');
+    if (!/<(?:iframe|video)\b/i.test(html)) continue;
+    const $ = load(html);
+    $(selectorForLocalMedia).each((index, element) => {
+      cases.push([route, selectorForLocalMedia + ' >> nth=' + index, widths, element.name === 'video']);
+    });
+  }
+  return cases;
 }
 
-async function measure(page, route, selector) {
+async function measureStartup(page, clip) {
+  const handle = await clip.elementHandle();
+  try {
+    const sample = await page.waitForFunction(element => {
+      const video = element instanceof HTMLVideoElement;
+      const loaded = window.clipLoadTimes.get(element);
+      const painted = window.clipPaintTimes.get(video ? element : element.parentElement);
+      if (loaded === undefined || painted === undefined) return;
+      const clock = video ? null : element.contentWindow.__stageshow?.clock;
+      if (!video && !clock) {
+        const layout = element.hasAttribute('data-clip-desktop') && element.parentElement.clientWidth < 600 ? 'phone' : 'desktop';
+        if (element.getAttribute('data-clip-ready-' + layout) === 'load') {
+          return { playback: 'still', loadToHandoffMs: painted - loaded };
+        }
+        return;
+      }
+
+      // Read the clock directly. Sending a message would change the startup behavior.
+      const time = video ? element.currentTime : clock.now();
+      window.clipFirstVisibleClock ??= time;
+      if (time <= window.clipFirstVisibleClock) return;
+      return {
+        playback: video ? 'video' : 'animation',
+        loadToHandoffMs: painted - loaded,
+        loadToAdvancingMs: performance.now() - loaded,
+      };
+    }, handle, { timeout: 15000 });
+    const result = await sample.jsonValue();
+    await sample.dispose();
+    return result;
+  } catch (error) {
+    return { startupError: error.message.split('\n')[0] };
+  } finally {
+    await handle.dispose();
+  }
+}
+
+async function measure(page, route, selector, { playback, pixels }) {
   const started = performance.now();
   await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
   const clip = page.locator(selector);
-  await clip.evaluate(element => {
+  if (!await clip.isVisible()) return { hidden: true };
+  const source = await clip.evaluate(element => {
     element.scrollIntoView({ block: 'center', behavior: 'instant' });
     if (element instanceof HTMLVideoElement) {
-      element.requestVideoFrameCallback(() => element.setAttribute('data-clip-test-video-painted', ''));
+      element.requestVideoFrameCallback(() => {
+        element.setAttribute('data-clip-test-video-painted', '');
+        window.clipPaintTimes.set(element, performance.now());
+      });
     }
+    return element.getAttribute('src') || element.getAttribute('data-clip-src') ||
+      element.getAttribute('data-clip-' + (element.parentElement.clientWidth < 600 ? 'phone' : 'desktop')) ||
+      element.querySelector('source')?.getAttribute('src');
   });
+  const startup = playback ? measureStartup(page, clip) : Promise.resolve({});
+  if (!pixels) return { source, ...await startup };
   const samples = [];
-  const deadline = baseline ? 2200 : 6000;
+  const deadline = baseline ? 2200 : 10000;
   while (performance.now() - started < deadline) {
     const state = await clip.evaluate(element => {
       const rect = element.getBoundingClientRect();
@@ -79,7 +123,7 @@ async function measure(page, route, selector) {
       pixels: pixels.toString('base64') });
     if (state.painted) break;
   }
-  return page.evaluate(async samples => {
+  const appearance = await page.evaluate(async samples => {
     let poster, live;
     const blankTimes = [];
     let lastBlank = 0;
@@ -147,9 +191,12 @@ async function measure(page, route, selector) {
       firstPaintMs: Math.round(performance.getEntriesByName('first-paint')[0]?.startTime || 0),
     };
   }, samples);
+  return { source, ...appearance, ...await startup };
 }
 
 try {
+  const checks = all ? localMediaCases(process.env.DOCS_CLIP_SITE || '_site') :
+    startupOnly ? [[claudeRoute, claudeHero]] : [...defaultCases, [claudeRoute, claudeHero]];
   for (const width of widths) for (const theme of themes) {
     const context = await clipContext(browser, width, theme);
     try {
@@ -163,6 +210,9 @@ try {
             window.clipLoadTimes.set(frame, performance.now());
           }
         }, true);
+        document.addEventListener('loadeddata', event => {
+          if (event.target instanceof HTMLVideoElement) window.clipLoadTimes.set(event.target, performance.now());
+        }, true);
         new MutationObserver(records => {
           for (const { target } of records) {
             if (target.hasAttribute('data-clip-painted')) window.clipPaintTimes.set(target, performance.now());
@@ -175,32 +225,15 @@ try {
         await route.continue();
       });
       const page = await context.newPage();
-      if (startupOnly || (!baseline && (!routeFilter.length || routeFilter.includes(claudeRoute)))) {
-        const startup = await measureStartup(page);
-        console.log(JSON.stringify({ route: claudeRoute, selector: claudeHero, width, theme, ...startup }));
-        if (startup.loadToAdvancingMs >= startupBudgetMs) failed = true;
-      }
-      if (startupOnly) continue;
-      const checks = all ? cases.filter(([, selector]) => selector.endsWith(' video')) : cases;
-      if (all) {
-        const { default: manifest } = await import('./clip-poster-manifest.json', { with: { type: 'json' } });
-        for (const route of Object.keys(manifest)) {
-          if (routeFilter.length && !routeFilter.includes(route)) continue;
-          await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
-          const count = await page.locator(clipSelector).count();
-          for (let index = 0; index < count; index++) {
-            if (await page.locator(clipSelector).nth(index).boundingBox()) {
-              checks.push([route, clipSelector + ' >> nth=' + index]);
-            }
-          }
-        }
-      }
-      for (const [route, selector, sizes = widths] of checks) {
+      for (const [route, selector, sizes = widths, video = selector.endsWith(' video')] of checks) {
         if (!sizes.includes(width) || (routeFilter.length && !routeFilter.includes(route))) continue;
-        const result = await measure(page, route, selector);
+        const playback = !baseline && (all || route === claudeRoute);
+        const result = await measure(page, route, selector, { playback, pixels: !startupOnly });
         console.log(JSON.stringify({ route, selector, width, theme, ...result }));
-        if (!baseline && (!result.samples || result.blankSamples || !result.paintedMs ||
-            (!selector.endsWith(' video') && (!result.difference ||
+        if (result.hidden || baseline) continue;
+        if (result.startupError || (result.loadToAdvancingMs ?? result.loadToHandoffMs) >= startupBudgetMs) failed = true;
+        if (!startupOnly && (!result.samples || result.blankSamples || !result.paintedMs ||
+            (!video && (!result.difference ||
               result.difference.shift !== 0 || result.difference.mean === undefined ||
               result.difference.mean > 4)))) failed = true;
       }

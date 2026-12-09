@@ -172,7 +172,7 @@ test('the CLI guards the complete pipeline, preserves order and returns the chil
   assert.equal(defaultBuild.status, 0, defaultBuild.stderr);
   assert.equal(content(output), 'default build');
   assert.deepEqual(fs.readFileSync(path.join(root, 'pipeline.log'), 'utf8').trim().split('\n'),
-    [...expected, ...expected.slice(0, 5), ...expected.slice(0, 5), ...expected.slice(6)]);
+    [...expected, ...expected.slice(0, 5), ...expected.slice(0, 5), 'validate-site.js --evidence-only', ...expected.slice(6)]);
 });
 
 test('storage failure staging new state leaves the current output and prior rollback untouched', t => {

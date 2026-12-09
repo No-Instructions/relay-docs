@@ -38,6 +38,10 @@ module.exports = function (eleventyConfig) {
     if (!this.page.outputPath || !this.page.outputPath.endsWith('.html')) return html;
     return require('./clip-surfaces').wrapClips(html, this.page.url);
   });
+  eleventyConfig.addTransform('working-comments', function (html) {
+    if (!this.page.outputPath || !this.page.outputPath.endsWith('.html')) return html;
+    return require('./validate-site').stripWorkingComments(html);
+  });
   eleventyConfig.addGlobalData('stylesVersion', () =>
     createHash('sha256').update(readFileSync('styles.css')).digest('hex').slice(0, 12)
   );

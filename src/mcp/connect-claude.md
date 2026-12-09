@@ -37,7 +37,7 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 3. If prompted, sign in to Relay. [Choose Claude’s access level](#allow-claude-to-access-relay). Select **Allow access**.
 4. Back in Claude, select **Try in chat**.
 
-<!-- Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. -->
+{# Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. #}
 
 <details class="doc-disclosure" id="in-the-claude-desktop-app">
 <summary>Add from the Claude desktop app instead</summary>
@@ -73,8 +73,8 @@ Back in the app, **Relay.md** shows **Connected**.
 
 If you’ve already used your one free custom connector, you can still [add Relay as a plugin from the browser](#on-your-computer) instead.
 
-<!-- [UNVERIFIED: Confirm the in-app connector menus on Android.] -->
-<!-- [UNVERIFIED: Confirm the light-theme iPhone stills against the app. The setup recording shows dark mode.] -->
+{# [UNVERIFIED: Confirm the in-app connector menus on Android.] #}
+{# [UNVERIFIED: Confirm the light-theme iPhone stills against the app. The setup recording shows dark mode.] #}
 
 <span id="in-claude-code"></span>
 
@@ -88,7 +88,7 @@ Add the Relay MCP server and sign me in. Run `claude mcp add -s user --transport
 
 Relay opens in your browser. Sign in, choose what Claude Code can access, and select **Allow access**. Then exit with `/exit` and run `claude --continue` in the same folder. For scopes and checks, see [Connect Claude Code](/mcp/connect-claude-code/).
 
-If you already added Relay in Claude, Claude Code signed in with the same Claude account has it too. Run `/mcp` and look for **claude.ai Relay.md** among the **claude.ai** connectors. <!-- [UNVERIFIED: Confirm the group, name, and connection status that /mcp shows for the directory install.] --> <!-- [UNVERIFIED: Confirm how /mcp lists a custom connector added in the phone app.] -->
+If you already added Relay in Claude, Claude Code signed in with the same Claude account has it too. Run `/mcp` and look for **claude.ai Relay.md** among the **claude.ai** connectors. {# [UNVERIFIED: Confirm the group, name, and connection status that /mcp shows for the directory install.] #} {# [UNVERIFIED: Confirm how /mcp lists a custom connector added in the phone app.] #}
 
 {% set still = { name: 'claude-code-mcp-servers-relay', alt: 'Claude Code’s /mcp screen, Manage MCP servers, with one server under claude.ai: claude.ai Relay.md, connected, 4 tools.', width: 500, overlays: [{ target: 'relay-md-row', ring: true }] } %}{% include 'ui-still.njk' %}
 
@@ -108,15 +108,15 @@ If you can’t add Relay from the directory, for example because you’re in the
 
 2. In **Server URL**, enter `https://mcp.relay.md/mcp`, then select **Continue**.
 
-   <!-- Refreshed still slots. Use claude-add-custom-connector-url and claude-add-custom-connector-filled for the URL-only form. -->
+   {# Refreshed still slots. Use claude-add-custom-connector-url and claude-add-custom-connector-filled for the URL-only form. #}
 
 3. Keep **Sign-in method** set to **OAuth**, marked **Detected**, and **OAuth client** set to **Claude’s OAuth client (CIMD)**. Select **Add**.
 
-   <!-- Refreshed still slot. Use claude-add-custom-connector-settings for the OAuth settings. -->
+   {# Refreshed still slot. Use claude-add-custom-connector-settings for the OAuth settings. #}
 
 4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Find **Relay.md** under **Your plugins**.
 
-   <!-- Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. -->
+   {# Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. #}
 
 If you add Relay as a custom connector from the desktop app, select **Continue connecting** when your browser asks **Finish connecting a connector?** Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). When your browser shows **Connected**, select **Open Claude** to return to the app and find **Relay.md**.
 
@@ -131,13 +131,13 @@ If Relay already works as a custom connector, you can keep using it. If you want
 
 3. Select **Allow access** to return to Claude.
 
-<!-- Use claude-iphone-connector-signin for the iPhone sign-in step and the restored consent still for shared access. -->
+{# Use claude-iphone-connector-signin for the iPhone sign-in step and the restored consent still for shared access. #}
 
 ## Check the connection
 
-To test with a note you know, open a Claude chat. If the connector is off, enable it under **+** → **Connectors**. <!-- [UNVERIFIED: Confirm the iPhone custom connector’s entry and controls in the chat connector menu.] --> Ask Claude to [read a note you recognize](/mcp/#read-your-first-note) and compare its answer with the note in your Shared Folder. If Claude asks for tool approval, select **Allow once** or **Always allow**.
+To test with a note you know, open a Claude chat. If the connector is off, enable it under **+** → **Connectors**. {# [UNVERIFIED: Confirm the iPhone custom connector’s entry and controls in the chat connector menu.] #} Ask Claude to [read a note you recognize](/mcp/#read-your-first-note) and compare its answer with the note in your Shared Folder. If Claude asks for tool approval, select **Allow once** or **Always allow**.
 
-<!-- Connection still slots. Use claude-directory-connected for the listing and claude-directory-reading for the chat. -->
+{# Connection still slots. Use claude-directory-connected for the listing and claude-directory-reading for the chat. #}
 
 ## Troubleshoot the connection
 
@@ -171,7 +171,7 @@ On a computer, you can add Relay from the directory on any Claude plan, includin
 
 <span id="workspace-accounts"></span>
 
-If your Claude workspace manages plugins centrally, ask an Owner or Primary Owner to make Relay available. If it manages connectors centrally, ask your workspace admin to add Relay under **Organization settings** → **Connectors**. Anthropic documents separate controls for [plugins](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page) and [connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities). <!-- [UNVERIFIED: Confirm which organization settings an owner needs for the Relay listing and what a member sees before and after approval.] -->
+If your Claude workspace manages plugins centrally, ask an Owner or Primary Owner to make Relay available. If it manages connectors centrally, ask your workspace admin to add Relay under **Organization settings** → **Connectors**. Anthropic documents separate controls for [plugins](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page) and [connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities). {# [UNVERIFIED: Confirm which organization settings an owner needs for the Relay listing and what a member sees before and after approval.] #}
 
 {% set currentRelayApp = "claude" %}
 {% include "relay-mcp-next-steps.njk" %}

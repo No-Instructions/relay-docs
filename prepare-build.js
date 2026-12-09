@@ -250,6 +250,8 @@ function runBuild(advance) {
   ];
   if (process.argv.includes('--validate') || process.env.DOCS_PREVIEW_DRAFTS === '1') {
     commands.push(['validate-site.js']);
+  } else {
+    commands.push(['validate-site.js', '--evidence-only']);
   }
   // Last, decide on the finished output while it is still only staged: a registered marker that
   // would move without being named stops the build here, and the previous output is restored.

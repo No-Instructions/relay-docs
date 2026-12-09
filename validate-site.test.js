@@ -1,16 +1,29 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { checkInternalEvidence } = require('./validate-site');
+const { checkInternalEvidence, stripWorkingComments } = require('./validate-site');
 const page = __dirname + '/_site/example/index.html';
 test('rejects private evidence markers and thread/path references', () => {
   for (const comment of [
     'MEASURED: native screenshot, controls only.',
     'OPEN — behavior remains unverified.',
+    '[UNVERIFIED: Confirm the button label.]',
+    'Computer directory still slots. Use the approved screenshot.',
+    'Clip-slot for the desktop version.',
     'REPORTED — editorial claim.',
     'Evidence in thr_example123/share-folder.',
     'Detailed evidence: deletion-research/replacement-evidence.md.',
     '/Users/example/.bb/thread-storage/private/evidence.json',
   ]) assert.equal(checkInternalEvidence(page, `<!-- ${comment} -->`).length, 1);
+});
+test('rejects an UNVERIFIED marker outside an HTML comment', () => {
+  assert.match(checkInternalEvidence(page, '<p>UNVERIFIED note</p>')[0], /UNVERIFIED marker/);
+});
+test('strips only working HTML comments, preserving all other bytes', () => {
+  const publicText = '<!-- Layout comment --><p>Choose your settings.</p>';
+  const example = '<script>const example = "<!-- clip slot literal -->";</script>';
+  assert.equal(stripWorkingComments(
+    '<!-- [UNVERIFIED: Confirm the setting.] -->' + publicText + '<!-- Still slot. -->' + example,
+  ), publicText + example);
 });
 test('allows ordinary product comments and escaped code examples', () => {
   const html = '<!-- Keep the Shared Folder on the server. -->' +
