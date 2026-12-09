@@ -86,7 +86,7 @@ If you’ve already used your one free custom connector, you can still [add Rela
 
 ### From Claude Code
 
-To add Relay in Claude Code, paste this request into Claude Code on a Mac or Linux:
+To add Relay in Claude Code, paste this request into Claude Code on Mac, Windows, or Linux:
 
 ```text
 Add the Relay MCP server and sign me in. Run `claude mcp add -s user --transport http relay https://mcp.relay.md/mcp`. Then run the sign-in in the background and give me the sign-in link it prints: on macOS `script -q /dev/null claude mcp login relay`, on Linux `script -qec "claude mcp login relay" /dev/null`.
