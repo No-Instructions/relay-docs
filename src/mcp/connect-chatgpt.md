@@ -94,7 +94,7 @@ For anything else, ask in [Relay’s Discord](https://discord.relay.md).
 Connect Relay once in a browser on a computer, then use it in these apps with the same ChatGPT account and workspace.
 
 - ChatGPT chat at [chatgpt.com](https://chatgpt.com/), in the desktop app for macOS and Windows, and in the mobile app for iOS and Android
-- Codex in supported task views that offer **Sources** → **Use plugins**. For Codex in the terminal, [add Relay in the Codex CLI](#from-codex).
+- Codex at [chatgpt.com](https://chatgpt.com/codex), in the Codex app, in VS Code and JetBrains IDEs, and in the terminal
 
 ## ChatGPT plans and workspace accounts
 
