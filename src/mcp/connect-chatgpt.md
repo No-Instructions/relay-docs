@@ -65,10 +65,8 @@ You can't add Relay to ChatGPT from a phone. The link opens the ChatGPT app, and
    ```
 
 2. If sign-in doesn’t start, run `codex mcp login relay`.
-3. In your browser, sign in to Relay, [choose Codex’s access level](#allow-chatgpt-to-access-relay), and select **Allow access**.
+3. In your browser, sign in to Relay, [choose Codex’s access level](#allow-chatgpt-to-access-relay), and select **Allow access**. Your browser then shows **Authentication complete**. Close the tab and go back to the terminal.
 4. Open a new Codex session and run `/mcp` to check that `relay` is connected.
-
-{# [UNVERIFIED: Confirm these Codex steps end to end. Codex returns to a localhost address after sign-in, so check that the redirect succeeds.] #}
 
 ## Allow ChatGPT to access Relay
 
