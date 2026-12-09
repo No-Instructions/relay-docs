@@ -6,10 +6,10 @@ hideInlineToc: true
 connectClaudeClips:
   computerDirectory:
     desktop:
-      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html
+      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-3227d73b/index.html
       ratio: "700 / 437"
     phone:
-      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-fb6dc6fd/index.html
+      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-3227d73b/index.html
       ratio: "360 / 450"
   iphoneCustom: {}
   macDirectory: {}
@@ -36,8 +36,6 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 2. Select **Add** (in the top right).
 3. If prompted, sign in to Relay. [Choose Claude’s access level](#allow-claude-to-access-relay). Select **Allow access**.
 4. Back in Claude, select **Try in chat**.
-
-**Relay.md** then shows **Connected**.
 
 <!-- Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. -->
 
