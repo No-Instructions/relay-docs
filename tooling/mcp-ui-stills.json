@@ -579,6 +579,374 @@
      }
     }
    }
+  },
+  {
+   "name": "chatgpt-plugins",
+   "theme": "light",
+   "file": "chatgpt-plugins-light.png",
+   "sha256": "9db483c3f0b534d4f3d9ac968dadaf8b3c0300f559e3d97a0be19e8b0e5b7d2e",
+   "layer": "chatgpt-web/2026-11-26",
+   "screen": "chatgpt-plugins",
+   "state": "Plugins page",
+   "transientState": null,
+   "width": 1040,
+   "height": 400,
+   "pixelRatio": 2,
+   "targets": {
+    "add": {
+     "x": 915.33,
+     "y": 40,
+     "width": 76.67,
+     "height": 36,
+     "fraction": {
+      "x": 0.88012,
+      "y": 0.1,
+      "width": 0.07372,
+      "height": 0.09
+     }
+    }
+   }
+  },
+  {
+   "name": "chatgpt-plugins",
+   "theme": "dark",
+   "file": "chatgpt-plugins-dark.png",
+   "sha256": "6e65b2d27a2079e75b7e5ea62b46840c006ce69aa885925ccbde959b5fd3ab8f",
+   "layer": "chatgpt-web/2026-11-26",
+   "screen": "chatgpt-plugins",
+   "state": "Plugins page",
+   "transientState": null,
+   "width": 1040,
+   "height": 400,
+   "pixelRatio": 2,
+   "targets": {
+    "add": {
+     "x": 915.33,
+     "y": 40,
+     "width": 76.67,
+     "height": 36,
+     "fraction": {
+      "x": 0.88012,
+      "y": 0.1,
+      "width": 0.07372,
+      "height": 0.09
+     }
+    }
+   }
+  },
+  {
+   "name": "chatgpt-plugins-add-menu",
+   "theme": "light",
+   "file": "chatgpt-plugins-add-menu-light.png",
+   "sha256": "a92aea949577d72534df24dc5c639f865296e35ed8fc2062757eddc904947582",
+   "layer": "chatgpt-web/2026-11-26",
+   "screen": "chatgpt-menu",
+   "state": "Plugins page, Add menu open",
+   "transientState": null,
+   "width": 1040,
+   "height": 400,
+   "pixelRatio": 2,
+   "targets": {
+    "add": {
+     "x": 915.33,
+     "y": 40,
+     "width": 76.67,
+     "height": 36,
+     "fraction": {
+      "x": 0.88012,
+      "y": 0.1,
+      "width": 0.07372,
+      "height": 0.09
+     }
+    },
+    "add-custom-mcp-server": {
+     "x": 756,
+     "y": 164,
+     "width": 228,
+     "height": 36,
+     "fraction": {
+      "x": 0.72692,
+      "y": 0.41,
+      "width": 0.21923,
+      "height": 0.09
+     }
+    }
+   }
+  },
+  {
+   "name": "chatgpt-plugins-add-menu",
+   "theme": "dark",
+   "file": "chatgpt-plugins-add-menu-dark.png",
+   "sha256": "7721a571b34fb43afa119c9599188a7e62da6192f697cac4382dbc2310b8e5e3",
+   "layer": "chatgpt-web/2026-11-26",
+   "screen": "chatgpt-menu",
+   "state": "Plugins page, Add menu open",
+   "transientState": null,
+   "width": 1040,
+   "height": 400,
+   "pixelRatio": 2,
+   "targets": {
+    "add": {
+     "x": 915.33,
+     "y": 40,
+     "width": 76.67,
+     "height": 36,
+     "fraction": {
+      "x": 0.88012,
+      "y": 0.1,
+      "width": 0.07372,
+      "height": 0.09
+     }
+    },
+    "add-custom-mcp-server": {
+     "x": 756,
+     "y": 164,
+     "width": 228,
+     "height": 36,
+     "fraction": {
+      "x": 0.72692,
+      "y": 0.41,
+      "width": 0.21923,
+      "height": 0.09
+     }
+    }
+   }
+  },
+  {
+   "name": "chatgpt-add-custom-mcp-server-filled",
+   "theme": "light",
+   "file": "chatgpt-add-custom-mcp-server-filled-light.png",
+   "sha256": "fdba1b5f0effd7a115e55fa7ee1a9568a8323d95fdc24b586aec79f16f2f3986",
+   "layer": "chatgpt-web/2026-11-26",
+   "screen": "chatgpt-dialog-relay-md",
+   "state": "Add custom MCP server dialog, Name Relay.md, server URL https://mcp.relay.md/mcp, OAuth, understanding box checked",
+   "transientState": null,
+   "width": 657,
+   "height": 816,
+   "pixelRatio": 2,
+   "targets": {
+    "name": {
+     "x": 48.5,
+     "y": 168,
+     "width": 560,
+     "height": 36,
+     "fraction": {
+      "x": 0.07382,
+      "y": 0.20588,
+      "width": 0.85236,
+      "height": 0.04412
+     }
+    },
+    "url": {
+     "x": 48.5,
+     "y": 334,
+     "width": 560,
+     "height": 36,
+     "fraction": {
+      "x": 0.07382,
+      "y": 0.40931,
+      "width": 0.85236,
+      "height": 0.04412
+     }
+    },
+    "agree": {
+     "x": 65.5,
+     "y": 671,
+     "width": 16,
+     "height": 16,
+     "fraction": {
+      "x": 0.0997,
+      "y": 0.8223,
+      "width": 0.02435,
+      "height": 0.01961
+     }
+    },
+    "create": {
+     "x": 455.5,
+     "y": 744,
+     "width": 153,
+     "height": 36,
+     "fraction": {
+      "x": 0.6933,
+      "y": 0.91176,
+      "width": 0.23288,
+      "height": 0.04412
+     }
+    }
+   }
+  },
+  {
+   "name": "chatgpt-add-custom-mcp-server-filled",
+   "theme": "dark",
+   "file": "chatgpt-add-custom-mcp-server-filled-dark.png",
+   "sha256": "f8f5ed53ddde088734b043579539c490b12d18861a2e31c3778417d4d09bc295",
+   "layer": "chatgpt-web/2026-11-26",
+   "screen": "chatgpt-dialog-relay-md",
+   "state": "Add custom MCP server dialog, Name Relay.md, server URL https://mcp.relay.md/mcp, OAuth, understanding box checked",
+   "transientState": null,
+   "width": 657,
+   "height": 816,
+   "pixelRatio": 2,
+   "targets": {
+    "name": {
+     "x": 48.5,
+     "y": 168,
+     "width": 560,
+     "height": 36,
+     "fraction": {
+      "x": 0.07382,
+      "y": 0.20588,
+      "width": 0.85236,
+      "height": 0.04412
+     }
+    },
+    "url": {
+     "x": 48.5,
+     "y": 334,
+     "width": 560,
+     "height": 36,
+     "fraction": {
+      "x": 0.07382,
+      "y": 0.40931,
+      "width": 0.85236,
+      "height": 0.04412
+     }
+    },
+    "agree": {
+     "x": 65.5,
+     "y": 671,
+     "width": 16,
+     "height": 16,
+     "fraction": {
+      "x": 0.0997,
+      "y": 0.8223,
+      "width": 0.02435,
+      "height": 0.01961
+     }
+    },
+    "create": {
+     "x": 455.5,
+     "y": 744,
+     "width": 153,
+     "height": 36,
+     "fraction": {
+      "x": 0.6933,
+      "y": 0.91176,
+      "width": 0.23288,
+      "height": 0.04412
+     }
+    }
+   }
+  },
+  {
+   "name": "chatgpt-continue-to-relay-md",
+   "theme": "light",
+   "file": "chatgpt-continue-to-relay-md-light.png",
+   "sha256": "296a79f8574637d18f300214b132a6c4aac8a431b1e647b027d56d4d8f5e542b",
+   "layer": "chatgpt-web/2026-11-26",
+   "screen": "chatgpt-continue",
+   "state": "Prompt for the new plugin with Continue to Relay.md",
+   "transientState": null,
+   "width": 432,
+   "height": 342,
+   "pixelRatio": 2,
+   "targets": {
+    "continue": {
+     "x": 72,
+     "y": 226,
+     "width": 288,
+     "height": 44,
+     "fraction": {
+      "x": 0.16667,
+      "y": 0.66082,
+      "width": 0.66667,
+      "height": 0.12865
+     }
+    }
+   }
+  },
+  {
+   "name": "chatgpt-continue-to-relay-md",
+   "theme": "dark",
+   "file": "chatgpt-continue-to-relay-md-dark.png",
+   "sha256": "907ac114cebbfeefc3058fd3bbf4eae1520f7bd4c9fe6422ae5805a64ad8b525",
+   "layer": "chatgpt-web/2026-11-26",
+   "screen": "chatgpt-continue",
+   "state": "Prompt for the new plugin with Continue to Relay.md",
+   "transientState": null,
+   "width": 432,
+   "height": 342,
+   "pixelRatio": 2,
+   "targets": {
+    "continue": {
+     "x": 72,
+     "y": 226,
+     "width": 288,
+     "height": 44,
+     "fraction": {
+      "x": 0.16667,
+      "y": 0.66082,
+      "width": 0.66667,
+      "height": 0.12865
+     }
+    }
+   }
+  },
+  {
+   "name": "relay-sign-in",
+   "theme": "light",
+   "file": "relay-sign-in-light.png",
+   "sha256": "751c2902121fb58e621f0396d00c8b2c981b3eb4289be8f21e0873fe1eda7a62",
+   "layer": "relay-console/2026-11-30",
+   "screen": "relay-signin",
+   "state": "Relay sign-in page",
+   "transientState": null,
+   "width": 650,
+   "height": 675,
+   "pixelRatio": 2,
+   "targets": {}
+  },
+  {
+   "name": "relay-sign-in",
+   "theme": "dark",
+   "file": "relay-sign-in-dark.png",
+   "sha256": "453d23e4fa08d33e621af17d11fa8b1b3b5847089be90ad4e41e10acdd800694",
+   "layer": "relay-console/2026-11-30",
+   "screen": "relay-signin",
+   "state": "Relay sign-in page",
+   "transientState": null,
+   "width": 650,
+   "height": 675,
+   "pixelRatio": 2,
+   "targets": {}
+  },
+  {
+   "name": "relay-connect-chatgpt-consent",
+   "theme": "light",
+   "file": "relay-connect-chatgpt-consent-light.png",
+   "sha256": "9cac6e3388c76f4e522973a40e523625d816b39d04adbe311c44c9093ab1dba2",
+   "layer": "relay-console/2026-11-30",
+   "screen": "relay-consent-chatgpt",
+   "state": "Connect ChatGPT consent card, All my Relays selected",
+   "transientState": null,
+   "width": 704,
+   "height": 526,
+   "pixelRatio": 2,
+   "targets": {}
+  },
+  {
+   "name": "relay-connect-chatgpt-consent",
+   "theme": "dark",
+   "file": "relay-connect-chatgpt-consent-dark.png",
+   "sha256": "dbd1cf2da876595b395a92c8655d564c471d192a6f215b52f285ac3262fd07c9",
+   "layer": "relay-console/2026-11-30",
+   "screen": "relay-consent-chatgpt",
+   "state": "Connect ChatGPT consent card, All my Relays selected",
+   "transientState": null,
+   "width": 704,
+   "height": 526,
+   "pixelRatio": 2,
+   "targets": {}
   }
  ],
  "additionalKitCommits": {

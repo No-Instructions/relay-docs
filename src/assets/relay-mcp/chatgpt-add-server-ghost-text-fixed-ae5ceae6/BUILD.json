@@ -1,0 +1,14 @@
+{
+  "exampleId": "relay-mcp-chatgpt-add-server",
+  "gitCommit": "6073efb78c7aac3e0d02d6bf2b856a679553f5ac",
+  "repositoryDirty": false,
+  "packageRevision": "1.0.0",
+  "versions": {
+    "obsidian": "1.12.7",
+    "relay": "off",
+    "relayComments": "off"
+  },
+  "indexHash": "ae5ceae6",
+  "indexSha256": "ae5ceae6d8f6b578bc01b100518ff1d442df46944174a3d2f3ea2f800349d2e9",
+  "buildTime": "2026-12-02T22:49:52.916Z"
+}

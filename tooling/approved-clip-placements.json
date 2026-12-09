@@ -193,5 +193,18 @@
         "/assets/relay-mcp/relay-mcp-claude-add-from-directory-d9535b4b/index.html": "915566ad98b310e06b06526ccea110ac22f967bc658278d9ba7b3c797fa73525"
       }
     }
+  ],
+  "/mcp/connect-chatgpt/": [
+    {
+      "selector": "#chatgpt-setup-demo iframe",
+      "reason": "Matt, 2026-11-26 and 2026-11-27: an animation of the ChatGPT setup right below the opening line of Connect ChatGPT, as the website in a desktop browser, carried on through the Continue prompt, Relay sign-in and the consent screen. Build e74a8b98 from relay-harness branch animation/relay-mcp-claude-add-connector-20261130 (scene animations/relay-mcp-chatgpt-add-server), rebuilt 2026-11-30 on the shared relay-console layer: Relay's sign-in page now has the real Google, Microsoft and GitHub marks and buttons, and the consent screen has Relay's header and the real app tile. Local preview only: Matt has not watched this build, and visual QA and the always-play gate are still owed. 2026-12-01: rebuilt with the pointer at the kit's on-screen size (22 px at the docs slot; it had been about 16 px). Matt, 4:39 PM: \"the cursor, the mouse pointer, is tiny\". relay-harness commit 7cfe195. 2026-12-01: rebuilt with the pointer at the kit's on-screen size (26 px, matching the live docs clips; the first fix at 22 px was still too small). Matt, 4:39 PM: \"the cursor, the mouse pointer, is tiny\". relay-harness commit 7cfe195. 2026-12-01: rebuilt with the pointer at the kit's on-screen size (26 px) and following the page theme: a guessed dark Claude and light ChatGPT, not checked against captures (Matt, 9:47 PM: \"you can make it up, guess it\"). relay-harness commit 5b121f7. 2026-12-01: rebuilt with the pointer at 39 px on screen (Matt, \"the bigger one is better\") and the Claude layer margin fix (Plugins page and Add menu match the capture). relay-harness commit 798702a. 2026-12-01: removed the made-up Google account chooser (accounts.example.com); Sign in with Google goes straight to the Relay consent page (Matt, 11:21 PM). relay-harness commit c087a11. 2026-12-02: rebuilt on the kit text field unit (caret on click at the start of an empty field, placeholder until the first keystroke, per Matt 12:11 and 12:14 PM); relay-harness PR 106. 2026-12-02 1:40 PM: put back the previous build; the text-caret build drew the placeholder misaligned and clipped (Matt). 2026-12-02: rebuilt on the fixed kit text field unit (ghost text in the field line, cursor at its start on click, no resize or flash; relay-harness PR 112); the lead checked 3x zooms of every field state before placing.",
+      "files": {
+        "/assets/relay-mcp/chatgpt-add-server-ghost-text-fixed-ae5ceae6/index.html": "02ea0bc11e797b3dfbde2c3237c8205a0b74252e79c388856b763feed03f308f"
+      },
+      "variants": {
+        "desktop": "/assets/relay-mcp/chatgpt-add-server-ghost-text-fixed-ae5ceae6/index.html",
+        "phone": "/assets/relay-mcp/chatgpt-add-server-ghost-text-fixed-ae5ceae6/index.html"
+      }
+    }
   ]
 }
