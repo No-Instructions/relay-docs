@@ -28,25 +28,23 @@ Add Relay to ChatGPT on a computer. ChatGPT can't add it from a phone.
 
 1. Open [Plugins in ChatGPT](https://chatgpt.com/plugins), select **Add** (in the top right), then **Add custom MCP server**.
 
-   {% set still = { name: 'chatgpt-plugins-add-menu', alt: 'The Add menu with Add custom MCP server.', width: 1040, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-mcp-server', ring: true }] } %}{% include 'ui-still.njk' %}
+   {% set still = { name: 'chatgpt-plugins-add-menu', alt: 'The Plugins header with Add and the Add custom MCP server menu item.', overlays: [{ target: 'add', badge: 1 }, { target: 'add-custom-mcp-server', badge: 2, ring: true }] } %}{% include 'ui-still.njk' %}
 
 2. Type **Relay.md** in **Name**. ChatGPT doesn’t accept the name `Relay`, because another app already uses it. Under **Connection**, paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **Server URL**. Leave **Authentication** set to **OAuth**.
 
    <style>.cgpt-icons{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 1.5rem;max-width:600px;font-size:.9rem;line-height:1.45}.cgpt-icons span{flex:1 1 16rem}.cgpt-icons img{display:block;width:56px;height:56px;border-radius:12px;border:1px solid rgba(9,9,11,.15)}</style>
    <p class="cgpt-icons"><span>Optional: to give the plugin Relay’s icon, save one of these and select it under <strong>Icon</strong> before you create the plugin. We haven’t found a way to change the icon afterward.</span><a href="/assets/relay-mcp/relay-icon-on-black-256.png" download><img src="/assets/relay-mcp/relay-icon-on-black-256.png" alt="Relay icon, white on black" width="256" height="256"></a><a href="/assets/relay-mcp/relay-icon-on-white-256.png" download><img src="/assets/relay-mcp/relay-icon-on-white-256.png" alt="Relay icon, black on white" width="256" height="256"></a></p>
 
-   {% set still = { name: 'chatgpt-add-custom-mcp-server-filled', alt: 'The Add custom MCP server form with Relay.md in Name, the Relay server URL, OAuth selected, and the warning acknowledged.', width: 657, overlays: [{ target: 'name', badge: 1, ring: true }, { target: 'url', badge: 2, copy: 'https://mcp.relay.md/mcp', label: 'Copy the MCP server URL from the form' }, { target: 'agree', badge: 3, ring: true, corner: true }, { target: 'create', badge: 4, corner: true, ring: true }] } %}{% include 'ui-still.njk' %}
+   {% set still = { name: 'chatgpt-add-custom-mcp-server-filled', alt: 'The Add custom MCP server form with the Relay icon selected, Relay.md in Name, the Relay server URL, OAuth selected, and the warning acknowledged.', overlays: [{ target: 'icon', ring: true }, { target: 'name', badge: 1, ring: true }, { target: 'url', badge: 2, copy: 'https://mcp.relay.md/mcp', label: 'Copy the MCP server URL from the form' }, { target: 'checkbox', badge: 3, ring: true, corner: true }, { target: 'create', badge: 4, corner: true, ring: true }] } %}{% include 'ui-still.njk' %}
 
 3. Review the warning, select **I understand and want to continue**, then select **Create as a plugin**.
 4. Continue to **Relay.md** when prompted, then sign in to Relay if asked.
 
-   {% set still = { name: 'chatgpt-continue-to-relay-md', alt: 'The ChatGPT sign-in prompt with Continue to Relay.md.', width: 432 } %}{% include 'ui-still.njk' %}
+   {% set still = { name: 'chatgpt-continue-to-relay-md', alt: 'The ChatGPT sign-in prompt with Continue to Relay.md.', overlays: [{ target: 'continue', ring: true }] } %}{% include 'ui-still.njk' %}
 
    {% set still = { name: 'relay-sign-in', alt: 'Relay sign-in options for Google, Microsoft, and GitHub.', width: 650 } %}{% include 'ui-still.njk' %}
 
 5. [Choose ChatGPT’s access level](#allow-chatgpt-to-access-relay). Select **Allow access**.
-
-   {% set still = { name: 'relay-connect-chatgpt-consent', alt: 'The Connect ChatGPT screen with the access choices and Allow access.', width: 704 } %}{% include 'ui-still.njk' %}
 
 {# [UNVERIFIED: Confirm the continue button label when the plugin is named Relay.md, the default OAuth fields and Relay consent screen, and whether ChatGPT requires a separate Install step.] #}
 
@@ -77,9 +75,17 @@ For the full setup, see [Connect Codex](/mcp/connect-codex/).
 2. On Relay’s access screen, leave **All my Relays** selected to give your assistant access to every Shared Folder you can access, including in Relay Servers you join later. With write access, your assistant can edit notes you have permission to edit. To limit access to specific Relay Servers or Shared Folders, or to make it read-only, choose **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
 3. Select **Allow access** to finish connecting.
 
+   {% set still = { name: 'relay-connect-chatgpt-consent', alt: 'The Connect ChatGPT screen with the access choices and Allow access.', overlays: [{ target: 'allow', ring: true }] } %}{% include 'ui-still.njk' %}
+
 ## Check the connection
 
 To test with a note you know, open a ChatGPT chat. Select **Relay.md** with `@` or from the composer’s **Plugins** menu. Ask ChatGPT to [read a note you recognize](/mcp/#read-your-first-note). If the answer matches the note in your Shared Folder, Relay is connected.
+
+{% set still = { name: 'chatgpt-relay-md-plugin-page', alt: 'The Relay.md plugin with the Try in chat button.', overlays: [{ target: 'try-in-chat', ring: true }] } %}{% include 'ui-still.njk' %}
+
+{% set still = { name: 'chatgpt-ask-relay-md', alt: 'A ChatGPT message with Relay.md selected in the composer.' } %}{% include 'ui-still.njk' %}
+
+{% set still = { name: 'chatgpt-relay-md-first-reply', alt: 'ChatGPT starting its reply to a message that mentions Relay.md.' } %}{% include 'ui-still.njk' %}
 
 ## Troubleshoot the connection
 
