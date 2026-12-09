@@ -14,19 +14,25 @@ Connect Relay to ChatGPT so it can read and edit notes in the Shared Folders you
 
 <span id="add-relay-in-chatgpt"></span>
 
-### From your computer
+<span id="from-your-computer"></span>
+
+### In your browser
+
+Use ChatGPT on the web to add Relay.
 
 1. Open [Plugins in ChatGPT](https://chatgpt.com/plugins), select **Add** (in the top right), then **Add custom MCP server**.
 2. Type **Relay** in **Name**. Under **Connection**, paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **Server URL**. Leave **Authentication** set to **OAuth**.
 3. Review the warning, select **I understand and want to continue**, then select **Create as a plugin**.
 4. Continue to Relay when prompted, then sign in to Relay if asked.
-5. Keep **All my Relays** selected or [choose which folders ChatGPT can access](#allow-chatgpt-to-access-relay). Select **Allow access**.
+5. [Choose ChatGPT’s access level](#allow-chatgpt-to-access-relay). Select **Allow access**.
 
 {# [UNVERIFIED: Confirm the continue button label when the plugin is named Relay, the default OAuth fields and Relay consent screen, and whether ChatGPT requires a separate Install step.] #}
 
-### From your phone
+<span id="from-your-phone"></span>
 
-Add Relay [on a computer](#from-your-computer). ChatGPT doesn't let you add it in the app. Once it's added, it works in the ChatGPT app too.
+### In the ChatGPT mobile app
+
+You can’t add Relay in the mobile app. [Add it in a browser on a computer](#in-your-browser), then use it on iOS or Android with the same account and workspace.
 
 ### From Codex
 
@@ -44,9 +50,11 @@ Start a chat and select **Relay** with `@`. [Ask ChatGPT to read a note you reco
 
 ## Troubleshoot the connection
 
-If Relay says “You need a Shared Folder you can edit,” [share a folder](/guides/share-a-folder/) and try again.
+If Relay says “You need a Shared Folder you can edit,” create one in [Relay Console](https://console.relay.md/relays) and connect again.
 
 {# [UNVERIFIED: Confirm the no-editable-folder message and whether it also appears when choosing read-only access.] #}
+
+For anything else, ask in [Relay’s Discord](https://discord.relay.md).
 
 <span id="use-relay-in-your-chatgpt-apps"></span>
 
@@ -54,12 +62,8 @@ If Relay says “You need a Shared Folder you can edit,” [share a folder](/gui
 
 Add Relay on the web, then use it in these apps with the same ChatGPT account and workspace.
 
-- [ChatGPT on the web](https://chatgpt.com/)
-- ChatGPT for macOS
-- ChatGPT for Windows
-- ChatGPT for iOS
-- ChatGPT for Android
-- Codex task views that offer **Sources** → **Use plugins**
+- ChatGPT chat at [chatgpt.com](https://chatgpt.com/), in the desktop app for macOS and Windows, and in the mobile app for iOS and Android
+- Codex in supported task views that offer **Sources** → **Use plugins**. For Codex in the terminal, [add Relay in the Codex CLI](#from-codex).
 
 To select Relay in a chat, mention it with `@` or select it from the composer’s plugins menu. Availability depends on your plan and workspace. For details, see [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
