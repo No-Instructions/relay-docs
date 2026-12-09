@@ -1,6 +1,6 @@
 ---
 title: Connect Claude
-description: Add Relay to Claude on your phone or computer and choose which notes Claude can read or edit.
+description: Add Relay to Claude in your browser or in the Claude mobile app, and choose which notes Claude can read or edit.
 layout: doc.njk
 hideInlineToc: true
 connectClaudeClips:
@@ -30,12 +30,16 @@ Connect Relay to Claude so Claude can read and edit notes in the Relay Servers a
 
 <span id="on-your-computer"></span><span id="use-claude-s-directory-in-your-browser"></span>
 
-### From your computer
+### In your browser
+
+Works at claude.ai on a computer or a phone.
 
 1. Open the [Relay.md listing in Claude.ai](https://claude.ai/plugins/id/plugin_01NpxobnmjWPjyA9Wf24uK6p).
 2. Select **Add** (in the top right).
 3. If prompted, sign in to Relay. [Choose Claude’s access level](#allow-claude-to-access-relay). Select **Allow access**.
 4. Back in Claude, select **Try in chat**.
+
+If the link opens the Claude app on your phone, use the [mobile app steps](#on-your-phone) below.
 
 {# Computer directory still slots. Use claude-directory-results and claude-directory-listing beside the matching steps. #}
 
@@ -55,7 +59,9 @@ Back in the app, **Relay.md** shows **Connected**.
 
 <span id="on-your-phone"></span><span id="add-relay-in-the-claude-iphone-app"></span>
 
-### From your phone
+### In the Claude mobile app
+
+These steps are for the iPhone app. Android should be similar, but we haven’t checked it.
 
 {{ responsiveClipFigure("claude-iphone-app-demo", connectClaudeClips.iphoneCustom.desktop, connectClaudeClips.iphoneCustom.phone, "Add Relay as a custom connector in the Claude iPhone app") }}
 
@@ -100,7 +106,7 @@ If Relay is missing, run `/status` to check which account you’re using. A sess
 
 {{ responsiveClipFigure("claude-computer-custom-demo", connectClaudeClips.computerCustom.desktop, connectClaudeClips.computerCustom.phone, "Add Relay as a custom connector in Claude on a computer") }}
 
-If you can’t add Relay from the directory, for example because you’re in the Claude mobile app, add it as a custom connector. On a phone, follow [From your phone](#on-your-phone). On a computer, use these steps.
+If you can’t add Relay from the directory, for example because you’re in the Claude mobile app, add it as a custom connector. For the mobile app, see [In the Claude mobile app](#on-your-phone). On a computer, use these steps.
 
 1. Open Claude’s [Plugins page](https://claude.ai/plugins). In the top right, select **Add**, then **Add custom connector**.
 
@@ -167,7 +173,7 @@ To use the same notes in ChatGPT, see [Connect ChatGPT](/mcp/connect-chatgpt/).
 
 ## Claude plans and workspace accounts
 
-On a computer, you can add Relay from the directory on any Claude plan, including Free. In the Claude mobile app, you add it as a custom connector instead (see [From your phone](#on-your-phone)), and on Claude Free you can have only one custom connector.
+In a browser, you can add Relay from the directory on any Claude plan, including Free. In the Claude mobile app, you add it as a custom connector instead (see [In the Claude mobile app](#on-your-phone)), and on Claude Free you can have only one custom connector.
 
 <span id="workspace-accounts"></span>
 
