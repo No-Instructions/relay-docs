@@ -100,11 +100,11 @@ Connect Relay once in a browser on a computer, then use it in these apps with th
 
 <span id="before-you-start"></span>
 
-Relay works on ChatGPT Pro, and on ChatGPT Business, Enterprise, and Edu.
+You can add Relay on any ChatGPT plan, including Free.
 
 On Business, ask an admin or owner to create the plugin. On Enterprise or Edu, an admin, owner, or authorized member can connect it. On Business, Enterprise, and Edu, an admin or owner can publish it for the workspace. For plan and workspace requirements, see [OpenAI’s guide to connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 
-{# Matt confirmed on 2026-12-08 that ChatGPT Pro works. Plus and Free are not tested. #}
+{# Matt tested Free and Pro himself on 2026-12-08: both work. #}
 
 {% set currentRelayApp = "chatgpt" %}
 {% include "relay-mcp-next-steps.njk" %}
