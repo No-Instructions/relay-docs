@@ -184,13 +184,13 @@
   "/mcp/connect-claude/": [
     {
       "selector": "#claude-directory-quick-start-demo iframe",
-      "reason": "Sealed Claude directory walkthrough review build 3227d73b, approved for both widths and themes.",
+      "reason": "Sealed Claude directory walkthrough review build d9535b4b, approved for both widths and themes.",
       "variants": {
-        "desktop": "/assets/relay-mcp/relay-mcp-claude-add-from-directory-3227d73b/index.html",
-        "phone": "/assets/relay-mcp/relay-mcp-claude-add-from-directory-3227d73b/index.html"
+        "desktop": "/assets/relay-mcp/relay-mcp-claude-add-from-directory-d9535b4b/index.html",
+        "phone": "/assets/relay-mcp/relay-mcp-claude-add-from-directory-d9535b4b/index.html"
       },
       "files": {
-        "/assets/relay-mcp/relay-mcp-claude-add-from-directory-3227d73b/index.html": "7dc87e9ff1a59223b4bef47d63fb19306ace70969aba53d89f5a4e0f5d3b154f"
+        "/assets/relay-mcp/relay-mcp-claude-add-from-directory-d9535b4b/index.html": "915566ad98b310e06b06526ccea110ac22f967bc658278d9ba7b3c797fa73525"
       }
     }
   ]

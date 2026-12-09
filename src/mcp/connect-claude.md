@@ -6,10 +6,10 @@ hideInlineToc: true
 connectClaudeClips:
   computerDirectory:
     desktop:
-      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-3227d73b/index.html
+      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-d9535b4b/index.html
       ratio: "700 / 437"
     phone:
-      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-3227d73b/index.html
+      source: /assets/relay-mcp/relay-mcp-claude-add-from-directory-d9535b4b/index.html
       ratio: "360 / 450"
   iphoneCustom: {}
   macDirectory: {}

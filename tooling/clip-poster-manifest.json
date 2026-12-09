@@ -646,25 +646,25 @@
     }
   },
   "/mcp/connect-claude/": {
-    "/assets/relay-mcp/relay-mcp-claude-add-from-directory-3227d73b/index.html": {
+    "/assets/relay-mcp/relay-mcp-claude-add-from-directory-d9535b4b/index.html": {
       "1280-light": {
-        "url": "/assets/clip-posters/7dc87e9ff1a59223b4bef47d63fb19306ace70969aba53d89f5a4e0f5d3b154f-700x437-light.webp",
-        "sha256": "af58bcba3604feaf1ed21b28ed16585018e4983b03c4e766742040e2b2bba98a",
+        "url": "/assets/clip-posters/915566ad98b310e06b06526ccea110ac22f967bc658278d9ba7b3c797fa73525-700x437-light.webp",
+        "sha256": "99d30a8bcb8fe701f0fbbe6b16a8a2913623cb02958fd373435cd9853dd3b1da",
         "size": [
           700,
           437
         ]
       },
       "1280-dark": {
-        "url": "/assets/clip-posters/7dc87e9ff1a59223b4bef47d63fb19306ace70969aba53d89f5a4e0f5d3b154f-700x437-dark.webp",
-        "sha256": "10fbab2f1bcfb83869de861990cd083b2d87cfd007f5bcc8755099c656874b08",
+        "url": "/assets/clip-posters/915566ad98b310e06b06526ccea110ac22f967bc658278d9ba7b3c797fa73525-700x437-dark.webp",
+        "sha256": "ef662768bd2dfc73969e1f96ce9b45bb39937bca79586d31c32a66ee75a486d1",
         "size": [
           700,
           437
         ]
       },
       "390-light": {
-        "url": "/assets/clip-posters/7dc87e9ff1a59223b4bef47d63fb19306ace70969aba53d89f5a4e0f5d3b154f-358x448-light.webp",
+        "url": "/assets/clip-posters/915566ad98b310e06b06526ccea110ac22f967bc658278d9ba7b3c797fa73525-358x448-light.webp",
         "sha256": "48e894f79075bb90b3dd69d6ff0e3e535219940cb4f5ddb836998a1fd407a0d8",
         "size": [
           358,
@@ -672,7 +672,7 @@
         ]
       },
       "390-dark": {
-        "url": "/assets/clip-posters/7dc87e9ff1a59223b4bef47d63fb19306ace70969aba53d89f5a4e0f5d3b154f-358x448-dark.webp",
+        "url": "/assets/clip-posters/915566ad98b310e06b06526ccea110ac22f967bc658278d9ba7b3c797fa73525-358x448-dark.webp",
         "sha256": "a9c97ae3bf3af9b8c1088c11b92e185bde35d025b33d3de88f06578aae92bd53",
         "size": [
           358,
