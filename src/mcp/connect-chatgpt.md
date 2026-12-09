@@ -99,11 +99,11 @@ Connect Relay once in a browser on a computer, then use it in these apps with th
 
 <span id="before-you-start"></span>
 
-ChatGPT Business, Enterprise, and Edu support custom MCP servers with read and write tools. ChatGPT Pro supports custom MCP servers with read and fetch permissions.
+Relay works on ChatGPT Pro, and on ChatGPT Business, Enterprise, and Edu.
 
 On Business, ask an admin or owner to create the plugin. On Enterprise or Edu, an admin, owner, or authorized member can connect it. On Business, Enterprise, and Edu, an admin or owner can publish it for the workspace. For plan and workspace requirements, see [OpenAI’s guide to connecting custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 
-{# [UNVERIFIED: Check whether ChatGPT Pro can list and read Relay notes and which menus Pro uses.] #}
+{# Matt confirmed on 2026-12-08 that ChatGPT Pro works. Plus and Free are not tested. #}
 
 {% set currentRelayApp = "chatgpt" %}
 {% include "relay-mcp-next-steps.njk" %}
