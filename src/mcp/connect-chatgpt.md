@@ -28,8 +28,6 @@ Add Relay to ChatGPT on a computer. ChatGPT can't add it from a phone.
 
 1. Open [Plugins in ChatGPT](https://chatgpt.com/plugins), select **Add** (in the top right), then **Add custom MCP server**.
 
-   {% set still = { name: 'chatgpt-plugins', alt: 'The Plugins page with Add in the top right.', width: 1040, overlays: [{ target: 'add', ring: true }] } %}{% include 'ui-still.njk' %}
-
    {% set still = { name: 'chatgpt-plugins-add-menu', alt: 'The Add menu with Add custom MCP server.', width: 1040, overlays: [{ target: 'add', ring: true }, { target: 'add-custom-mcp-server', ring: true }] } %}{% include 'ui-still.njk' %}
 
 2. Type **Relay.md** in **Name**. Under **Connection**, paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **Server URL**. Leave **Authentication** set to **OAuth**.
