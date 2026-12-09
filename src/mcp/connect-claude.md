@@ -100,7 +100,7 @@ If Relay is missing, run `/status` to check which account you’re using. A sess
 
 {{ responsiveClipFigure("claude-computer-custom-demo", connectClaudeClips.computerCustom.desktop, connectClaudeClips.computerCustom.phone, "Add Relay as a custom connector in Claude on a computer") }}
 
-If you can’t add Relay from the directory, for example because your workspace blocks the listing, add it as a custom connector.
+If you can’t add Relay from the directory, for example because you’re in the Claude mobile app, add it as a custom connector. On a phone, follow [From your phone](#on-your-phone). On a computer, use these steps.
 
 1. Open Claude’s [Plugins page](https://claude.ai/plugins). In the top right, select **Add**, then **Add custom connector**.
 
