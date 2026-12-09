@@ -1542,6 +1542,15 @@ html.multi-product { --docs-header-height: 106px; }
 .ui-still__copy[data-copied] .ui-still__tag { background: #2c9a45; }
 .ui-still__badge { position: absolute; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #7a6ae8; color: #fff; font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 0 0 2px #fff; }
 [data-theme="dark"] .ui-still__badge { box-shadow: 0 0 0 2px #242424; }
+.ui-still__badge--left {
+  width: clamp(13px, 4%, 20px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-100%, -50%);
+  font-size: 10px;
+  pointer-events: none;
+}
+[data-ui-still-zoom] :is(.ui-still__badge, .ui-still__box:not(button)) { pointer-events: none; }
 
 .comments-guide-animation figcaption { text-align: center; }
 .comments-guide-animation iframe,
@@ -1667,7 +1676,7 @@ html:not([data-theme="dark"]) .clip-surface > :is(iframe, video) {
 }
 
 /* Click-to-enlarge for docs screenshots (src/assets/js/screenshot-zoom.js). */
-.doc-content figure > img.screenshot-zoomable {
+.doc-content figure img.screenshot-zoomable {
   cursor: zoom-in;
   -webkit-tap-highlight-color: transparent;
 }

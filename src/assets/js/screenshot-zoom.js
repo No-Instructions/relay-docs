@@ -1,10 +1,10 @@
 // Click a docs screenshot to see it larger over the page. Click anywhere or press Escape to close.
-// Applies to images directly inside .doc-content figures (not images inside links) whose file is
-// meaningfully larger than the size the page shows them at.
+// Applies to direct figure images and kit stills that opt in, when the file is
+// meaningfully larger than the size the page shows it at.
 // Wide screens: the whole image is fitted to the window. Narrow screens (phones), where fitting would
 // not make it bigger: the image opens at about two and a half screen widths and can be panned.
 (function () {
-  var images = document.querySelectorAll('.doc-content figure > img');
+  var images = document.querySelectorAll('.doc-content figure > img, .doc-content figure[data-ui-still-zoom] picture > img');
   if (!images.length) return;
 
   var MIN_GAIN = 1.25; // only zoom when the image gets at least this much bigger

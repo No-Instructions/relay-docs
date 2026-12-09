@@ -1,13 +1,16 @@
-{#- A still of product UI rendered from the animation kit: a light and a dark picture that follow the site theme, with optional overlays placed from the kit's element positions. Set `still` first: { name, alt, width (max px), fullWidthOnPhone, overlays: [{ target, badge, copy, label, ring }] }. -#}
+{#- A themed kit still. Set `still` first: { name, alt, width (max px), fullWidthOnPhone, zoom, overlays: [{ target, bounds (CSS px override), badge, badgeLeft, badgeInset, copy, label, ring }] }. -#}
 {%- set picture = mcpUiStills.byName[still.name] -%}
-<figure class="ui-still{% if still.fullWidthOnPhone %} ui-still--phone-column{% endif %}" style="--ui-still-max-width:{{ still.width or picture.width }}px"><div class="ui-still__frame">
+<figure class="ui-still{% if still.fullWidthOnPhone %} ui-still--phone-column{% endif %}"{% if still.zoom %} data-ui-still-zoom{% endif %} style="--ui-still-max-width:{{ still.width or picture.width }}px"><div class="ui-still__frame">
 {%- for variant in ["system", "light", "dark"] -%}
 <picture class="comments-screenshot comments-screenshot--{{ variant }}">{% if variant == "system" %}<source media="(prefers-color-scheme: dark)" srcset="{{ mcpUiStills.directory }}{{ picture.dark.file }}">{% endif %}<img src="{{ mcpUiStills.directory }}{{ (picture.dark.file if variant == 'dark' else picture.light.file) }}" alt="{{ still.alt }}" width="{{ picture.width }}" height="{{ picture.height }}" loading="lazy"></picture>
 {%- endfor -%}
 {%- for overlay in still.overlays -%}
 {%- set box = picture.targets[overlay.target].fraction -%}
+{%- if overlay.bounds -%}
+{%- set box = { x: overlay.bounds.x / picture.width, y: overlay.bounds.y / picture.height, width: overlay.bounds.width / picture.width, height: overlay.bounds.height / picture.height } -%}
+{%- endif -%}
 {%- set position = "left:" + (box.x * 100) + "%;top:" + (box.y * 100) + "%;width:" + (box.width * 100) + "%;height:" + (box.height * 100) + "%" -%}
 {%- if overlay.copy -%}<button type="button" class="ui-still__box ui-still__copy" data-copy="{{ overlay.copy }}" aria-label="{{ overlay.label }}" style="{{ position }}"><span class="ui-still__tag">Copy</span></button>{%- elif overlay.ring -%}<span class="ui-still__box" style="{{ position }}"></span>{%- endif -%}
-{%- if overlay.badge -%}<span class="ui-still__badge" style="{% if overlay.corner %}left:calc({{ (box.x + box.width) * 100 }}% - 12px);top:calc({{ box.y * 100 }}% - 12px){% else %}left:max(2px,calc({{ box.x * 100 }}% - 20px));top:calc({{ (box.y + box.height / 2) * 100 }}% - 12px){% endif %}">{{ overlay.badge }}</span>{%- endif -%}
+{%- if overlay.badge -%}<span class="ui-still__badge{% if overlay.badgeLeft %} ui-still__badge--left{% endif %}" style="{% if overlay.badgeLeft %}left:{{ box.x * 100 }}%;top:{{ (box.y + box.height / 2) * 100 }}%;margin-left:{{ overlay.badgeInset or 0 }}px{% elif overlay.corner %}left:calc({{ (box.x + box.width) * 100 }}% - 12px);top:calc({{ box.y * 100 }}% - 12px){% else %}left:max(2px,calc({{ box.x * 100 }}% - 20px));top:calc({{ (box.y + box.height / 2) * 100 }}% - 12px){% endif %}">{{ overlay.badge }}</span>{%- endif -%}
 {%- endfor -%}
 </div>{% if still.caption %}<figcaption>{{ still.caption | safe }}</figcaption>{% endif %}</figure>
