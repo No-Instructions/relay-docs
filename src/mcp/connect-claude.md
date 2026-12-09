@@ -122,8 +122,6 @@ If you can’t add Relay from the directory, for example because you’re in the
 
 4. Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). Find **Relay.md** under **Your plugins**.
 
-   {# Refreshed still slot. Use claude-connected-to-relay for the entry under Your plugins. #}
-
 If you add Relay as a custom connector from the desktop app, select **Continue connecting** when your browser asks **Finish connecting a connector?** Follow [Allow Claude to access Relay](#allow-claude-to-access-relay). When your browser shows **Connected**, select **Open Claude** to return to the app and find **Relay.md**.
 
 If Relay already works as a custom connector, you can keep using it. If you want to switch to the directory listing, remove the custom connector first so **Relay.md** appears in search.

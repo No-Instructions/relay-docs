@@ -265,34 +265,6 @@
    "targets": {}
   },
   {
-   "name": "claude-connected-to-relay",
-   "theme": "light",
-   "file": "claude-connected-to-relay-light.png",
-   "sha256": "ff9d10f2e4ef5dd2993350ab3ff21cd0ba47571218ae28052e04c162da681a17",
-   "layer": "claude-web/2026-11-30",
-   "screen": "claude-yours-active",
-   "state": "Your plugins, Relay.md under Active, Connected to Relay.md message",
-   "transientState": null,
-   "width": 830,
-   "height": 560,
-   "pixelRatio": 2,
-   "targets": {}
-  },
-  {
-   "name": "claude-connected-to-relay",
-   "theme": "dark",
-   "file": "claude-connected-to-relay-dark.png",
-   "sha256": "16e50998e5ad6cbfa4253a117cbee0032eecb54e315855d84c06fa98c3d53ff5",
-   "layer": "claude-web/2026-11-30",
-   "screen": "claude-yours-active",
-   "state": "Your plugins, Relay.md under Active, Connected to Relay.md message",
-   "transientState": null,
-   "width": 830,
-   "height": 560,
-   "pixelRatio": 2,
-   "targets": {}
-  },
-  {
    "name": "claude-code-mcp-servers-relay",
    "theme": "light",
    "file": "claude-code-mcp-servers-relay-light.png",
