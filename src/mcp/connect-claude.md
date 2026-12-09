@@ -149,11 +149,7 @@ To test with a note you know, open a Claude chat. If the connector is off, enabl
 
 If Relay says “You need a Shared Folder you can edit,” create one in [Relay Console](https://console.relay.md/relays) and connect again.
 
-If Claude shows **Reconnect** after you approve access, see [Claude says Relay didn’t respond](/mcp/claude-says-relay-didnt-respond/).
-
-If your browser shows **Couldn't connect** during setup from Claude for Mac, return to the **Relay.md** listing in the app. To try again, select **Connect** next to **Relay.md** under **Connectors**.
-
-Check the email at the top right of Relay’s **Connect Claude** screen. If it shows the wrong Relay account, don’t continue. Sign out at [Relay Console](https://console.relay.md/), then go back to the **Relay.md** listing and select **Connect** to start again with the right account.
+For anything else, ask in [Relay’s Discord](https://discord.relay.md).
 
 <span id="use-relay-in-your-claude-apps"></span>
 
