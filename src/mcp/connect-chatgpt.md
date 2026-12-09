@@ -62,12 +62,14 @@ You can't add Relay to ChatGPT from a phone. The link opens the ChatGPT app, and
 1. In a terminal where the Codex CLI is installed, run this command.
 
    ```sh
-   codex mcp add relay --url https://mcp.relay.md/mcp
+   codex mcp add {{ codexMcp.serverName }} --url https://mcp.relay.md/mcp
    ```
 
-2. If sign-in doesn’t start, run `codex mcp login relay`.
+2. If sign-in doesn’t start, run `codex mcp login {{ codexMcp.serverName }}`.
 3. In your browser, sign in to Relay, [choose Codex’s access level](#allow-chatgpt-to-access-relay), and select **Allow access**. Your browser then shows **Authentication complete**. Close the tab and go back to the terminal.
-4. Open a new Codex session and run `/mcp` to check that `relay` is connected.
+4. Open a new Codex session and run `/mcp` to check that `{{ codexMcp.serverName }}` is connected.
+
+For the full setup, see [Connect Codex](/mcp/connect-codex/).
 
 ## Allow ChatGPT to access Relay
 

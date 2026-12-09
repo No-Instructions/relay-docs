@@ -1,34 +1,39 @@
 ---
 title: Connect Codex
-description: Add the Relay MCP server to the Codex CLI and choose which notes in your Relay Servers it can read.
+description: Add Relay to Codex on your computer and choose which notes Codex can read or edit.
 layout: doc.njk
-draft: true
-permalink: false
 ---
 
-{% if docsPreviewDrafts %}
-<div id="mcp-draft-codex" style="margin-block:1.5rem;padding:1rem;border:1px dashed rgba(9,9,11,.3);border-radius:7px">
+Connect Relay to Codex so it can read and edit notes in the Relay Servers and Shared Folders you choose.
 
-**Draft, not for release.** These steps are pending end-to-end verification. Codex returns to a localhost address after sign-in, so check that the redirect succeeds. This page is unlisted: it isn’t in the sidebar and no page links to it.
+Use this setup for Codex on your computer, whether you run it in the terminal, in the Codex app, or in an IDE. Adding Relay in ChatGPT does not add it to Codex on your computer.
 
-</div>
-{% endif %}
+<span id="add-relay-to-the-cli"></span>
 
-Connect Relay to Codex to share context between them. Codex can read from and write to the Relay Servers you select. You add the Relay MCP server in the Codex CLI.
+## Add Relay in Codex
 
-## Add Relay to the CLI
-
-1. In a terminal where the Codex CLI is installed, add the Relay MCP server.
+1. In a terminal on Mac, Windows, or Linux where the Codex CLI is installed, run this command.
 
    ```sh
-   codex mcp add relay --url https://mcp.relay.md/mcp
+   codex mcp add {{ codexMcp.serverName }} --url https://mcp.relay.md/mcp
    ```
 
-2. If `codex mcp add` doesn’t start sign-in, run `codex mcp login relay`.
-3. In your browser, sign in with your Relay account, or create a free one there.
-4. On the Relay consent screen, keep **All my Relays** selected. That includes Relay Servers you join later. Codex can read notes across your Relay Servers and edit notes you have permission to edit. To limit Codex to particular Relay Servers or Shared Folders, or to read-only access, choose **Selected Relays and Shared Folders** instead. You can also change access later in [Connected apps](/console/change-assistant-access/).
-5. Select **Allow access**. If Relay says “You need a Shared Folder you can edit,” create one in [Relay Console](https://console.relay.md/relays) and connect again.
+2. If sign-in doesn’t start, run `codex mcp login {{ codexMcp.serverName }}`.
+3. In your browser, sign in to Relay and choose what Codex can access.
+
+   - **All my Relays** gives Codex access to every Shared Folder you can access, including in Relay Servers you join later.
+   - **Selected Relays and Shared Folders** gives Codex access to the Relay Servers or Shared Folders you choose. Set each to **Read only** or **Can edit**.
+
+4. Select **Allow access**. Your browser then shows **Authentication complete**. Close the tab and go back to the terminal.
+
+To change what Codex can access later, use [Connected apps](/console/change-assistant-access/).
 
 ## Check the connection
 
-Open a new Codex session and run `/mcp` to check that `relay` is connected. Then [read your first note](/mcp/#read-your-first-note).
+Open a new Codex session and run `/mcp` to check that `{{ codexMcp.serverName }}` is connected. Ask Codex to name a Shared Folder it can see on Relay.
+
+## Troubleshoot the connection
+
+If Relay says “You need a Shared Folder you can edit,” create one in [Relay Console](https://console.relay.md/relays) and connect again.
+
+For anything else, ask in [Relay’s Discord](https://discord.relay.md).

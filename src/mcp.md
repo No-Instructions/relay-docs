@@ -16,7 +16,8 @@ Connect your AI assistants to Relay with MCP to share context across your device
 - [Connect Claude](/mcp/connect-claude/)
 - [Connect ChatGPT](/mcp/connect-chatgpt/)
 - [Connect Claude Code](/mcp/connect-claude-code/)
-- To add Relay in the Codex CLI, see the [Relay MCP server settings](/mcp/server-settings/) and [OpenAI’s Codex MCP setup](https://developers.openai.com/learn/docs-mcp#quickstart). Use the same server settings for other apps that support MCP.
+- [Connect Codex](/mcp/connect-codex/)
+- For other apps that support MCP, use the [Relay MCP server settings](/mcp/server-settings/).
 
 <span id="start-with-a-shared-folder"></span>
 <span id="dont-have-a-relay-yet"></span>
