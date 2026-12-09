@@ -61,7 +61,7 @@ Back in the app, **Relay.md** shows **Connected**.
 
 ### In the Claude mobile app
 
-These steps are for the iPhone app. Android should be similar, but we haven’t checked it.
+These steps are for the iOS and Android apps.
 
 {{ responsiveClipFigure("claude-iphone-app-demo", connectClaudeClips.iphoneCustom.desktop, connectClaudeClips.iphoneCustom.phone, "Add Relay as a custom connector in the Claude iPhone app") }}
 
