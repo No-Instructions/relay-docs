@@ -157,9 +157,7 @@ For anything else, ask in [Relay’s Discord](https://discord.relay.md).
 
 Connect Relay once, then use it in these apps with the same Claude account.
 
-- [Claude chat at claude.ai](https://claude.ai/new)
-- Claude chat in the Claude desktop app on Mac, Windows, and Linux
-- Claude chat in Claude for iOS and Claude for Android
+- Claude chat at [claude.ai](https://claude.ai/new), in the Claude desktop app on Mac, Windows, and Linux, and in Claude for iOS and Claude for Android
 - Claude Cowork at claude.ai, in the Claude desktop app, and in Claude for iOS and Claude for Android
 - Claude Code in the terminal, in VS Code and JetBrains IDEs, in the Claude desktop app, at [claude.ai](https://claude.ai/code), and in Claude for iOS and Claude for Android
 
