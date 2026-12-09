@@ -161,9 +161,7 @@ Connect Relay once, then use it in these apps with the same Claude account.
 - Claude chat in the Claude desktop app on Mac, Windows, and Linux
 - Claude chat in Claude for iOS and Claude for Android
 - Claude Cowork at claude.ai, in the Claude desktop app, and in Claude for iOS and Claude for Android
-- Claude Code in the terminal, in VS Code and JetBrains IDEs, and in the Claude desktop app
-- [Claude Code at claude.ai](https://claude.ai/code)
-- The **Code** tab in Claude for iOS and Claude for Android
+- Claude Code in the terminal, in VS Code and JetBrains IDEs, in the Claude desktop app, at [claude.ai](https://claude.ai/code), and in Claude for iOS and Claude for Android
 
 To use the same notes in ChatGPT, see [Connect ChatGPT](/mcp/connect-chatgpt/).
 
