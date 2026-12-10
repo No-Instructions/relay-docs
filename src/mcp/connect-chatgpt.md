@@ -60,6 +60,10 @@ You can't add Relay to ChatGPT from a phone. The link opens the ChatGPT app, and
 
 ### From Codex
 
+If you sign in to Codex with the same ChatGPT account and workspace, Codex can use the Relay connection you added in ChatGPT. This works in Codex on the web and in the Codex CLI on your computer. To check it, ask Codex to name a Shared Folder it can see on Relay.
+
+To add Relay directly as an MCP server, follow these steps.
+
 1. In a terminal where the Codex CLI is installed, run this command.
 
    ```sh
@@ -70,7 +74,7 @@ You can't add Relay to ChatGPT from a phone. The link opens the ChatGPT app, and
 3. In your browser, sign in to Relay, [choose Codex’s access level](#allow-chatgpt-to-access-relay), and select **Allow access**. Your browser then shows **Authentication complete**. Close the tab and go back to the terminal.
 4. Open a new Codex session and run `/mcp` to check that `{{ codexMcp.serverName }}` is connected.
 
-For the full setup, see [Connect Codex](/mcp/connect-codex/).
+For more on connecting and checking Relay in Codex, see [Connect Codex](/mcp/connect-codex/).
 
 ## Allow ChatGPT to access Relay
 
@@ -103,9 +107,7 @@ For anything else, ask in [Relay’s Discord](https://discord.relay.md).
 Connect Relay once in a browser on a computer, then use it in these apps with the same ChatGPT account and workspace.
 
 - ChatGPT chat at [chatgpt.com](https://chatgpt.com/), in the desktop app for macOS and Windows, and in the mobile app for iOS and Android
-- Codex at [chatgpt.com](https://chatgpt.com/codex)
-
-Codex on your computer, in the terminal, the Codex app, or an IDE, needs its own one-time setup. See [From Codex](#from-codex).
+- Codex at [chatgpt.com](https://chatgpt.com/codex) and in the Codex CLI on your computer when you sign in with ChatGPT. See [From Codex](#from-codex).
 
 ## ChatGPT plans and workspace accounts
 

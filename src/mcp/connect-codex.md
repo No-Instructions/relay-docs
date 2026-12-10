@@ -1,16 +1,18 @@
 ---
 title: Connect Codex
-description: Add Relay to Codex on your computer and choose which notes Codex can read or edit.
+description: Use your ChatGPT connection in Codex or add Relay directly as an MCP server.
 layout: doc.njk
 ---
 
 Connect Relay to Codex so it can read and edit notes in the Relay Servers and Shared Folders you choose.
 
-Use this setup for Codex on your computer, whether you run it in the terminal, in the Codex app, or in an IDE. Adding Relay in ChatGPT does not add it to Codex on your computer.
+If you sign in to Codex with the same ChatGPT account and workspace, Codex can use the Relay connection you [added in ChatGPT](/mcp/connect-chatgpt/). This works in Codex on the web and in the Codex CLI on your computer.
 
 <span id="add-relay-to-the-cli"></span>
 
 ## Add Relay in Codex
+
+To add Relay directly as an MCP server, follow these steps.
 
 1. In a terminal on Mac, Windows, or Linux where the Codex CLI is installed, run this command.
 
@@ -30,7 +32,7 @@ To change what Codex can access later, use [Connected apps](/console/change-assi
 
 ## Check the connection
 
-Open a new Codex session and run `/mcp` to check that `{{ codexMcp.serverName }}` is connected. Ask Codex to name a Shared Folder it can see on Relay.
+Ask Codex to name a Shared Folder it can see on Relay. If you added Relay directly as an MCP server, you can also open a new Codex session and run `/mcp` to check that `{{ codexMcp.serverName }}` is connected.
 
 ## Troubleshoot the connection
 
