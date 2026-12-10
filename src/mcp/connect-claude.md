@@ -61,9 +61,17 @@ Back in the app, **Relay.md** shows **Connected**.
 
 ### In the Claude mobile app
 
-These steps are for the iOS and Android apps.
+These steps are for the Claude iPhone app.
 
 {{ responsiveClipFigure("claude-iphone-app-demo", connectClaudeClips.iphoneCustom.desktop, connectClaudeClips.iphoneCustom.phone, "Add Relay as a custom connector in the Claude iPhone app") }}
+
+1. On your iPhone, open [Add Relay in the Claude app](claude://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Relay&connectorUrl=https%3A%2F%2Fmcp.relay.md%2Fmcp). Claude opens **Add custom connector** with Relay filled in. Claude shows a notice that an external link suggested the connector.
+2. Check that the form shows **Relay** and `https://mcp.relay.md/mcp`, then tap **Continue**, then **Add**.
+3. Sign in to Relay, [choose what Claude can access](#allow-claude-to-access-relay), and tap **Allow access**. **Relay** then appears under **Connectors**.
+
+   {% set still = { name: 'claude-ios-connectors-relay', alt: 'Relay listed under Connectors in the Claude app.', width: 360, fullWidthOnPhone: true, overlays: [{ target: 'relay-row', ring: true }] } %}{% include 'ui-still.njk' %}
+
+#### If the link doesn’t open Claude
 
 1. In the Claude app, open the sidebar and tap your account at the bottom to open **Settings**. Under **App**, tap **Connectors**.
 2. In the top right, tap **+**, then **Add custom connector**.
@@ -79,7 +87,6 @@ These steps are for the iOS and Android apps.
 
 If you’ve already used your one free custom connector, you can still [add Relay as a plugin from the browser](#on-your-computer) instead.
 
-{# [UNVERIFIED: Confirm the in-app connector menus on Android.] #}
 {# [UNVERIFIED: Confirm the light-theme iPhone stills against the app. The setup recording shows dark mode.] #}
 
 <span id="in-claude-code"></span>
