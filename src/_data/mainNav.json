@@ -1,10 +1,11 @@
 [
   {
-    "title": "Product",
+    "title": "Products",
     "href": "https://relay.md/relay",
     "items": [
-      { "title": "Relay for Obsidian", "href": "https://relay.md/relay" },
-      { "title": "Relay Comments", "href": "https://relay.md/comments" },
+      { "title": "Relay for Obsidian", "href": "https://relay.md/relay", "showInFooter": true },
+      { "title": "Relay MCP", "href": "https://relay.md/mcp", "showInFooter": true },
+      { "title": "Relay Comments", "href": "https://relay.md/comments", "showInFooter": true },
       { "title": "Roadmap",        "href": "https://relay.md/roadmap" },
       { "title": "Releases",       "href": "https://relay.md/releases" }
     ]
