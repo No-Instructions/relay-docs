@@ -37,6 +37,7 @@ function paidCampaign(search) {
       ['google', 'cpc', 'b23-google-share-dec26', ['share-folder-01']],
       ['google', 'cpc', 'b23-google-sync-dec26', ['host-sync-01']],
       ['google', 'cpc', 'b23-google-ai-dec26', ['claude-notes-01']],
+      ['google', 'cpc', 'b23-google-generic-dec26', ['generic-obsidian-01']],
     );
   }
   const registered = campaigns.some(([channel, type, name, creatives]) =>

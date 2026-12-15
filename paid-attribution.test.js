@@ -19,6 +19,7 @@ const extras = 'gclid=id&gbraid=id&wbraid=id&twclid=id&rdt_cid=id&li_fat_id=id&u
 
 const countryOnly = [
   ['share-dec26', 'share-folder-01'], ['sync-dec26', 'host-sync-01'], ['ai-dec26', 'claude-notes-01'],
+  ['generic-dec26', 'generic-obsidian-01'],
 ];
 
 test('Google pairs with reviewed markets and exact social, QA and legacy entries', () => {
@@ -44,7 +45,7 @@ test('Google pairs with reviewed markets and exact social, QA and legacy entries
       accepted.push(tags('google', 'cpc', 'b23-google-' + campaign + (country && '-' + country), content));
     }
   }
-  assert.equal(accepted.length, 166);
+  assert.equal(accepted.length, 184);
   for (const expected of accepted) {
     const input = new URLSearchParams(extras + '&' + expected);
     assert.equal(paidCampaign(input)?.toString(), expected);
@@ -71,6 +72,9 @@ test('missing, duplicate, cross-campaign and unregistered tags fail as one unit'
     ...['-uk', '-zz', '-CA', '-us-us', '-de-x', '-'].map(suffix => google.replace('-ca&', suffix + '&')),
     tags('google', 'cpc', 'b23-qa-landing-dec26-us', 'qa-landing-01'),
     ...countryOnly.map(([flight, creative]) => tags('google', 'cpc', 'b23-google-' + flight, creative)),
+    tags('google', 'cpc', 'b23-google-generic-dec26-uk', 'generic-obsidian-01'),
+    tags('google', 'cpc', 'b23-google-generic-dec26-us', 'obsidian-team-01'),
+    tags('google', 'cpc', 'b23-google-starter-dec26-us', 'generic-obsidian-01'),
     tags('x', 'paid-social', 'connectors-v1', 'connectors-v1-owned'),
     tags('reddit', 'paid-social', 'move-context', 'a4-1a'),
     tags('x', 'paid-social', 'teams-v1', 'a1'),
@@ -114,6 +118,16 @@ function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = f
   assert.ok(reads.every(name => name === 'plausible_ignore'));
   return { links: elements.map(element => element.href), option: option.value, requests };
 }
+
+test('Google generic from the teams landing survives docs and returns only the approved tags', () => {
+  const generic = tags('google', 'cpc', 'b23-google-generic-dec26-gb', 'generic-obsidian-01');
+  const hrefs = ['https://relay.md/go/teams', 'https://relay.md/pricing', 'https://console.relay.md/start'];
+  const { links, requests } = visit(generic + '&' + extras, {
+    hrefs, page: '/guides/install-relay-for-obsidian/', referrer: hrefs[0] + '?' + extras,
+  });
+  assert.deepEqual(links, hrefs.map(href => href + '?' + generic));
+  assert.equal(JSON.parse(requests[0].options.body).u, origin + '/guides/install-relay-for-obsidian/?' + generic);
+});
 
 test('first touch replaces stale paid fields on published routes, survives reload and keeps plan and anchors', () => {
   const hrefs = [
