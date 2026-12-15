@@ -19,8 +19,8 @@ function referralDomain(referrer) {
   }
 }
 
-// The automatic Plausible script reads location.href and document.referrer.
-// Use the build-time path and the same validated tuple as the outbound links.
+// The stock tracker reads both URLs verbatim. Keep its automatic engagement
+// only on exact public page URLs with no referrer or a public origin alone.
 function sendDocsPageview(page, campaign) {
   if (location.origin !== 'https://docs.relay.md' || navigator.webdriver ||
       window.Cypress || window._phantom || window.__nightmare) return;
@@ -28,14 +28,27 @@ function sendDocsPageview(page, campaign) {
   function pageview() {
     try {
       if (window.localStorage.getItem('plausible_ignore') === 'true') return;
-      const url = 'https://docs.relay.md' + page + (campaign ? '?' + campaign : '');
+      const publicUrl = 'https://docs.relay.md' + page;
+      const referral = referralDomain(document.referrer);
+      const cleanReferrer = !document.referrer || document.referrer === 'https://docs.relay.md/' ||
+        (referral && (document.referrer === referral + '/' ||
+          document.referrer === referral.replace('https://', 'https://www.') + '/'));
+      if (!campaign && location.href === publicUrl && cleanReferrer) {
+        const tracker = document.createElement('script');
+        tracker.src = 'https://plausible.io/js/script.js';
+        tracker.dataset.domain = 'docs.relay.md';
+        document.head.append(tracker);
+        return;
+      }
+
+      const url = publicUrl + (campaign ? '?' + campaign : '');
       fetch('https://plausible.io/api/event', {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         credentials: 'omit',
         referrerPolicy: 'no-referrer',
         keepalive: true,
-        body: JSON.stringify({ n: 'pageview', d: 'docs.relay.md', u: url, r: referralDomain(document.referrer) }),
+        body: JSON.stringify({ n: 'pageview', d: 'docs.relay.md', u: url, r: referral }),
       }).catch(() => {});
     } catch { /* Blocked storage or analytics must not affect navigation. */ }
   }

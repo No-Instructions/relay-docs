@@ -93,10 +93,11 @@ function render(file, data) {
 const pages = ['/', '/mcp/', '/mcp/connect-claude/', '/guides/install-relay-for-obsidian/', '/0.8.12/introduction/'];
 const navigation = new Script(render('paid-navigation.njk', { collections: { all: pages.map(url => ({ url })) } }));
 
-function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = false,
+function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = false, address,
   referrer = 'https://sub.search.example.co.uk/path?email=name@example.org#private', webdriver = false } = {}) {
-  const location = new URL(host + page + '?' + search + '#private');
+  const location = new URL(address ?? host + page + '?' + search + '#private');
   const requests = [];
+  const scripts = [];
   const elements = hrefs.map(href => ({
     href,
     getAttribute(name) { return this[name]; },
@@ -105,6 +106,8 @@ function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = f
   const option = { ...elements[0], value: '/0.8.12/introduction/' };
   const document = {
     currentScript: { dataset: { page } }, referrer, baseURI: location.href,
+    createElement: tag => ({ tag, dataset: {} }),
+    head: { append: script => scripts.push(script) },
     querySelectorAll: selector => selector.startsWith('a[') ? elements : (elements.length ? [option] : []),
   };
   const reads = [];
@@ -116,7 +119,7 @@ function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = f
   navigation.runInNewContext({ location, document, window, navigator: { webdriver }, URL, URLSearchParams,
     fetch: async (endpoint, options) => { requests.push({ endpoint, options }); } });
   assert.ok(reads.every(name => name === 'plausible_ignore'));
-  return { links: elements.map(element => element.href), option: option.value, requests };
+  return { links: elements.map(element => element.href), option: option.value, requests, scripts };
 }
 
 test('Google generic from the teams landing survives docs and returns only the approved tags', () => {
@@ -166,12 +169,41 @@ test('skip same-page anchors, external apps, credentials, private routes, assets
   assert.deepEqual(visit(google + '&' + extras, { hrefs }).links, hrefs);
 });
 
+test('ordinary visits load the stock tracker once without a second pageview and respect opt-out', () => {
+  const address = origin + '/mcp/';
+  for (const referrer of ['', origin + '/', 'https://relay.md/', 'https://www.google.com/']) {
+    const { scripts, requests } = visit('', { address, referrer });
+    assert.deepEqual(scripts, [{ tag: 'script', src: 'https://plausible.io/js/script.js', dataset: { domain: 'docs.relay.md' } }]);
+    assert.equal(requests.length, 0);
+  }
+  for (const conditions of [{ optedOut: true }, { optedOut: 'blocked' }, { webdriver: true }]) {
+    const { scripts, requests } = visit('', { address, referrer: '', ...conditions });
+    assert.equal(scripts.length + requests.length, 0);
+  }
+});
+
+test('sensitive landings and referrers get only one reconstructed pageview', () => {
+  const clean = origin + '/mcp/';
+  for (const [address, referrer] of [
+    [clean + '?' + google, ''], [clean + '?gclid=private', ''], [clean + '?email=test@example.org', ''],
+    [clean + '#private', ''], [clean + '?', ''], [clean + '#', ''], [clean + 'index.html', ''],
+    [origin + '/private/', ''], [clean, origin + '/?gclid=private'], [clean, 'https://relay.md/private'],
+    [clean, 'https://private.example.org/'], [clean, 'https://user@example.org/'], [clean, 'bad'],
+  ]) {
+    const { scripts, requests } = visit('', { address, referrer });
+    assert.equal(scripts.length, 0);
+    assert.equal(requests.length, 1);
+    assert.equal(JSON.parse(requests[0].options.body).u, address.endsWith(google) ? address : clean);
+  }
+});
+
 test('Plausible receives only a build-time URL, optional registered tags and reduced referral domain', () => {
   const base = readFileSync('src/_includes/base.njk', 'utf8');
   assert.doesNotMatch(base, /plausible\.io\/js/);
   assert.match(base, /name="referrer" content="strict-origin"/);
   for (const search of [google + '&' + extras, extras, google + '&UTM_CONTENT=x', 'gclid=id', '']) {
-    const { requests } = visit(search);
+    const { requests, scripts } = visit(search);
+    assert.equal(scripts.length, 0);
     assert.equal(requests.length, 1);
     const [{ endpoint, options }] = requests;
     assert.equal(endpoint, 'https://plausible.io/api/event');
