@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin">
   <title>{{ title }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ description }}">
@@ -10,9 +11,15 @@
   <meta property="og:url" content="{{ site.url }}{{ homeDestination }}">
   <meta name="twitter:card" content="summary_large_image">
   {% if docsPreview %}<meta name="robots" content="noindex, nofollow">{% endif %}
-  <meta http-equiv="refresh" content="0;url={{ homeDestination }}">
+  <noscript><meta http-equiv="refresh" content="0;url={{ homeDestination }}"></noscript>
   <link rel="canonical" href="{{ site.url }}{{ homeDestination }}">
-  <script>location.replace({{ homeDestination | dump | safe }});</script>
+  <script>
+    {% include "paid-campaign.js" %}
+    const destination = new URL({{ homeDestination | dump | safe }}, location.origin);
+    destination.search = paidCampaign(location.search) || '';
+    destination.hash = location.hash;
+    location.replace(destination.href);
+  </script>
 </head>
 <body><a href="{{ homeDestination }}">Continue to {{ products[0].name }}</a></body>
 </html>

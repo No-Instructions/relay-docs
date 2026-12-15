@@ -1,11 +1,13 @@
 ---
 permalink: /troubleshooting/stack-icon-gray/index.html
+templateEngineOverride: njk
 eleventyExcludeFromCollections: true
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <title>Resolve local conflicts</title>
 <meta name="description" content="Resolve a local conflict when a gray stack icon accompanies a merge conflict banner.">
 <meta property="og:title" content="Resolve local conflicts">
@@ -18,6 +20,7 @@ eleventyExcludeFromCollections: true
 <body>
 <p>For a gray stack icon and a merge conflict banner, see <a href="/guides/resolve-local-conflicts/#what-the-gray-stack-icon-means">Resolve local conflicts</a>.</p>
 <script>
+{% include "paid-campaign.js" %}
 const map = {
   "what-the-gray-stack-icon-means": "what-the-gray-stack-icon-means",
   "common-causes": "find-the-affected-notes",
@@ -26,7 +29,10 @@ const map = {
   "if-you-still-need-help": "troubleshooting"
 };
 const id = location.hash.slice(1);
-location.replace("/guides/resolve-local-conflicts/#" + (map[id] || "what-the-gray-stack-icon-means"));
+const destination = new URL("/guides/resolve-local-conflicts/", location.origin);
+destination.search = paidCampaign(location.search) || '';
+destination.hash = Object.hasOwn(map, id) ? map[id] : "what-the-gray-stack-icon-means";
+location.replace(destination.href);
 </script>
 </body>
 </html>

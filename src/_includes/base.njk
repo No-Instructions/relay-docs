@@ -11,6 +11,7 @@
 <html lang="en"{% if products.length > 1 %} class="multi-product"{% endif %}>
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {% if currentProduct and currentProduct.versions.length %}<meta name="relay-docs-edition" content="{{ (currentProduct | versionForUrl(page.url)).label }}" />{% endif %}
     {% if docsPreview %}<meta name="robots" content="noindex, nofollow" />{% endif %}
@@ -73,8 +74,7 @@
       })();
     </script>
 
-    <!-- Plausible Analytics -->
-    <script defer data-domain="docs.relay.md" src="https://plausible.io/js/script.js"></script>
+    <script defer src="/assets/js/paid-navigation.js"{% if not docsPreview %} data-page="{{ page.url }}"{% endif %}></script>
     {% if responsiveClips %}<script defer src="/assets/js/responsive-clips.js"></script>{% endif %}
     {% if commentsAnimation %}<script src="/assets/js/comments-animation-size.js"></script>{% endif %}
     {% if docsPreview and page.url in baselineReviewRoutes %}

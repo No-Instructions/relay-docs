@@ -1,0 +1,67 @@
+---
+permalink: /assets/js/paid-navigation.js
+eleventyExcludeFromCollections: true
+---
+(() => {
+  'use strict';
+  {% include "paid-campaign.js" %}
+  {% include "docs-pageview.js" %}
+
+  // Restrict navigation to published docs (including versioned pages) and
+  // known public handoffs. An arbitrary URL on a Relay host can be private.
+  const docs = new Set([
+    {%- for entry in collections.all %}{% if entry.url %}
+    {{ entry.url | dump | safe }},
+    {%- endif %}{% endfor %}
+  ]);
+  const campaign = paidCampaign(location.search);
+  const page = document.currentScript.dataset.page;
+  if (docs.has(page)) sendDocsPageview(page, campaign);
+  if (!campaign) return;
+
+  const marketing = new Set([
+    '/', '/relay', '/comments', '/mcp', '/pricing', '/roadmap', '/releases', '/relay/releases',
+    '/status', '/blog', '/updates', '/blog/self-hosting-is-free', '/blog/we-dont-charge-for-privacy',
+    '/updates/multiplayer-canvas', '/updates/relay-0-8-12',
+    '/go/obsidian-mcp', '/go/teams', '/go/teams-work',
+  ]);
+  const consoleEntries = new Set(['/', '/start', '/buy']);
+
+  function publicDestination(url) {
+    if (url.username || url.password) return false;
+    const path = url.pathname.replace(/\/$/, '') || '/';
+    if (url.origin === location.origin || url.origin === 'https://docs.relay.md') {
+      return docs.has(path === '/' ? path : path + '/');
+    }
+    if (url.origin === 'https://relay.md') return marketing.has(path);
+    if (url.origin !== 'https://console.relay.md') return false;
+    if (path === '/relays' || path === '/mcp/connections') {
+      return !url.search && !url.hash;
+    }
+    return consoleEntries.has(path);
+  }
+
+  function decorate(element, attribute) {
+    const href = element.getAttribute(attribute).trim();
+    if (!href || href.startsWith('#')) return;
+    let url;
+    try { url = new URL(href, document.baseURI); } catch { return; }
+    if (!publicDestination(url)) return;
+
+    // Keep authored plan options and anchors. Never merge campaigns or
+    // decorate a link carrying an auth flow or an unknown query parameter.
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^(?:utm_.*|gclid|gbraid|wbraid|twclid|rdt_cid|li_fat_id|fbclid|msclkid|c|src)$/i.test(key)) {
+        url.searchParams.delete(key);
+      } else if (!['plan', 'entry', 'variant', 'quantity', 'version'].includes(key)) {
+        return;
+      }
+    }
+    for (const [key, value] of campaign) url.searchParams.set(key, value);
+    element.setAttribute(attribute, url.href);
+  }
+
+  // Real hrefs cover keyboard, modified clicks, new tabs and copied links.
+  document.querySelectorAll('a[href]:not([download])').forEach(link => decorate(link, 'href'));
+  document.querySelectorAll('.product-version-select option[value]').forEach(option => decorate(option, 'value'));
+})();
