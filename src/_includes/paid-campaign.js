@@ -23,6 +23,7 @@ function paidCampaign(search) {
     ['google', 'cpc', 'b23-google-generic-dec26', ['generic-obsidian-01']],
     ['reddit', 'paid-social', 'b23-collab-reddit-dec26', ['c1-collab-dec26']],
     ['x', 'paid-social', 'b23-x-collab-dec26', ['c1-collab-dec26']],
+    ['x', 'paid-social', 'b23-x-mcp-dec26', ['d21', 'd26', 'r64', 'd31-4']],
     ['x', 'paid-social', 'b23-x-starter-dec26', ['c1-starter-dec26']],
     ['linkedin', 'paid-social', 'b23-linkedin-starter-dec26', ['team-01']],
     ['google', 'cpc', 'b23-qa-landing-dec26', ['qa-landing-01']],

@@ -15,6 +15,7 @@ function tags(...values) {
 }
 const google = tags('google', 'cpc', 'b23-google-obsidian-mcp-ca', 'folder-both-01');
 const reddit = tags('reddit', 'paid-social', 'b23-collab-reddit-dec26', 'c1-collab-dec26');
+const xMcpCreatives = ['d21', 'd26', 'r64', 'd31-4'];
 const extras = 'gclid=id&gbraid=id&wbraid=id&twclid=id&rdt_cid=id&li_fat_id=id&utm_term=term&email=name%40example.org&src=other&c=other&extra=value';
 
 const googlePairs = [
@@ -29,6 +30,7 @@ test('Google pairs with or without a reviewed market and exact social, QA and le
   const accepted = [
     reddit,
     tags('x', 'paid-social', 'b23-x-collab-dec26', 'c1-collab-dec26'),
+    ...xMcpCreatives.map(content => tags('x', 'paid-social', 'b23-x-mcp-dec26', content)),
     tags('x', 'paid-social', 'b23-x-starter-dec26', 'c1-starter-dec26'),
     tags('linkedin', 'paid-social', 'b23-linkedin-starter-dec26', 'team-01'),
     tags('google', 'cpc', 'b23-qa-landing-dec26', 'qa-landing-01'),
@@ -43,7 +45,7 @@ test('Google pairs with or without a reviewed market and exact social, QA and le
       accepted.push(tags('google', 'cpc', 'b23-google-' + campaign + (country && '-' + country), content));
     }
   }
-  assert.equal(accepted.length, 188);
+  assert.equal(accepted.length, 192);
   for (const expected of accepted) {
     const input = new URLSearchParams(extras + '&' + expected);
     assert.equal(paidCampaign(input)?.toString(), expected);
@@ -130,6 +132,26 @@ function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = f
   assert.ok(reads.every(name => name === 'plausible_ignore'));
   return { links: elements.map(element => element.href), option: option.value, requests, scripts };
 }
+
+test('X MCP accepts only the four registered creatives on their exact channel and campaign', () => {
+  const hrefs = ['https://docs.relay.md/mcp/connect-claude/', 'https://relay.md/pricing', 'https://console.relay.md/start'];
+  for (const content of xMcpCreatives) {
+    const query = tags('x', 'paid-social', 'b23-x-mcp-dec26', content);
+    const { links, requests } = visit(query + '&' + extras, { hrefs });
+    assert.deepEqual(links, hrefs.map(href => href + '?' + query));
+    assert.equal(JSON.parse(requests[0].options.body).u, origin + '/mcp/?' + query);
+    for (const invalid of [
+      tags('reddit', 'paid-social', 'b23-x-mcp-dec26', content),
+      tags('x', 'cpc', 'b23-x-mcp-dec26', content),
+      tags('x', 'paid-social', 'b23-x-mcp-dec26-us', content),
+      tags('x', 'paid-social', 'b23-x-collab-dec26', content),
+      query + '&utm_content=' + content,
+    ]) assert.equal(paidCampaign(invalid), null, invalid);
+  }
+  for (const content of ['d31', 'd31-04', 'd31-5', 'D21', 'r65', 'c1-collab-dec26']) {
+    assert.equal(paidCampaign(tags('x', 'paid-social', 'b23-x-mcp-dec26', content)), null, content);
+  }
+});
 
 test('Google generic from the teams landing survives docs and returns only the approved tags', () => {
   const generic = tags('google', 'cpc', 'b23-google-generic-dec26-gb', 'generic-obsidian-01');
