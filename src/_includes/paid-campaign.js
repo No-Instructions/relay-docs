@@ -17,6 +17,10 @@ function paidCampaign(search) {
     ['google', 'cpc', 'b23-google-collab-dec26', ['collab-history-01']],
     ['google', 'cpc', 'b23-google-brand-dec26', ['brand-history-01']],
     ['google', 'cpc', 'b23-google-starter-dec26', ['obsidian-team-01']],
+    ['google', 'cpc', 'b23-google-share-dec26', ['share-folder-01']],
+    ['google', 'cpc', 'b23-google-sync-dec26', ['host-sync-01']],
+    ['google', 'cpc', 'b23-google-ai-dec26', ['claude-notes-01']],
+    ['google', 'cpc', 'b23-google-generic-dec26', ['generic-obsidian-01']],
     ['reddit', 'paid-social', 'b23-collab-reddit-dec26', ['c1-collab-dec26']],
     ['x', 'paid-social', 'b23-x-collab-dec26', ['c1-collab-dec26']],
     ['x', 'paid-social', 'b23-x-starter-dec26', ['c1-starter-dec26']],
@@ -31,15 +35,6 @@ function paidCampaign(search) {
     ['linkedin', 'paid-social', 'obsidian_for_work', ['Ad_1_22Oct2026']],
     ['linkedin', 'paid_social', 'obsidian_for_work', ['Ad_1_22Oct2026']],
   ];
-  // These flights have no unsuffixed legacy links.
-  if (flight !== campaign) {
-    campaigns.push(
-      ['google', 'cpc', 'b23-google-share-dec26', ['share-folder-01']],
-      ['google', 'cpc', 'b23-google-sync-dec26', ['host-sync-01']],
-      ['google', 'cpc', 'b23-google-ai-dec26', ['claude-notes-01']],
-      ['google', 'cpc', 'b23-google-generic-dec26', ['generic-obsidian-01']],
-    );
-  }
   const registered = campaigns.some(([channel, type, name, creatives]) =>
     channel === source && type === medium && name === flight && creatives.includes(content));
   return registered ? new URLSearchParams(keys.map(key => [key, input.get(key)])) : null;

@@ -17,12 +17,15 @@ const google = tags('google', 'cpc', 'b23-google-obsidian-mcp-ca', 'folder-both-
 const reddit = tags('reddit', 'paid-social', 'b23-collab-reddit-dec26', 'c1-collab-dec26');
 const extras = 'gclid=id&gbraid=id&wbraid=id&twclid=id&rdt_cid=id&li_fat_id=id&utm_term=term&email=name%40example.org&src=other&c=other&extra=value';
 
-const countryOnly = [
+const googlePairs = [
+  ['obsidian-mcp', 'folder-both-01'], ['obsidian-mcp', 'folder-claude-01'],
+  ['brand-dec26', 'brand-history-01'], ['collab-dec26', 'collab-history-01'],
+  ['starter-dec26', 'obsidian-team-01'],
   ['share-dec26', 'share-folder-01'], ['sync-dec26', 'host-sync-01'], ['ai-dec26', 'claude-notes-01'],
   ['generic-dec26', 'generic-obsidian-01'],
 ];
 
-test('Google pairs with reviewed markets and exact social, QA and legacy entries', () => {
+test('Google pairs with or without a reviewed market and exact social, QA and legacy entries', () => {
   const accepted = [
     reddit,
     tags('x', 'paid-social', 'b23-x-collab-dec26', 'c1-collab-dec26'),
@@ -35,21 +38,33 @@ test('Google pairs with reviewed markets and exact social, QA and legacy entries
     ...['a1', 'a2', 'a3'].map(name => tags('x', 'paid-social', 'any-ai-v1', name)),
     ...['b1', 'b2', 'b3'].map(name => tags('x', 'paid-social', 'teams-v1', name)),
   ];
-  for (const country of ' at au be ca ch de dk es fi fr gb ie it nl no nz se us'.split(' ')) {
-    for (const [campaign, content] of [
-      ['obsidian-mcp', 'folder-both-01'], ['obsidian-mcp', 'folder-claude-01'],
-      ['brand-dec26', 'brand-history-01'], ['collab-dec26', 'collab-history-01'],
-      ['starter-dec26', 'obsidian-team-01'],
-      ...(country ? countryOnly : []),
-    ]) {
+  for (const country of ['', ...'at au be ca ch de dk es fi fr gb ie it nl no nz se us'.split(' ')]) {
+    for (const [campaign, content] of googlePairs) {
       accepted.push(tags('google', 'cpc', 'b23-google-' + campaign + (country && '-' + country), content));
     }
   }
-  assert.equal(accepted.length, 184);
+  assert.equal(accepted.length, 188);
   for (const expected of accepted) {
     const input = new URLSearchParams(extras + '&' + expected);
     assert.equal(paidCampaign(input)?.toString(), expected);
     assert.equal(input.get('extra'), 'value');
+  }
+});
+
+test('Google campaigns reject mismatched creatives and malformed market suffixes', () => {
+  for (const [campaign, content] of googlePairs) {
+    const name = 'b23-google-' + campaign;
+    for (const [otherCampaign, otherContent] of googlePairs) {
+      if (campaign === otherCampaign) continue;
+      for (const suffix of ['', '-us']) {
+        const query = tags('google', 'cpc', name + suffix, otherContent);
+        assert.equal(paidCampaign(query), null, query);
+      }
+    }
+    for (const suffix of ['-uk', '-zz', '-CA', '-us-us', '-de-x', '-']) {
+      const query = tags('google', 'cpc', name + suffix, content);
+      assert.equal(paidCampaign(query), null, query);
+    }
   }
 });
 
@@ -68,13 +83,7 @@ test('missing, duplicate, cross-campaign and unregistered tags fail as one unit'
   }
   for (const query of [
     '', extras, reddit.replace('reddit', 'x'), google.replace('cpc', 'paid-social'),
-    google.replace('folder-both-01', 'collab-history-01'), google.replace('obsidian-mcp', 'brand-dec26'),
-    ...['-uk', '-zz', '-CA', '-us-us', '-de-x', '-'].map(suffix => google.replace('-ca&', suffix + '&')),
     tags('google', 'cpc', 'b23-qa-landing-dec26-us', 'qa-landing-01'),
-    ...countryOnly.map(([flight, creative]) => tags('google', 'cpc', 'b23-google-' + flight, creative)),
-    tags('google', 'cpc', 'b23-google-generic-dec26-uk', 'generic-obsidian-01'),
-    tags('google', 'cpc', 'b23-google-generic-dec26-us', 'obsidian-team-01'),
-    tags('google', 'cpc', 'b23-google-starter-dec26-us', 'generic-obsidian-01'),
     tags('x', 'paid-social', 'connectors-v1', 'connectors-v1-owned'),
     tags('reddit', 'paid-social', 'move-context', 'a4-1a'),
     tags('x', 'paid-social', 'teams-v1', 'a1'),
