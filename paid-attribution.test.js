@@ -16,6 +16,7 @@ function tags(...values) {
 const google = tags('google', 'cpc', 'b23-google-obsidian-mcp-ca', 'folder-both-01');
 const reddit = tags('reddit', 'paid-social', 'b23-collab-reddit-dec26', 'c1-collab-dec26');
 const xMcpCreatives = ['d21', 'd26', 'r64', 'd31-4'];
+const obsidianMcpSocial = [['x', 'b23-x-obsidian-mcp'], ['reddit', 'b23-obsidian-mcp-reddit']];
 const extras = 'gclid=id&gbraid=id&wbraid=id&twclid=id&rdt_cid=id&li_fat_id=id&utm_term=term&email=name%40example.org&src=other&c=other&extra=value';
 
 const googlePairs = [
@@ -31,6 +32,7 @@ test('Google pairs with or without a reviewed market and exact social, QA and le
     reddit,
     tags('x', 'paid-social', 'b23-x-collab-dec26', 'c1-collab-dec26'),
     ...xMcpCreatives.map(content => tags('x', 'paid-social', 'b23-x-mcp-dec26', content)),
+    ...obsidianMcpSocial.map(([source, campaign]) => tags(source, 'paid-social', campaign, 'obsidian-folder-01')),
     tags('x', 'paid-social', 'b23-x-starter-dec26', 'c1-starter-dec26'),
     tags('linkedin', 'paid-social', 'b23-linkedin-starter-dec26', 'team-01'),
     tags('google', 'cpc', 'b23-qa-landing-dec26', 'qa-landing-01'),
@@ -45,7 +47,7 @@ test('Google pairs with or without a reviewed market and exact social, QA and le
       accepted.push(tags('google', 'cpc', 'b23-google-' + campaign + (country && '-' + country), content));
     }
   }
-  assert.equal(accepted.length, 192);
+  assert.equal(accepted.length, 194);
   for (const expected of accepted) {
     const input = new URLSearchParams(extras + '&' + expected);
     assert.equal(paidCampaign(input)?.toString(), expected);
@@ -132,6 +134,26 @@ function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = f
   assert.ok(reads.every(name => name === 'plausible_ignore'));
   return { links: elements.map(element => element.href), option: option.value, requests, scripts };
 }
+
+test('Obsidian MCP accepts only the exact X and Reddit pairs without country suffixes', () => {
+  const hrefs = ['https://relay.md/go/obsidian-mcp', origin + '/mcp/connect-claude/', 'https://console.relay.md/start'];
+  for (const [source, campaign] of obsidianMcpSocial) {
+    const content = 'obsidian-folder-01';
+    const query = tags(source, 'paid-social', campaign, content);
+    const { links, requests } = visit(query + '&' + extras, { hrefs, referrer: hrefs[0] });
+    assert.deepEqual(links, hrefs.map(href => href + '?' + query));
+    assert.equal(JSON.parse(requests[0].options.body).u, origin + '/mcp/?' + query);
+    for (const invalid of [
+      tags(source === 'x' ? 'reddit' : 'x', 'paid-social', campaign, content),
+      tags(source, 'cpc', campaign, content),
+      tags(source, 'paid-social', campaign + '-us', content),
+      tags(source, 'paid-social', campaign, 'folder-both-01'),
+      tags(source, 'paid-social', campaign, 'obsidian-folder-02'),
+      tags(source, 'paid-social', source === 'x' ? 'b23-x-mcp-dec26' : 'b23-collab-reddit-dec26', content),
+      query + '&UTM_CONTENT=' + content,
+    ]) assert.equal(paidCampaign(invalid), null, invalid);
+  }
+});
 
 test('X MCP accepts only the four registered creatives on their exact channel and campaign', () => {
   const hrefs = ['https://docs.relay.md/mcp/connect-claude/', 'https://relay.md/pricing', 'https://console.relay.md/start'];
