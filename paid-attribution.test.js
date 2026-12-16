@@ -16,7 +16,14 @@ function tags(...values) {
 const google = tags('google', 'cpc', 'b23-google-obsidian-mcp-ca', 'folder-both-01');
 const reddit = tags('reddit', 'paid-social', 'b23-collab-reddit-dec26', 'c1-collab-dec26');
 const xMcpCreatives = ['d21', 'd26', 'r64', 'd31-4'];
-const chatgptCreatives = ['edit-note-01', 'read-note-01', 'handoff-01', 'share-folder-01', 'teams-01'];
+const chatgptLandings = {
+  'https://relay.md/go/obsidian-mcp': [
+    'edit-note-01', 'edit-chat-01', 'handoff-01', 'save-chat-01',
+    'read-note-01', 'use-obsidian-01', 'connect-01', 'context-01',
+  ],
+  'https://relay.md/go/teams': ['teams-01', 'share-folder-01', 'think-01'],
+};
+const chatgptCreatives = Object.values(chatgptLandings).flat();
 const obsidianMcpSocial = [
   ['x', 'b23-x-obsidian-mcp', 'obsidian-folder-01'],
   ['x', 'b23-x-obsidian-mcp', 'obsidian-network-01'],
@@ -54,7 +61,7 @@ test('Google pairs with or without a reviewed market and exact social, QA and le
       accepted.push(tags('google', 'cpc', 'b23-google-' + campaign + (country && '-' + country), content));
     }
   }
-  assert.equal(accepted.length, 201);
+  assert.equal(accepted.length, 207);
   for (const expected of accepted) {
     const input = new URLSearchParams(extras + '&' + expected);
     assert.equal(paidCampaign(input)?.toString(), expected);
@@ -74,7 +81,8 @@ test('ChatGPT ads reject channel swaps, country suffixes, macros and legacy crea
       tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content) + '&UTM_CONTENT=chat-01',
     ]) assert.equal(paidCampaign(query), null, query);
   }
-  for (const content of ['chat-01', 'edit-note-02', 'teams', 'Teams-01', '{{ad.id}}', '{creative}', '']) {
+  for (const content of ['chat-01', 'edit-note-02', 'edit-chat-02', 'use-obsidian', 'think-1',
+    'connect-02', 'context-01-us', 'save-chat-02', 'teams', 'Teams-01', '{{ad.id}}', '{creative}', '']) {
     assert.equal(paidCampaign(tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content)), null, content);
   }
 });
@@ -127,7 +135,7 @@ function render(file, data) {
   const template = readFileSync('src/' + file, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
   return templates.renderString(template, data);
 }
-const pages = ['/', '/mcp/', '/mcp/connect-claude/', '/guides/install-relay-for-obsidian/', '/0.8.12/introduction/'];
+const pages = ['/', '/mcp/', '/mcp/connect-claude/', '/mcp/connect-chatgpt/', '/guides/install-relay-for-obsidian/', '/0.8.12/introduction/'];
 const navigation = new Script(render('paid-navigation.njk', { collections: { all: pages.map(url => ({ url })) } }));
 
 function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = false, address,
@@ -158,6 +166,24 @@ function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = f
   assert.ok(reads.every(name => name === 'plausible_ignore'));
   return { links: elements.map(element => element.href), option: option.value, requests, scripts };
 }
+
+test('ChatGPT ad handoffs keep eleven distinct headline labels and only the four approved fields', () => {
+  const urls = new Map();
+  for (const [landing, creatives] of Object.entries(chatgptLandings)) {
+    const hrefs = [landing, origin + '/mcp/connect-chatgpt/', 'https://console.relay.md/start'];
+    for (const creative of creatives) {
+      const query = tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', creative);
+      const { links, requests } = visit(query + '&' + extras, { hrefs, referrer: landing });
+      assert.deepEqual(links, hrefs.map(href => href + '?' + query));
+      assert.equal(JSON.parse(requests[0].options.body).u, origin + '/mcp/?' + query);
+      urls.set(creative, links[0]);
+    }
+  }
+  assert.equal(urls.size, 11);
+  for (const [original, variant] of [['edit-note-01', 'edit-chat-01'], ['handoff-01', 'save-chat-01']]) {
+    assert.equal(urls.get(original).replace('utm_content=' + original, 'utm_content=' + variant), urls.get(variant));
+  }
+});
 
 test('Obsidian MCP accepts only the exact X and Reddit pairs without country suffixes', () => {
   const hrefs = ['https://relay.md/go/obsidian-mcp', origin + '/mcp/connect-claude/', 'https://console.relay.md/start'];
