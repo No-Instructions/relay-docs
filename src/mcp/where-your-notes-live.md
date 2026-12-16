@@ -33,7 +33,7 @@ An assistant can list folders and open notes only within the access you gave it.
 
 To keep your notes as files on your own computer, [set up Relay for Obsidian](/guides/set-up-relay/). Each Shared Folder syncs to a folder of Markdown files in your vault, and you can open those files in any app, with or without Relay.
 
-You can [host a Relay Server yourself](/guides/choose-how-to-host-relay/) for collaboration in Obsidian. Relay MCP works only with Relay Servers hosted on Relay Cloud.
+You can also [host a Relay Server yourself](/guides/choose-how-to-host-relay/). Relay MCP connects to Relay Servers hosted on Relay Cloud. MCP for self-hosted Relay Servers is coming soon.
 
 ## Related guides
 

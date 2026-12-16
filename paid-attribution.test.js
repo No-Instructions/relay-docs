@@ -108,7 +108,7 @@ function render(file, data) {
   const template = readFileSync('src/' + file, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
   return templates.renderString(template, data);
 }
-const pages = ['/', '/mcp/', '/mcp/connect-claude/', '/guides/install-relay-for-obsidian/', '/0.8.12/introduction/'];
+const pages = ['/', '/mcp/', '/mcp/obsidian/', '/mcp/connect-claude/', '/guides/install-relay-for-obsidian/', '/0.8.12/introduction/'];
 const navigation = new Script(render('paid-navigation.njk', { collections: { all: pages.map(url => ({ url })) } }));
 
 function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = false, address,
@@ -178,6 +178,24 @@ test('X MCP accepts only the four registered creatives on their exact channel an
   for (const content of ['d31', 'd31-04', 'd31-5', 'D21', 'r65', 'c1-collab-dec26']) {
     assert.equal(paidCampaign(tags('x', 'paid-social', 'b23-x-mcp-dec26', content)), null, content);
   }
+});
+
+test('one-folder guide preserves first touch through setup links, permission anchors and Console', () => {
+  const setup = origin + '/mcp/connect-claude/';
+  const guide = origin + '/mcp/obsidian/';
+  const access = '#give-your-assistant-read-only-access';
+  const consoleLink = 'https://console.relay.md/mcp/connections';
+  for (const [source, campaign, content] of obsidianMcpSocial) {
+    const query = tags(source, 'paid-social', campaign, content);
+    const entry = visit(query + '&' + extras, { hrefs: [guide] });
+    assert.deepEqual(entry.links, [guide + '?' + query]);
+    const handoff = visit(query, { page: '/mcp/obsidian/', hrefs: [setup, consoleLink] });
+    assert.deepEqual(handoff.links, [setup + '?' + query, consoleLink + '?' + query]);
+    const back = visit(query, { page: '/mcp/connect-claude/', hrefs: [guide + access] });
+    assert.deepEqual(back.links, [guide + '?' + query + access]);
+  }
+  const hrefs = [guide, guide + access, setup, consoleLink];
+  assert.deepEqual(visit('', { hrefs }).links, hrefs);
 });
 
 test('Google generic from the teams landing survives docs and returns only the approved tags', () => {

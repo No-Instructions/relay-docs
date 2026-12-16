@@ -165,6 +165,10 @@
             "title": "Connect an assistant",
             "children": [
               {
+                "title": "Use an Obsidian folder",
+                "path": "mcp/obsidian"
+              },
+              {
                 "title": "Connect Claude",
                 "path": "mcp/connect-claude"
               },

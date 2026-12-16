@@ -13,6 +13,8 @@ Relay MCP connects your AI assistants to Markdown notes in Shared Folders on Rel
 
 ## Connect your assistants
 
+Starting in Obsidian? [Try Claude or ChatGPT with one folder from your vault](/mcp/obsidian/). You’ll start with read-only access and check the result in Obsidian.
+
 - [Connect Claude](/mcp/connect-claude/)
 - [Connect ChatGPT](/mcp/connect-chatgpt/)
 - [Connect Claude Code](/mcp/connect-claude-code/)
