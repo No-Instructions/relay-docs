@@ -8,8 +8,6 @@ hideInlineToc: true
 
 Connect Relay to ChatGPT so it can read and edit notes in the Shared Folders you choose.
 
-Using Obsidian? [Try ChatGPT with one folder from your vault](/mcp/obsidian/) and check what it can read before you allow edits.
-
 {% from "responsive-clip.njk" import responsiveClipFigure %}
 {% set chatgptSetup = "/assets/relay-mcp/relay-mcp-chatgpt-add-server-v2-c02dfb52/index.html" %}
 
@@ -81,7 +79,7 @@ For more on connecting and checking Relay in Codex, see [Connect Codex](/mcp/con
 ## Allow ChatGPT to access Relay
 
 1. If Relay asks you to sign in, choose Google, Microsoft, or GitHub. If you don’t have a Relay account, select **Get started** to create one for free.
-2. On Relay’s access screen, **All my Relays** is selected by default. This gives ChatGPT access to every Shared Folder you can access on Relay Cloud, including on servers you join later. ChatGPT can edit notes you have permission to edit. To [limit ChatGPT to one folder](/mcp/obsidian/#give-your-assistant-read-only-access) or choose read-only access, select **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
+2. On Relay’s access screen, leave **All my Relays** selected to give your assistant access to every Shared Folder you can access, including in Relay Servers you join later. With write access, your assistant can edit notes you have permission to edit. To limit access to specific Relay Servers or Shared Folders, or to make it read-only, choose **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
 3. Select **Allow access** to finish connecting.
 
    {% set still = { name: 'relay-connect-chatgpt-consent', alt: 'The Connect ChatGPT screen with the access choices and Allow access.', overlays: [{ target: 'allow', ring: true }] } %}{% include 'ui-still.njk' %}

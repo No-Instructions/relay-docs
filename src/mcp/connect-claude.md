@@ -18,8 +18,6 @@ connectClaudeClips:
 
 Connect Relay to Claude so Claude can read and edit notes in the Relay Servers and Shared Folders you choose.
 
-Using Obsidian? [Try Claude with one folder from your vault](/mcp/obsidian/) and check what it can read before you allow edits.
-
 {% from "responsive-clip.njk" import responsiveClipFigure %}
 
 {{ responsiveClipFigure("claude-directory-quick-start-demo", connectClaudeClips.computerDirectory.desktop, connectClaudeClips.computerDirectory.phone, "Add Relay from Claude’s directory on a computer") }}
@@ -140,7 +138,7 @@ If Relay already works as a custom connector, you can keep using it. If you want
 ## Allow Claude to access Relay
 
 1. If Relay asks you to sign in, choose Google, Microsoft, or GitHub. If you don’t have a Relay account, select **Get started** to create one for free.
-2. On Relay’s **Connect Claude** screen, **All my Relays** is selected by default. This gives Claude access to every Shared Folder you can access on Relay Cloud, including on servers you join later. Claude can edit notes you have permission to edit. To [limit Claude to one folder](/mcp/obsidian/#give-your-assistant-read-only-access) or choose read-only access, select **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
+2. On Relay’s **Connect Claude** screen, leave **All my Relays** selected to give Claude access to every Shared Folder you can access, including in Relay Servers you join later. Claude can edit notes you have permission to edit. To limit access to specific Relay Servers or Shared Folders, or to make it read-only, choose **Selected Relays and Shared Folders**. You can change access later in [Connected apps](/console/change-assistant-access/).
 
    {% set still = { name: 'relay-connect-claude-consent', alt: 'Relay’s Connect Claude screen with All my Relays selected and the Allow access button.', width: 704 } %}{% include 'ui-still.njk' %}
 
