@@ -15,6 +15,7 @@ function tags(...values) {
 }
 const google = tags('google', 'cpc', 'b23-google-obsidian-mcp-ca', 'folder-both-01');
 const reddit = tags('reddit', 'paid-social', 'b23-collab-reddit-dec26', 'c1-collab-dec26');
+// Fixed regression samples from the last registry. New B23 labels need no additions here.
 const xMcpCreatives = ['d21', 'd26', 'r64', 'd31-4'];
 const chatgptLandings = {
   'https://relay.md/go/obsidian-mcp': [
@@ -40,7 +41,7 @@ const googlePairs = [
   ['generic-dec26', 'generic-obsidian-01'],
 ];
 
-test('Google pairs with or without a reviewed market and exact social, QA and legacy entries', () => {
+test('all 207 previously registered combinations still work, including Google country suffixes', () => {
   const accepted = [
     reddit,
     tags('x', 'paid-social', 'b23-x-collab-dec26', 'c1-collab-dec26'),
@@ -69,57 +70,100 @@ test('Google pairs with or without a reviewed market and exact social, QA and le
   }
 });
 
-test('ChatGPT ads reject channel swaps, country suffixes, macros and legacy creative mixups', () => {
-  for (const content of chatgptCreatives) {
-    for (const query of [
-      tags('x', 'paid-social', 'b23-chatgpt-dec26', content),
-      tags('chatgpt', 'paid-social', 'b23-chatgpt-dec26', content),
-      tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26-us', content),
-      tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26-{{country}}', content),
-      tags('chatgpt', 'paid-chat', 'chatgpt-v1', content),
-      tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content + '-us'),
-      tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content) + '&UTM_CONTENT=chat-01',
-    ]) assert.equal(paidCampaign(query), null, query);
+const channels = [
+  ['chatgpt', 'paid-chat', 'b23-chatgpt-new-notes'],
+  ['google', 'cpc', 'b23-google-notes-jp'],
+  ['x', 'paid-social', 'b23-x-new-launch'],
+  ['reddit', 'paid-social', 'b23-new-launch-reddit'],
+  ['linkedin', 'paid-social', 'b23-linkedin-new-launch'],
+];
+
+test('new B23 campaigns and independent creatives work only for the matching source and medium', () => {
+  for (const [source, medium, campaign] of channels) {
+    for (const content of ['plain', 'd22', 'edit-note-02', 'abc123', 'share-folder-01', 'new-label-uk']) {
+      const query = tags(source, medium, campaign, content);
+      assert.equal(paidCampaign(query)?.toString(), query);
+    }
+    for (const [otherSource, otherMedium] of channels) {
+      if (otherSource === source) continue;
+      assert.equal(paidCampaign(tags(otherSource, otherMedium, campaign, 'fresh')), null);
+      if (otherMedium !== medium) assert.equal(paidCampaign(tags(source, otherMedium, campaign, 'fresh')), null);
+    }
   }
-  for (const content of ['chat-01', 'edit-note-02', 'edit-chat-02', 'use-obsidian', 'think-1',
-    'connect-02', 'context-01-us', 'save-chat-02', 'teams', 'Teams-01', '{{ad.id}}', '{creative}', '']) {
-    assert.equal(paidCampaign(tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content)), null, content);
+  for (const query of [
+    tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26-us', 'edit-note-02'),
+    tags('google', 'cpc', 'b23-google-obsidian-mcp-ca', 'brand-history-01'),
+    tags('x', 'paid-social', 'b23-x-mcp-dec26-us', 'd31-5'),
+    tags('reddit', 'paid-social', 'b23-collab-reddit-dec26', 'fresh'),
+    tags('reddit', 'paid-social', 'b23-obsidian-mcp-reddit', 'obsidian-network-02'),
+  ]) assert.equal(paidCampaign(query)?.toString(), query);
+});
+
+test('the 40-character limit is inclusive for each field', () => {
+  const campaign = 'b23-google-new-workflows-for-our-team-gb';
+  const content = 'collaborate-on-project-notes-from-mobile';
+  const query = tags('google', 'cpc', campaign, content);
+  assert.equal(paidCampaign(query)?.toString(), query);
+  assert.equal(paidCampaign(tags('google', 'cpc', campaign + 's', content)), null);
+  assert.equal(paidCampaign(tags('google', 'cpc', campaign, content + 's')), null);
+});
+
+test('unsafe labels in either field invalidate the whole tuple', () => {
+  for (const label of [
+    '', '-note', 'note-', 'one--two', 'Mixed', 'a_b', 'a.b', 'a/b', 'a b', 'a+b', 'é',
+    'abc\n', 'abc\0', 'name@example.org', '{{ad.id}}', '{creative}', '%7Bprivate%7D',
+    '123', '12-34', 'ad-123456789', 'ad-12345-67890', 'zz00001zz00002a', 'id-zz00001zz00002a-new',
+    'abcdef0123456789abcdef01', '12345678-1234-5678-90ab-123456789abc', 'a9b8c7d6e5f4g3h2',
+    'gclid', 'tag-wbraid', 'gbraid', 'twclid', 'rdt-cid', 'li-fat-id', 'fbclid', 'msclkid',
+    'click-id', 'user-id', 'sessionid', 'device-id', 'ad-id', 'campaign-id', 'api-key', 'token',
+    'placeholder', 'private-secret', 'password', 'bearer', 'jwt',
+  ]) {
+    assert.equal(paidCampaign(tags('x', 'paid-social', 'b23-x-' + label, 'safe')), null, label);
+    assert.equal(paidCampaign(tags('x', 'paid-social', 'b23-x-notes', label)), null, label);
   }
 });
 
-test('Google campaigns reject mismatched creatives and malformed market suffixes', () => {
-  for (const [campaign, content] of googlePairs) {
-    const name = 'b23-google-' + campaign;
-    for (const [otherCampaign, otherContent] of googlePairs) {
-      if (campaign === otherCampaign) continue;
-      for (const suffix of ['', '-us']) {
-        const query = tags('google', 'cpc', name + suffix, otherContent);
-        assert.equal(paidCampaign(query), null, query);
-      }
+test('connector enrollment and ambiguous Reddit campaigns stay out of public navigation', () => {
+  for (const campaign of ['b23-reddit-example', 'b23-reddit-example-reddit', 'b23-reddit',
+    'b23-collab-reddit-dec27', 'b23-x-notes-reddit', 'b23-google-reddit', 'b23-linkedin-new-reddit',
+    'b23-chatgpt-edit-reddit']) {
+    for (const [source, medium] of channels) {
+      assert.equal(paidCampaign(tags(source, medium, campaign, 'fresh')), null, campaign);
     }
-    for (const suffix of ['-uk', '-zz', '-CA', '-us-us', '-de-x', '-']) {
-      const query = tags('google', 'cpc', name + suffix, content);
-      assert.equal(paidCampaign(query), null, query);
+  }
+  for (const content of ['connectors', 'connectors-v1-owned', 'b23-reddit-example']) {
+    for (const [source, medium, campaign] of channels) {
+      assert.equal(paidCampaign(tags(source, medium, campaign, content)), null, content);
     }
   }
 });
 
-test('missing, duplicate, cross-campaign and unregistered tags fail as one unit', () => {
+test('missing, duplicate, mixed-case, unsupported and non-exact historical tuples fail as one unit', () => {
   for (const key of keys) {
     const query = new URLSearchParams(google);
     for (const duplicate of [key, key.toUpperCase(), key.replace('_', '%5f')]) {
       assert.equal(paidCampaign(google + '&' + duplicate + '=' + query.get(key)), null);
     }
+    const mixedCase = new URLSearchParams(google);
+    mixedCase.set(key.toUpperCase(), mixedCase.get(key));
+    mixedCase.delete(key);
+    assert.equal(paidCampaign(mixedCase), null);
     query.delete(key);
     assert.equal(paidCampaign(query), null);
-    for (const value of ['', 'private@example.org', 'abc123', '12345678-1234-5678-90ab-123456789abc', 'folder-both-01\n']) {
+    for (const value of ['', 'private@example.org', 'bad--slug', '12345678-1234-5678-90ab-123456789abc', 'folder-both-01\n']) {
       query.set(key, value);
       assert.equal(paidCampaign(query), null);
     }
   }
   for (const query of [
     '', extras, reddit.replace('reddit', 'x'), google.replace('cpc', 'paid-social'),
+    tags('other', 'paid-social', 'b23-other-spring', 'notes'),
+    tags('google', 'cpc', 'b23-qa-landing-dec26', 'qa-landing-02'),
     tags('google', 'cpc', 'b23-qa-landing-dec26-us', 'qa-landing-01'),
+    tags('x', 'paid-social', 'b23-qa-landing-dec26', 'qa-landing-01'),
+    tags('linkedin', 'paid_social', 'b23-linkedin-work', 'notes'),
+    tags('linkedin', 'paid-social', 'obsidian_for_work', 'Ad_2_22Oct2026'),
+    tags('chatgpt', 'paid-chat', 'chatgpt-v1', 'edit-note-02'),
     tags('x', 'paid-social', 'connectors-v1', 'connectors-v1-owned'),
     tags('reddit', 'paid-social', 'move-context', 'a4-1a'),
     tags('x', 'paid-social', 'teams-v1', 'a1'),
@@ -185,43 +229,27 @@ test('ChatGPT ad handoffs keep eleven distinct headline labels and only the four
   }
 });
 
-test('Obsidian MCP accepts only the exact X and Reddit pairs without country suffixes', () => {
-  const hrefs = ['https://relay.md/go/obsidian-mcp', origin + '/mcp/connect-claude/', 'https://console.relay.md/start'];
-  for (const [source, campaign, content] of obsidianMcpSocial) {
-    const query = tags(source, 'paid-social', campaign, content);
-    const { links, requests } = visit(query + '&' + extras, { hrefs, referrer: hrefs[0] });
-    assert.deepEqual(links, hrefs.map(href => href + '?' + query));
-    assert.equal(JSON.parse(requests[0].options.body).u, origin + '/mcp/?' + query);
-    for (const invalid of [
-      tags(source === 'x' ? 'reddit' : 'x', 'paid-social', campaign, content),
-      tags(source, 'cpc', campaign, content),
-      tags(source, 'paid-social', campaign + '-us', content),
-      tags(source, 'paid-social', campaign, 'folder-both-01'),
-      tags(source, 'paid-social', campaign, 'obsidian-folder-02'),
-      tags(source, 'paid-social', campaign, 'obsidian-network-02'),
-      tags(source, 'paid-social', source === 'x' ? 'b23-x-mcp-dec26' : 'b23-collab-reddit-dec26', content),
-      query + '&UTM_CONTENT=' + content,
-    ]) assert.equal(paidCampaign(invalid), null, invalid);
+test('fresh B23 tags survive docs, marketing and signup without leaking extra inputs or onboarding flags', () => {
+  const hrefs = [origin + '/mcp/connect-chatgpt/#in-your-browser', 'https://relay.md/pricing',
+    'https://console.relay.md/start', 'https://console.relay.md/buy?plan=starter'];
+  const external = 'https://chatgpt.com/plugins';
+  for (const [source, medium, campaign] of channels) {
+    const query = tags(source, medium, campaign, 'fresh-creative-02');
+    const landing = visit(query + '&' + extras + '&intent=connectors&click_id=private', { hrefs: [...hrefs, external] });
+    const expected = hrefs.map(href => {
+      const destination = new URL(href);
+      destination.search = destination.search ? destination.search + '&' + query : query;
+      return destination.href;
+    });
+    assert.deepEqual(landing.links, [...expected, external]);
+    assert.equal(JSON.parse(landing.requests[0].options.body).u, origin + '/mcp/?' + query);
+    const next = new URL(landing.links[0]);
+    assert.deepEqual(visit(next.search.slice(1), { page: next.pathname, hrefs }).links, expected);
   }
-});
-
-test('X MCP accepts only the four registered creatives on their exact channel and campaign', () => {
-  const hrefs = ['https://docs.relay.md/mcp/connect-claude/', 'https://relay.md/pricing', 'https://console.relay.md/start'];
-  for (const content of xMcpCreatives) {
-    const query = tags('x', 'paid-social', 'b23-x-mcp-dec26', content);
-    const { links, requests } = visit(query + '&' + extras, { hrefs });
-    assert.deepEqual(links, hrefs.map(href => href + '?' + query));
-    assert.equal(JSON.parse(requests[0].options.body).u, origin + '/mcp/?' + query);
-    for (const invalid of [
-      tags('reddit', 'paid-social', 'b23-x-mcp-dec26', content),
-      tags('x', 'cpc', 'b23-x-mcp-dec26', content),
-      tags('x', 'paid-social', 'b23-x-mcp-dec26-us', content),
-      tags('x', 'paid-social', 'b23-x-collab-dec26', content),
-      query + '&utm_content=' + content,
-    ]) assert.equal(paidCampaign(invalid), null, invalid);
-  }
-  for (const content of ['d31', 'd31-04', 'd31-5', 'D21', 'r65', 'c1-collab-dec26']) {
-    assert.equal(paidCampaign(tags('x', 'paid-social', 'b23-x-mcp-dec26', content)), null, content);
+  for (const content of ['connectors', 'connectors-v1-owned', 'b23-reddit-example', 'gclid', '{{ad.id}}']) {
+    const rejected = visit(tags('chatgpt', 'paid-chat', 'b23-chatgpt-new-notes', content), { hrefs });
+    assert.deepEqual(rejected.links, hrefs);
+    assert.equal(JSON.parse(rejected.requests[0].options.body).u, origin + '/mcp/');
   }
 });
 
@@ -302,7 +330,7 @@ test('sensitive landings and referrers get only one reconstructed pageview', () 
   }
 });
 
-test('Plausible receives only a build-time URL, optional registered tags and reduced referral domain', () => {
+test('Plausible receives only a build-time URL, optional validated tags and reduced referral domain', () => {
   const base = readFileSync('src/_includes/base.njk', 'utf8');
   assert.doesNotMatch(base, /plausible\.io\/js/);
   assert.match(base, /name="referrer" content="strict-origin"/);
