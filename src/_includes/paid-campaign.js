@@ -28,6 +28,7 @@ function paidCampaign(search) {
     ['x', 'paid-social', 'b23-x-obsidian-mcp', ['obsidian-folder-01', 'obsidian-network-01']],
     ['x', 'paid-social', 'b23-x-starter-dec26', ['c1-starter-dec26']],
     ['linkedin', 'paid-social', 'b23-linkedin-starter-dec26', ['team-01']],
+    ['chatgpt', 'paid-chat', 'b23-chatgpt-dec26', ['edit-note-01', 'read-note-01', 'handoff-01', 'share-folder-01', 'teams-01']],
     ['google', 'cpc', 'b23-qa-landing-dec26', ['qa-landing-01']],
     // Exact legacy handoffs. Console-only connectors-v1 enrolls visitors in
     // early access and must not be activated from general docs navigation.

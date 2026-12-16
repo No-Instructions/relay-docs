@@ -16,6 +16,7 @@ function tags(...values) {
 const google = tags('google', 'cpc', 'b23-google-obsidian-mcp-ca', 'folder-both-01');
 const reddit = tags('reddit', 'paid-social', 'b23-collab-reddit-dec26', 'c1-collab-dec26');
 const xMcpCreatives = ['d21', 'd26', 'r64', 'd31-4'];
+const chatgptCreatives = ['edit-note-01', 'read-note-01', 'handoff-01', 'share-folder-01', 'teams-01'];
 const obsidianMcpSocial = [
   ['x', 'b23-x-obsidian-mcp', 'obsidian-folder-01'],
   ['x', 'b23-x-obsidian-mcp', 'obsidian-network-01'],
@@ -41,6 +42,7 @@ test('Google pairs with or without a reviewed market and exact social, QA and le
     tags('x', 'paid-social', 'b23-x-starter-dec26', 'c1-starter-dec26'),
     tags('linkedin', 'paid-social', 'b23-linkedin-starter-dec26', 'team-01'),
     tags('google', 'cpc', 'b23-qa-landing-dec26', 'qa-landing-01'),
+    ...chatgptCreatives.map(content => tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content)),
     tags('chatgpt', 'paid-chat', 'chatgpt-v1', 'chat-01'),
     ...['paid-social', 'paid_social'].map(medium => tags('linkedin', medium, 'obsidian_for_work', 'Ad_1_22Oct2026')),
     ...['claude', 'chatgpt', 'singularity'].map(name => tags('reddit', 'paid-social', 'move-context', 'd15-' + name)),
@@ -52,11 +54,28 @@ test('Google pairs with or without a reviewed market and exact social, QA and le
       accepted.push(tags('google', 'cpc', 'b23-google-' + campaign + (country && '-' + country), content));
     }
   }
-  assert.equal(accepted.length, 196);
+  assert.equal(accepted.length, 201);
   for (const expected of accepted) {
     const input = new URLSearchParams(extras + '&' + expected);
     assert.equal(paidCampaign(input)?.toString(), expected);
     assert.equal(input.get('extra'), 'value');
+  }
+});
+
+test('ChatGPT ads reject channel swaps, country suffixes, macros and legacy creative mixups', () => {
+  for (const content of chatgptCreatives) {
+    for (const query of [
+      tags('x', 'paid-social', 'b23-chatgpt-dec26', content),
+      tags('chatgpt', 'paid-social', 'b23-chatgpt-dec26', content),
+      tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26-us', content),
+      tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26-{{country}}', content),
+      tags('chatgpt', 'paid-chat', 'chatgpt-v1', content),
+      tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content + '-us'),
+      tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content) + '&UTM_CONTENT=chat-01',
+    ]) assert.equal(paidCampaign(query), null, query);
+  }
+  for (const content of ['chat-01', 'edit-note-02', 'teams', 'Teams-01', '{{ad.id}}', '{creative}', '']) {
+    assert.equal(paidCampaign(tags('chatgpt', 'paid-chat', 'b23-chatgpt-dec26', content)), null, content);
   }
 });
 
