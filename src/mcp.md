@@ -4,7 +4,7 @@ description: Connect your AI assistants to the notes in your Relay Servers.
 layout: doc.njk
 ---
 
-Connect your AI assistants to Relay with MCP to share context across your devices, your apps, and the people you work with. You, your teammates and all of your assistants read and edit the same notes, whether you’re in Obsidian, Claude or another app that supports MCP.
+Relay MCP connects your AI assistants to Markdown notes in Shared Folders on Relay Cloud. You and your teammates can work on the same notes in Obsidian, Claude, ChatGPT, or another app that supports MCP.
 
 <style>@media (max-width: 599px) { #mcp-hero { display: none; } }</style>
 <figure id="mcp-hero"><iframe title="Claude and Obsidian working on the same note" src="/assets/relay-mcp/hero-ghost-text-fixed-5b58ba1f/index.html" loading="lazy" style="display:block;width:100%;aspect-ratio:8/5;border:0"></iframe></figure>
@@ -24,6 +24,8 @@ Connect your AI assistants to Relay with MCP to share context across your device
 <span id="don-t-have-a-relay-yet"></span>
 
 **New to Relay?** You can create a free account during setup, or [create one now](https://console.relay.md/start).
+
+If the note you want to use is only in your Obsidian vault, [share its folder](/guides/share-a-folder/) on a [Relay Cloud server](/guides/choose-how-to-host-relay/#relay-cloud) first.
 
 <span id="read-your-first-note"></span>
 

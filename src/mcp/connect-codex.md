@@ -34,6 +34,8 @@ To change what Codex can access later, use [Connected apps](/console/change-assi
 
 Ask Codex to name a Shared Folder it can see on Relay. If you added Relay directly as an MCP server, you can also open a new Codex session and run `/mcp` to check that `{{ codexMcp.serverName }}` is connected.
 
+To check that Codex can open the right file, [ask it to read a note you recognize](/mcp/#read-your-first-note).
+
 ## Troubleshoot the connection
 
 If Relay says “You need a Shared Folder you can edit,” create one in [Relay Console](https://console.relay.md/relays) and connect again.

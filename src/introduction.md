@@ -52,6 +52,7 @@ Startup:
 
 - Multiplayer markdown: Real-time collaboration on `.md` files with live cursors
 - Shared folders: Choose folders from your vault and share them, including all of their subfolders
+- [Relay MCP](https://relay.md/mcp) lets Claude and ChatGPT read Markdown notes in Shared Folders on Relay Cloud. You choose which folders each assistant can access and whether it can edit.
 - Universal File Sync: Sync images, pdfs, and arbitrary file types in addition to markdown files. Cloud storage is paid; self-hosted storage is free.
 - [Canvas multiplayer](/how-relay-works/canvas-collaboration/): Real-time collaboration on Obsidian Canvas files
 - On-premise/self-hosted deployment: Deploy Relay on your own infrastructure for complete control. Free on every Relay plan — see [What Relay can see](/how-relay-works/what-relay-can-see/).

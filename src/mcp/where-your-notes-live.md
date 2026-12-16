@@ -12,7 +12,7 @@ A Relay Server contains Shared Folders, and a Shared Folder contains your notes 
 
 ## Your context, wherever you work
 
-An assistant’s built-in memory stays inside that assistant. A note in your Relay Server is yours, and it goes wherever you want it. What you save from one session is there for the next session, the next app and the next person you work with, and it’s still there if you stop using that assistant.
+An assistant’s built-in memory stays inside that assistant. If two assistants have access to the same Shared Folder, you can [save a decision in one chat and pick it up in another](/mcp/#what-you-can-ask). The note is still yours if you stop using either assistant.
 
 <span id="shared-folder-permissions"></span>
 <span id="folder-permissions"></span>
@@ -33,7 +33,7 @@ An assistant can list folders and open notes only within the access you gave it.
 
 To keep your notes as files on your own computer, [set up Relay for Obsidian](/guides/set-up-relay/). Each Shared Folder syncs to a folder of Markdown files in your vault, and you can open those files in any app, with or without Relay.
 
-You can also [host a Relay Server yourself](/guides/choose-how-to-host-relay/). Relay MCP connects to Relay Servers hosted on Relay Cloud. MCP for self-hosted Relay Servers is coming soon.
+You can [host a Relay Server yourself](/guides/choose-how-to-host-relay/) for collaboration in Obsidian. Relay MCP works only with Relay Servers hosted on Relay Cloud.
 
 ## Related guides
 

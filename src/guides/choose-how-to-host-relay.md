@@ -10,6 +10,8 @@ Self-hosting a Relay Server is free on every Relay plan. For the philosophy behi
 
 ## Choose a hosting option
 
+If you want to [use your Obsidian notes with Claude or ChatGPT](https://relay.md/mcp), choose Relay Cloud. Relay MCP doesn’t support self-hosted Relay Servers.
+
 ### Self-hosted Relay Server
 
 Choose self-hosting to keep shared document content and attachments on infrastructure you control. You run the Relay Server and provide its storage, network access, and maintenance.

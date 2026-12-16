@@ -193,6 +193,7 @@ test('Google generic from the teams landing survives docs and returns only the a
 test('first touch replaces stale paid fields on published routes, survives reload and keeps plan and anchors', () => {
   const hrefs = [
     'connect-claude/#on-your-phone', '/guides/install-relay-for-obsidian/', '/',
+    'https://relay.md/mcp', '/mcp/#connect-your-assistants', '/mcp/#read-your-first-note',
     'https://relay.md/pricing?' + reddit + '&gclid=id#plans',
     'https://relay.md/go/obsidian-mcp', 'https://relay.md/go/teams', 'https://relay.md/go/teams-work',
     'https://console.relay.md/', 'https://console.relay.md/start', 'https://console.relay.md/relays',
@@ -209,6 +210,7 @@ test('first touch replaces stale paid fields on published routes, survives reloa
   const next = new URL(landing.links[0]);
   assert.deepEqual(visit(next.search.slice(1), { page: next.pathname, hrefs: hrefs.slice(1) }).links, landing.links.slice(1));
   assert.deepEqual(visit('gclid=id', { hrefs }).links, hrefs);
+  assert.deepEqual(visit('', { hrefs, address: origin + '/mcp/' }).links, hrefs);
 });
 
 test('skip same-page anchors, external apps, credentials, private routes, assets and auth flows', () => {

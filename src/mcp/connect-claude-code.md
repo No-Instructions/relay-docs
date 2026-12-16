@@ -31,6 +31,8 @@ Ask Claude Code to name a Shared Folder it can see on Relay. To see the server i
 
 {% set still = { name: 'claude-code-mcp-servers-relay-user', alt: 'Claude Code’s /mcp screen, Manage MCP servers, with one server under User MCPs: relay, connected, 4 tools.', width: 500, overlays: [{ target: 'relay-row', ring: true }] } %}{% include 'ui-still.njk' %}
 
+To check that Claude Code can open the right file, [ask it to read a note you recognize](/mcp/#read-your-first-note).
+
 ## Choose where Relay is available
 
 The request adds Relay with `-s user`, so it’s available to you in every folder. To change that, use a different scope in the command:

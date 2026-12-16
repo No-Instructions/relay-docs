@@ -35,3 +35,5 @@ We recommend [backing up your vault with Git](/guides/backing-up-your-obsidian-v
 ## Invite collaborators
 
 Continue with [Invite collaborators](/guides/invite-a-collaborator/) to invite someone to the server and add the Shared Folder on their device.
+
+If the server is on Relay Cloud, you can also [connect an assistant](/mcp/#connect-your-assistants). To give it access to just this folder, choose **Selected Relays and Shared Folders** and select the folder alone.

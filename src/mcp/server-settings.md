@@ -6,6 +6,8 @@ layout: doc.njk
 
 Relay MCP is a remote MCP server at `https://mcp.relay.md/mcp` that signs you in with your Relay account.
 
+For step-by-step setup, [choose your assistant](/mcp/#connect-your-assistants). Once connected, [test it with a note you know](/mcp/#read-your-first-note).
+
 ## Connection
 
 | Setting | Value |

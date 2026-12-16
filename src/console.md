@@ -12,4 +12,6 @@ To review what a connected assistant can access, open [Connected apps](https://c
 
 ## Join a Relay Server
 
-If a teammate gives you a Share Key, sign in to Relay Console and open **Relay Servers**. Under **Join a Relay Server**, enter the key and select **Join**. Once you join, you can connect an AI app to the Shared Folders you have access to. If you also want the notes in your Obsidian vault, see [Join from an invitation](/guides/invite-a-collaborator/#your-collaborator-joins).
+If a teammate gives you a Share Key, sign in to Relay Console and open **Relay Servers**. Under **Join a Relay Server**, enter the key and select **Join**.
+
+If the server is on Relay Cloud, you can [connect an assistant](/mcp/#connect-your-assistants) to the Shared Folders you have access to. If you also want the notes in your Obsidian vault, see [Join from an invitation](/guides/invite-a-collaborator/#your-collaborator-joins).

@@ -6,6 +6,8 @@ layout: doc.njk
 
 Your AI coding agent, such as Claude Code, can work on your team's shared notes the same way it works on any other files: it edits the files on your disk. Relay then carries those edits to everyone else. That works even while notes are closed and while teammates are editing, as long as Obsidian is running.
 
+For Shared Folders on Relay Cloud, [Claude Code](/mcp/connect-claude-code/) and [Codex](/mcp/connect-codex/) can also use [Relay MCP](https://relay.md/mcp) to read and edit Markdown notes without a local copy of your vault.
+
 ## What you need
 
 Your files need to be in a Shared Folder where you have permission to edit. If an agent changes a closed note on disk while you have [Reader access](/guides/private-shared-folders/#can-i-set-per-folder-view-and-edit-roles), Relay restores the shared text. Check Obsidian’s File Recovery or your version history for the replaced text.

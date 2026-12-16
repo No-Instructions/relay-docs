@@ -27,7 +27,7 @@ To change what a connected assistant can read or edit, open [Connected apps](htt
 
 1. On the assistant’s entry, select **Disconnect**.
 2. In the confirmation, select **Disconnect** again.
-3. Check that the assistant disappears from **Connected apps**. To authorize it again, start the connection from your assistant.
+3. Check that the assistant disappears from **Connected apps**. To authorize it again, [start the connection from your assistant](/mcp/#connect-your-assistants).
 
 ## Troubleshoot an access change
 
