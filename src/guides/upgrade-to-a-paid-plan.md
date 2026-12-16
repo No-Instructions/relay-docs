@@ -5,7 +5,7 @@ layout: doc.njk
 ---
 Relay is entirely funded by subscriptions from our users. We don't sell your data or show you advertisements. If you like what we're doing and you want to see us continue, we'd love to have your support.
 
-Relay's free tier supports up to 3 users per Relay Server. Upgrade to a paid plan for larger teams or cloud storage for attachments. You can also provide attachment storage through self-hosting; see [Storage for shared files](/how-relay-works/attachment-storage/) for both options.
+The Free plan includes up to 3 users and 1 GB of cloud storage per Relay Server. Upgrade for more users or more storage. If you self-host, you provide the storage. See [Storage for shared files](/how-relay-works/attachment-storage/) for both options.
 
 Follow these steps to upgrade your server to a paid subscription.
 
@@ -34,13 +34,9 @@ In the Relay settings, you'll see a list of your servers. Click on the gear icon
 
 Scroll down to the `Plan` section, find the `Upgrade` button, and hit it.
 
-![](/assets/upgrade-button-for-a-relay-server.png)
-
 ### 4. Enter payment info and subscribe
 
 You'll be taken to a web page in your browser, where you can complete payment with Stripe. Enter your info and hit `Subscribe` to complete the upgrade.
-
-![](/assets/subscribe-at-stripe.png)
 
 ### 5. Success screen and back to Obsidian
 

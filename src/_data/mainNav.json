@@ -16,6 +16,7 @@
     "items": [
       { "title": "Docs home", "href": "/" },
       { "title": "Relay for Obsidian", "href": "/introduction/" },
+      { "title": "Relay MCP", "href": "/mcp/" },
       { "title": "Relay Comments", "href": "/comments/" }
     ]
   },

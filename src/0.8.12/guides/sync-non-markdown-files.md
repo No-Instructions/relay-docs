@@ -51,7 +51,9 @@ To sync files with extensions outside the listed categories, such as `.html`, `.
 
 Each collaborator also turns on **Other files** for the same folder on each of their devices.
 
-Storage belongs to the folder's Relay Server, not to your account. On Relay Cloud, the server's owner adds storage by upgrading the server's plan. On a self-hosted Relay Server, whoever runs it provides the storage. If you joined someone else's server, ask its owner. A lock beside **Other files** means the folder's Relay Server has no storage.
+The Free plan includes 1 GB of cloud storage per Relay Server. The server’s owner can upgrade for more. If you self-host, you provide the storage.
+
+A lock beside **Other files** means the server has no storage allowance. If the switch is off without a lock, you can turn it on for this folder on this device.
 
 ## Example: share an HTML file
 

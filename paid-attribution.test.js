@@ -211,6 +211,31 @@ function visit(search, { hrefs = [], page = '/mcp/', host = origin, optedOut = f
   return { links: elements.map(element => element.href), option: option.value, requests, scripts };
 }
 
+test('desktop and mobile Docs menus link to MCP in every edition and retain paid attribution', async () => {
+  const { default: Eleventy } = await import('@11ty/eleventy');
+  const rendered = await new Eleventy(undefined, undefined, { quietMode: true }).toJSON();
+  const html = new Map(rendered.map(page => [page.url, page.content]));
+  const editions = require('./products').products.flatMap(product =>
+    product.versions.length ? product.versions.map(version => version.url) : [product.landingUrl]);
+  const menus = [
+    '.main-nav-link[href="/"] + .dropdown-menu a',
+    '#mobile-nav-dialog .mobile-nav-link[href="/"] + .mobile-nav-section a',
+  ];
+  for (const page of ['/', ...editions]) {
+    const $ = load(html.get(page));
+    for (const menu of menus) {
+      const links = $(menu).toArray();
+      const names = links.map(link => $(link).text().trim());
+      const index = names.indexOf('Relay MCP');
+      assert.equal(names.filter(name => name === 'Relay MCP').length, 1, page + ' ' + menu);
+      assert.deepEqual(names.slice(index - 1, index + 2), ['Relay for Obsidian', 'Relay MCP', 'Relay Comments']);
+      const hrefs = [$(links[index]).attr('href')];
+      assert.deepEqual(hrefs, ['/mcp/']);
+      assert.deepEqual(visit(google + '&' + extras, { page, hrefs }).links, [origin + '/mcp/?' + google]);
+    }
+  }
+});
+
 test('ChatGPT ad handoffs keep eleven distinct headline labels and only the four approved fields', () => {
   const urls = new Map();
   for (const [landing, creatives] of Object.entries(chatgptLandings)) {

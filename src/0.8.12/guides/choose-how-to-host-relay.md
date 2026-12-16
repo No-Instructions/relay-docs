@@ -26,7 +26,7 @@ To deploy a server, follow the [Relay Server template](https://github.com/No-Ins
 
 Relay Cloud is the hosting service where Relay operates the server and storage for you. Your shared content is stored on infrastructure Relay operates.
 
-Relay Cloud includes Markdown note and Canvas collaboration on every plan, including Free. Cloud storage for images, PDFs, videos, and other attachments requires a paid plan.
+Every plan includes collaboration on Markdown notes and Canvases. On Relay Cloud, the Free plan includes 1 GB of storage per Relay Server for images, PDFs, videos, and other files.
 
 For user limits, storage allowances, and options such as running a server on Relay Cloud with your own storage, see [Relay plans](https://relay.md/pricing).
 

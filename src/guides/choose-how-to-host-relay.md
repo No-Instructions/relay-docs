@@ -10,8 +10,6 @@ Self-hosting a Relay Server is free on every Relay plan. For the philosophy behi
 
 ## Choose a hosting option
 
-If you want to [use your Obsidian notes with Claude or ChatGPT](https://relay.md/mcp), choose Relay Cloud. Relay MCP doesn’t support self-hosted Relay Servers.
-
 ### Self-hosted Relay Server
 
 Choose self-hosting to keep shared document content and attachments on infrastructure you control. You run the Relay Server and provide its storage, network access, and maintenance.
@@ -28,7 +26,9 @@ To deploy a server, follow the [Relay Server template](https://github.com/No-Ins
 
 Relay Cloud is the hosting service where Relay operates the server and storage for you. Your shared content is stored on infrastructure Relay operates.
 
-Relay Cloud includes Markdown note and Canvas collaboration on every plan, including Free. Cloud storage for images, PDFs, videos, and other attachments requires a paid plan.
+Every plan includes collaboration on Markdown notes and Canvases. On Relay Cloud, the Free plan includes 1 GB of storage per Relay Server for images, PDFs, videos, and other files.
+
+The Free plan also includes [Relay MCP](https://relay.md/mcp). Claude and ChatGPT can read or edit Markdown notes in the Shared Folders you choose on Relay Cloud. Relay MCP doesn’t support self-hosted servers.
 
 For user limits, storage allowances, and options such as running a server on Relay Cloud with your own storage, see [Relay plans](https://relay.md/pricing).
 

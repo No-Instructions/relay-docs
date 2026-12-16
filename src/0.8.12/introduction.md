@@ -52,7 +52,7 @@ Startup:
 
 - Multiplayer markdown: Real-time collaboration on `.md` files with live cursors
 - Shared folders: Choose folders from your vault and share them, including all of their subfolders
-- Universal File Sync: Sync images, pdfs, and arbitrary file types in addition to markdown files. Cloud storage is paid; self-hosted storage is free.
+- Sync images, PDFs, and other files with Universal File Sync. The Free plan includes 1 GB of cloud storage per Relay Server. If you self-host, you provide the storage.
 - [Canvas multiplayer](/0.8.12/how-relay-works/canvas-collaboration/): Real-time collaboration on Obsidian Canvas files
 - On-premise/self-hosted deployment: Deploy Relay on your own infrastructure for complete control. Free on every Relay plan — see [What Relay can see](/0.8.12/how-relay-works/what-relay-can-see/).
 

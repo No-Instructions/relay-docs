@@ -51,7 +51,9 @@ To sync files with extensions outside the listed categories, such as `.html`, `.
 
 Each collaborator also turns on **Other files** for the same folder on each of their devices.
 
-Storage belongs to the folder's Relay Server, not to your account. On Relay Cloud, the server's owner adds storage by upgrading the server's plan. On a self-hosted Relay Server, whoever runs it provides the storage. If you joined someone else's server, ask its owner. A lock beside **Other files** means the folder's Relay Server has no storage.
+The Free plan includes 1 GB of cloud storage per Relay Server. The server’s owner can upgrade for more. If you self-host, you provide the storage.
+
+A lock beside **Other files** means the server has no storage allowance. If the switch is off without a lock, you can turn it on for this folder on this device.
 
 ## Example: share an HTML file
 
@@ -86,7 +88,9 @@ Bases, images, audio, video, PDFs, and other files aren't multiplayer. Each sync
 
 Relay downloads large attachments in chunks. On desktop, it streams uploads larger than 20 MB directly from the file. On mobile, Obsidian loads the whole attachment into memory, so Relay holds uploads above the device’s limit.
 
-If an attachment shows **Too large**, tap the label, or run **Relay: Upload settings** from the command palette. Set **Upload limit (MB)** high enough for the file and tap **Save**. The limit applies to every Shared Folder in this vault on this device. If your phone runs low on memory, upload the file from desktop instead.
+If an attachment shows **Too large**, first check the server’s **File size limit**. The owner can find it under **Storage** in the server’s settings in Relay Console. Changing the upload limit on your device won’t raise the server’s limit.
+
+If the device limit is the issue, tap **Too large** or run **Relay: Upload settings** from the command palette. Set **Upload limit (MB)** high enough for the file and tap **Save**. The limit applies to every Shared Folder in this vault on this device. If your phone runs low on memory, upload the file from desktop instead.
 
 ## Related guides
 

@@ -1,10 +1,12 @@
 ---
 title: Storage for shared files
-description: How Relay stores shared files, which files count toward storage on Relay Cloud, and how to get storage by self-hosting or with a paid plan.
+description: Which files count toward the 1 GB of cloud storage per Relay Server on the Free plan, where to check the file size limit, and how self-hosting works.
 layout: doc.njk
 ---
 
-Everything in a Shared Folder is stored on its Relay Server. On a self-hosted Relay Server, all of it goes in the storage you provide. On Relay Cloud, Markdown notes and Canvases don't count toward the server's storage, so they sync on every plan, including Free. Bases, images, audio, video, PDFs, and other files need storage from a paid plan, which only the server's owner can buy.
+Everything in a Shared Folder is stored on its Relay Server. If you use [Relay Cloud](/0.8.12/guides/choose-how-to-host-relay/#relay-cloud), the Free plan includes 1 GB of storage per Relay Server, shared across all its folders. Bases, images, audio, video, PDFs, and other files count toward that allowance. Markdown notes and Canvases sync on every plan without counting toward the storage allowance.
+
+If you [self-host a Relay Server](/0.8.12/guides/choose-how-to-host-relay/#self-hosted-relay-server), everything in its Shared Folders lives in the storage you provide.
 
 ## Why the server stores your files
 
@@ -32,11 +34,15 @@ For deployment instructions, use the [Relay Server template](https://github.com/
 
 ## Cloud storage
 
-If you prefer convenience, Relay Cloud can host your Relay Server and provide its storage. Only the server's owner can upgrade its plan; if you joined someone else's server, ask its owner. To choose a plan, see [plans and storage allowances](https://relay.md/pricing), then [upgrade your Relay Server](/0.8.12/guides/upgrade-to-a-paid-plan/).
+If you own a server with cloud storage, open **Relay Servers** in Relay Console and select your server. Under **Storage**, check **Total storage** for the server’s allowance and **File size limit** for the largest individual file you can upload.
+
+On Relay Cloud, the Free plan allows files up to 100 MB each. If you own an older Relay Server on the Free plan, you may see **20 MB** under **File size limit**. [Contact us](https://system3.md/contact) to have it raised to **100 MB** at no cost.
+
+Only the server’s owner can upgrade its plan. If you joined someone else’s server, ask the owner to check these limits. To choose a plan, see [plans and storage allowances](https://relay.md/pricing), then [upgrade your Relay Server](/0.8.12/guides/upgrade-to-a-paid-plan/).
 
 ## Settings without storage
 
-When a Shared Folder's Relay Server has no storage, the folder's file-type settings that need storage are locked. To see them, open Relay settings, select the folder under **My vault**, and scroll to **Sync settings for this device**. A **Buy storage** button appears below the locked settings. Notes and Canvases keep syncing, because they don't count toward storage.
+If a Relay Server has no storage allowance, Relay locks the sync settings for Bases, images, audio, video, PDFs, and **Other files**. To see them, open Relay settings, select the folder under **My vault**, and scroll to **Sync settings for this device**. A **Buy storage** button appears below the locked settings. Notes and Canvases keep syncing, because they don't count toward storage.
 
 <figure style="max-width:420px">
   <img src="/assets/bases-guide-20260917/storage-settings.png" alt="Relay sync settings with Markdown and Canvas turned on and Bases locked" width="622" height="398" loading="lazy">
