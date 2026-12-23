@@ -10,7 +10,6 @@
 {% block bodyClass %}{% if not showToc %}no-toc{% endif %}{% if currentProduct.id == "relay-comments" and page.url == (currentProduct | versionForUrl(page.url)).url %} comments-overview{% endif %}{% endblock %}
 
 {% block content %}
-<div class="layout">
   <nav class="sidebar" aria-label="Documentation navigation">
     <button class="combined-nav-toggle" type="button" aria-expanded="false" aria-controls="combined-sidebar-scroll">Browse pages <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
     <div class="sidebar-scroll" id="combined-sidebar-scroll">
@@ -114,12 +113,13 @@
   </main>
 
   {% if showToc %}
-  <aside class="toc-rail">
-    <nav aria-label="On this page" class="toc-nav">
-      <p class="toc-label">On this page</p>
-      {{ tocHtml | safe }}
-    </nav>
-  </aside>
+  <div class="toc-boundary">
+    <aside class="toc-rail">
+      <nav aria-label="On this page" class="toc-nav">
+        <p class="toc-label">On this page</p>
+        {{ tocHtml | safe }}
+      </nav>
+    </aside>
+  </div>
   {% endif %}
-</div>
 {% endblock %}
