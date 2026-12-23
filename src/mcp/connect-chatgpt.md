@@ -24,7 +24,9 @@ Connect Relay to ChatGPT so it can read and edit notes in the Shared Folders you
 
 ### In your browser
 
-Start in a web browser. You can’t add Relay from the ChatGPT app.
+The easiest way to start is in a web browser.
+
+On a Mac, if you see **Plugins** → **+** or **Add** → **Add custom MCP server** in the ChatGPT app, you can select it and skip to step 2. Otherwise, open [chatgpt.com/plugins](https://chatgpt.com/plugins) in your browser.
 
 1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins).
 
@@ -36,8 +38,27 @@ Start in a web browser. You can’t add Relay from the ChatGPT app.
 
 2. Type **Relay.md** in **Name**. ChatGPT doesn’t accept the name `Relay`, because another app already uses it. Under **Connection**, paste <span class="inline-copy" data-copy-label="Copy the MCP server URL"><code>https://mcp.relay.md/mcp</code></span> into **Server URL**. Leave **Authentication** set to **OAuth**.
 
-   <style>.cgpt-icons{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 1.5rem;max-width:600px;font-size:.9rem;line-height:1.45}.cgpt-icons span{flex:1 1 16rem}.cgpt-icons img{display:block;width:56px;height:56px;border-radius:12px;border:1px solid rgba(9,9,11,.15)}</style>
-   <p class="cgpt-icons"><span>Optional: to give the plugin Relay’s icon, save one of these and select it under <strong>Icon</strong> before you create the plugin. We haven’t found a way to change the icon afterward.</span><a href="/assets/relay-mcp/relay-icon-on-black-256.png" download><img src="/assets/relay-mcp/relay-icon-on-black-256.png" alt="Relay icon, white on black" width="256" height="256"></a><a href="/assets/relay-mcp/relay-icon-on-white-256.png" download><img src="/assets/relay-mcp/relay-icon-on-white-256.png" alt="Relay icon, black on white" width="256" height="256"></a></p>
+   To use Relay’s icon, download one of these PNGs and select it under **Icon** before you create the plugin. This is optional.
+
+   <style>
+   .cgpt-icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem;max-width:32rem;margin:0 0 1.5rem}
+   .cgpt-icons a{display:flex;align-items:center;gap:.75rem;padding:.75rem;border:1px solid var(--color-border);border-radius:.75rem;font-size:.875rem;line-height:1.5;font-weight:500}
+   .cgpt-icons a:hover,.cgpt-icons a:focus-visible{background:var(--color-active-bg);border-color:currentColor;text-decoration:none}
+   .cgpt-icons a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+   .cgpt-icons img{width:44px;height:44px;margin:0;border-radius:10px;outline:1px solid var(--color-border)}
+   .cgpt-icons strong{display:block;color:var(--color-text)}
+   .cgpt-icons svg{vertical-align:-.15em;margin-right:.3em}
+   </style>
+   <div class="cgpt-icons">
+   <a href="/assets/relay-mcp/relay-icon-on-black-256.png" download="relay-icon-on-black-256.png" aria-label="Black background – Download PNG for the Relay icon">
+   <img src="/assets/relay-mcp/relay-icon-on-black-256.png" alt="" width="256" height="256">
+   <span><strong>Black background</strong><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PNG</span>
+   </a>
+   <a href="/assets/relay-mcp/relay-icon-on-white-256.png" download="relay-icon-on-white-256.png" aria-label="White background – Download PNG for the Relay icon">
+   <img src="/assets/relay-mcp/relay-icon-on-white-256.png" alt="" width="256" height="256">
+   <span><strong>White background</strong><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PNG</span>
+   </a>
+   </div>
 
    {% set still = { name: 'chatgpt-add-custom-mcp-server-filled', alt: 'The Add custom MCP server form with the Relay icon selected, Relay.md in Name, the Relay server URL, OAuth selected, and the warning acknowledged.', zoom: true, overlays: [{ target: 'icon', ring: true }, { target: 'name', bounds: { x: 44, y: 164, width: 560, height: 36 }, badge: 1, badgeLeft: true, badgeInset: 3, ring: true }, { target: 'url', bounds: { x: 44, y: 330, width: 560, height: 36 }, badge: 2, badgeLeft: true, badgeInset: 3, copy: 'https://mcp.relay.md/mcp', label: 'Copy the MCP server URL from the form' }, { target: 'checkbox', badge: 3, badgeLeft: true, badgeInset: -3, ring: true }, { target: 'create', badge: 4, corner: true, ring: true }] } %}{% include 'ui-still.njk' %}
 
@@ -60,7 +81,9 @@ Start in a web browser. You can’t add Relay from the ChatGPT app.
 
 ### On a phone
 
-Once you’ve connected Relay in your browser, you can use it in the ChatGPT app on iOS and Android. Sign in with the same ChatGPT account and workspace.
+The ChatGPT mobile app can’t set up a custom plugin. [Set up Relay in your browser](#in-your-browser).
+
+Once you’ve connected Relay, you can use it in the ChatGPT app on iOS and Android. Sign in with the same ChatGPT account and workspace.
 
 ### From Codex
 
@@ -108,7 +131,7 @@ For anything else, ask in [Relay’s Discord](https://discord.relay.md).
 
 ## Add once, use it in every ChatGPT app
 
-Connect Relay once in a browser, then use it in these apps with the same ChatGPT account and workspace.
+Connect Relay once, then use it in these apps with the same ChatGPT account and workspace.
 
 - ChatGPT chat at [chatgpt.com](https://chatgpt.com/), in the desktop app for macOS and Windows, and in the mobile app for iOS and Android
 - Codex at [chatgpt.com](https://chatgpt.com/codex) and in the Codex CLI on your computer when you sign in with ChatGPT. See [From Codex](#from-codex).
