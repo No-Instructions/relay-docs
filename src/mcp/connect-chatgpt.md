@@ -20,13 +20,17 @@ Connect Relay to ChatGPT so it can read and edit notes in the Shared Folders you
 <span id="add-relay-in-chatgpt"></span>
 
 <span id="from-your-computer"></span>
-<span id="in-your-browser"></span>
+<span id="in-your-browser-on-a-computer"></span>
 
-### In your browser, on a computer
+### In your browser
 
-Add Relay to ChatGPT on a computer. ChatGPT can't add it from a phone.
+Start in a web browser. You can’t add Relay from the ChatGPT app.
 
-1. Open [Plugins in ChatGPT](https://chatgpt.com/plugins), select **Add** (in the top right), then **Add custom MCP server**.
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins).
+
+   On an iPhone or iPad, if the link opens the ChatGPT app, switch back to your browser and try typing `chatgpt.com/plugins` into the address bar. It may take a few tries.
+
+   Once you see **Plugins**, select **Add** (in the top right), then **Add custom MCP server**.
 
    {% set still = { name: 'chatgpt-plugins-add-menu', alt: 'The Plugins header with Add and the Add custom MCP server menu item.', overlays: [{ target: 'add', badge: 1 }, { target: 'add-custom-mcp-server', badge: 2, ring: true }] } %}{% include 'ui-still.njk' %}
 
@@ -56,7 +60,7 @@ Add Relay to ChatGPT on a computer. ChatGPT can't add it from a phone.
 
 ### On a phone
 
-You can't add Relay to ChatGPT from a phone. The link opens the ChatGPT app, and the app can't add it. Add Relay on a computer first. It then works in the ChatGPT app on iOS and Android with the same account and workspace.
+Once you’ve connected Relay in your browser, you can use it in the ChatGPT app on iOS and Android. Sign in with the same ChatGPT account and workspace.
 
 ### From Codex
 
@@ -104,7 +108,7 @@ For anything else, ask in [Relay’s Discord](https://discord.relay.md).
 
 ## Add once, use it in every ChatGPT app
 
-Connect Relay once in a browser on a computer, then use it in these apps with the same ChatGPT account and workspace.
+Connect Relay once in a browser, then use it in these apps with the same ChatGPT account and workspace.
 
 - ChatGPT chat at [chatgpt.com](https://chatgpt.com/), in the desktop app for macOS and Windows, and in the mobile app for iOS and Android
 - Codex at [chatgpt.com](https://chatgpt.com/codex) and in the Codex CLI on your computer when you sign in with ChatGPT. See [From Codex](#from-codex).
